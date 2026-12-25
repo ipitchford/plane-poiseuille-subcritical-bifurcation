@@ -48,6 +48,15 @@ regenerated. No program, run list, comparator, reference output or replay receip
 - Research CI on GitHub (`.github/workflows/verify.yml`: ubuntu-24.04, Python 3.13, the versions of `requirements.txt`
   installed from PyPI) checks `SHA256SUMS` and runs `./verify.sh quick` (11 runs) on an export of the committed tree at
   every push to main. Timings are not compared.
+- The same three workflow steps were run before the first push, on 25 December 2026, in the `python:3.13-slim` container
+  (CPython 3.13.18, Debian 13) on linux/arm64 (native) and linux/amd64 (emulated), each limited to one CPU and 3 GB,
+  on a `git archive` export of the tree as committed before the DOI was inserted (the programs, run list, comparator
+  and reference outputs have not changed since). On both, `pip` installed only wheels (NumPy and SciPy with
+  OpenBLAS), `sha256sum -c --strict SHA256SUMS` passed, and `./verify.sh quick` printed
+  `OVERALL verify: PASS (11 of 11 runs match)` (652 s on arm64, 774 s on amd64). Apart from the timing lines, every
+  certificate, exact-check and negative-control output and the closure-identity illustration were byte-identical to
+  their references; the floating-point wave illustration differed in its last digits within its declared tolerance.
+  No run wrote to stderr.
 - `replay/` holds the producer's own receipts for the same files: a quick replay (PASS 11/11, 179 s) and a full replay
   (PASS 20/20, 432 s). `ENVIRONMENT.md` gives the reference versions and timings.
 
