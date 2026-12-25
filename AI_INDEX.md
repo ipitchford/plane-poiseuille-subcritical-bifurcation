@@ -19,6 +19,8 @@ implementations applies to `α0` only. The whole paper had one further adversari
 model, whose points were checked against the programs. Status and provenance: [STATUS.md](STATUS.md),
 [PROVENANCE.md](PROVENANCE.md).
 
+Version 0.1.0-candidate, doi:[10.5281/zenodo.25627938](https://doi.org/10.5281/zenodo.25627938) (all versions: doi:[10.5281/zenodo.25627937](https://doi.org/10.5281/zenodo.25627937)); repository https://github.com/ipitchford/plane-poiseuille-subcritical-bifurcation; author: Anonymous (Evidence Press).
+
 Start with [README.md](README.md) (results, replay, notes on the programs), then
 [CLAIM_BINDING.md](CLAIM_BINDING.md) (which output line checks which claim) and
 [ENVIRONMENT.md](ENVIRONMENT.md) (versions, machine, timings).

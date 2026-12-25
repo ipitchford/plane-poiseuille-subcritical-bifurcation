@@ -4,6 +4,8 @@ Each claim of the paper (`paper/poiseuille-subcritical.pdf`) that a program in t
 with the run that checks it (`verify_runs.txt`) and the output lines that carry the decision. Reference
 outputs are in `<folder>/expected/<run>.out`; line numbers below refer to those files.
 
+Version 0.1.0-candidate, doi:10.5281/zenodo.25627938 (all versions: doi:10.5281/zenodo.25627937); repository https://github.com/ipitchford/plane-poiseuille-subcritical-bifurcation.
+
 Three kinds of run:
 
 - **cert**: a certificate in ball arithmetic (Arb through python-flint) or an exact symbolic check.

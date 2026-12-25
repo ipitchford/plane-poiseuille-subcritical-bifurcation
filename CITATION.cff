@@ -6,6 +6,15 @@ abstract: "Unrefereed research candidate. The classical two-dimensional Tollmien
 authors:
   - name: "Anonymous"
 version: "0.1.0-candidate"
+doi: "10.5281/zenodo.25627938"
+identifiers:
+  - type: doi
+    value: "10.5281/zenodo.25627938"
+    description: "This version"
+  - type: doi
+    value: "10.5281/zenodo.25627937"
+    description: "All versions (concept DOI)"
+repository-code: "https://github.com/ipitchford/plane-poiseuille-subcritical-bifurcation"
 license: CC0-1.0
 keywords:
   - "plane Poiseuille flow"
@@ -24,4 +33,5 @@ preferred-citation:
   authors:
     - name: "Anonymous"
   year: 2026
+  doi: "10.5281/zenodo.25627938"
   notes: "Version 0.1.0-candidate; unrefereed"

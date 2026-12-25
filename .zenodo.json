@@ -11,6 +11,7 @@
  "access_right": "open",
  "license": "cc-zero",
  "version": "0.1.0-candidate",
+ "doi": "10.5281/zenodo.25627938",
  "keywords": [
   "plane Poiseuille flow",
   "Orr–Sommerfeld equation",
@@ -25,6 +26,11 @@
  ],
  "notes": "Everything except the licence text, programs included: CC0-1.0. Embedded fonts keep their own licences (see LICENSE and licences/). Cited works keep their own rights.",
  "related_identifiers": [
+  {
+   "identifier": "https://github.com/ipitchford/plane-poiseuille-subcritical-bifurcation/tree/v0.1.0-candidate",
+   "relation": "isSupplementTo",
+   "scheme": "url"
+  },
   {
    "identifier": "10.1007/BF00379917",
    "relation": "references",

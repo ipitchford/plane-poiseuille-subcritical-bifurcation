@@ -157,3 +157,5 @@ rights; none is included.
 
 Anonymous (2026). *Subcritical bifurcation of travelling waves from plane Poiseuille flow: a
 computer-assisted proof at a fixed wavenumber and at a local minimum of the neutral curve.* Evidence Press.
+Version 0.1.0-candidate (unrefereed). Zenodo. doi:[10.5281/zenodo.25627938](https://doi.org/10.5281/zenodo.25627938) (all versions: doi:[10.5281/zenodo.25627937](https://doi.org/10.5281/zenodo.25627937)).
+Repository: https://github.com/ipitchford/plane-poiseuille-subcritical-bifurcation.
