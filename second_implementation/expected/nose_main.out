@@ -1,0 +1,117 @@
+plane Poiseuille flow, minimum of the neutral curve; truncation index N = 2000 (even) / 2001 (odd); precision 4000 bits
+exponents: delta = 2^-1700 (half-length of [a,b]), rho = 2^-1500 (half-length of J), 2^-2900 (R-intervals at a and b); finite-difference step 2^-1500
+scripts (sha256, first 16 hex digits): ppf_nose_cert.py ebf49ca5aa6c8d34; ppf_neutral_hardened.py c47ce33e7e31992d; ppf_jets.py 18d261839fb0fa7b
+=== 0. Newton iteration for (Re sigma, Re sigma_alpha) = 0 in (alpha, R) at midpoints (NOT rigorous; it only produces the centres) ===
+  check of the adjoint formulas against finite differences at the start point (not rigorous):
+    |sigma_alpha(adjoint) - sigma_alpha(FD)| <= 5.3807e-453 ; |sigma_R(adjoint) - sigma_R(FD)| <= 2.4711e-461
+    sigma_alpha(adjoint) = [1.8533054462883879417e-8 +/- 3.83e-28] + [-0.38309880326055803586 +/- 2.15e-21]j ; sigma_R(adjoint) = [1.6825066331150032181e-6 +/- 6.64e-27] + [8.1127764712815775238e-6 +/- 1.80e-26]j
+  Newton 0: |d alpha| <= 4.9285e-8, |dR| <= 1.6209e-5
+  Newton 1: |d alpha| <= 8.1634e-15, |dR| <= 2.7338e-10
+  Newton 2: |d alpha| <= 1.2898e-28, |dR| <= 1.2902e-23
+  Newton 3: |d alpha| <= 3.5416e-55, |dR| <= 2.9687e-50
+  Newton 4: |d alpha| <= 1.7396e-108, |dR| <= 1.5330e-103
+  Newton 5: |d alpha| <= 4.7415e-215, |dR| <= 4.1169e-210
+  Newton 6: |d alpha| <= 3.3976e-428, |dR| <= 2.9629e-423
+  Newton 7: |d alpha| <= 1.7632e-854, |dR| <= 1.5356e-849
+  Newton 8: |d alpha| <= 3.5609e-905, |dR| <= 3.8195e-1171
+  finite-difference values at the last iterate (NOT certified): Re sigma_R = 1.68250623075713e-6 , Re sigma_alpha,alpha = -0.373428889595278 , Re sigma_alpha,R = -7.92661145897632e-6
+  => d^2 R*/d alpha^2 at the minimum is about -Re sigma_alpha,alpha / Re sigma_R = 221947.998033406 (NOT certified)
+alpha_hat = n_alpha / 2^1764,  n_alpha = 1061073706596382583936497137334250442050695287469492700007000948749749667883068135888826640742955369913653469122286810004079405959931740749079827654417813686324451471978242385099746955260651235609622995196784765521850129540907679680017784565661730704436135463710403380719492156532052829962283519829102023900381181623332073523094445712456486394235308447334548869726709895244702674308897743545618879695223562724989576035859861947475794642733775266877211532046908535937911041013295567293107131685510198777223915597898972194981256952997
+R_hat     = n_R / 2^1564,  n_R = 3734704374662888570940297876405291663852842469230323045401510827694735984663731884736491705898914901329949458036847655237217368990160955871935549967509917885897372513151278475767872559361936337423026902343558706355484348894535143987448046132327331760231106187299672334653440030728738096212943683851945094735796420965881826303320899609921295423235142207886375168647554310658135849821906877339108718235427336313857203997578043474030378944220695797650138612530663186411662468345
+a = (n_alpha - 2^64) / 2^1764,  b = (n_alpha + 2^64) / 2^1764,  b - a = 2^-1699 = 3.5484e-512
+alpha_hat = 1.0205474492853335062494640066413477873019914160695022130153661087698376856748193
+R_hat     = 5772.2218162096982371337585664017084430089556370487251058267349138340539591425644
+J = [R_hat - 2^-1500, R_hat + 2^-1500],  2^-1500 = 2.8511e-452
+=== 1. everything for all (alpha, R) in [a, b] x J (rigorous; alpha and R are balls) ===
+interval Newton: box half-width 5.7427e-421 ; D'(box) = [-7.64424640773e+13 +/- 18.7] + [-4.68264614451e+13 +/- 31.1]j ; image radius 5.7427e-424 ; N(box) in interior of box: True
+sigma in [+/- 4.07e-424] + [-0.2694247924423013899083221100905047224145 +/- 3.32e-41]j
+f = phi1 + b phi2, b = [-0.8379367668885758959036536 +/- 4.51e-26] + [-9.734287935100237904712284e-9 +/- 1.33e-34]j ; check f'(1) contains 0: True ; tail bounds W: 1.0666e-943 1.2729e-943
+f* = psi1 + b* psi2, b* = [0.5207430167709246162985509 +/- 1.37e-27] + [0.001305169049728672393448390 +/- 3.41e-28]j ; check f*'(1) contains 0: True ; tail bounds: 2.3688e-942 4.5489e-942
+<f*, M f> = [-10.17256096210322629984194 +/- 4.58e-24] + [-0.5538015500539941353961326 +/- 3.47e-27]j ; nonzero (simple eigenvalue): True
+d sigma/dR in [1.682506230757133962574853e-6 +/- 4.88e-31] + [8.112777077949572498490445e-6 +/- 2.63e-31]j ; Re > 0 certified: True
+odd determinant at (2 alpha, 2 sigma) = [-4.327839926e+17 +/- 2.81e+7] + [-2.040184059e+17 +/- 5.47e+6]j ; nonzero: True
+tail bounds: eps_f, eps_f*, eps_h = 2.1333e-943 4.7377e-942 1.3062e-659
+check h(1), h'(1) contain 0: True True ; l1 norms of the f, g, h, m2 polynomials: 1.63e+15 1.43e+19 3.11e+29 1.07e+34
+Landau constant, fixed pressure gradient:
+    mean-flow part       in [39.4725786956072405289804688674 +/- 1.12e-29] + [-86.9910506183383829512044657527 +/- 6.3e-31]j
+    second-harmonic part in [-9.78475808239964033021558684939 +/- 3.06e-30] + [-56.7713059437596327795990312939 +/- 3.65e-30]j
+    Lambda               in [29.6878206132076001987648820180 +/- 4.16e-30] + [-143.762356562098015730803497047 +/- 4.04e-28]j
+    Re Lambda > 0 certified: True ; radius of the ball: 6.7402e-280
+    R_2 = -Re Lambda / Re(d sigma/dR) in [-17644998.91322718742739170 +/- 4.49e-18]
+Landau constant, fixed flux:
+    mean-flow part       in [40.7409450540512774857981123631 +/- 1.10e-30] + [-116.062217376941647211919904520 +/- 4.57e-28]j
+    second-harmonic part in [-9.78475808239964033021558684939 +/- 3.06e-30] + [-56.7713059437596327795990312939 +/- 3.65e-30]j
+    Lambda               in [30.9561869716516371555825255137 +/- 5.86e-30] + [-172.833523320701279991518935814 +/- 3.53e-28]j
+    Re Lambda > 0 certified: True ; radius of the ball: 6.7402e-280
+    R_2 = -Re Lambda / Re(d sigma/dR) in [-18398854.28401726613796089 +/- 2.98e-18]
+d sigma/d alpha on [a,b] x J in [+/- 3.94e-356] + [-0.383098805761 +/- 4.95e-13]j (contains 0 in its real part, as it must)
+=== 1b. other modes for all (alpha, R) in [a, b] x J: is k sigma an Orr-Sommerfeld eigenvalue at wavenumber k alpha ? (rigorous) ===
+  k = 1, odd sector: determinant at sigma = [-1.7247552e+11 +/- 2.84e+3] + [-5.7703921e+11 +/- 4.75e+3]j ; nonzero: True
+  k = 2: even det = [-6.68343e+18 +/- 1.81e+12] + [-1.67165e+19 +/- 2.34e+13]j, odd det = [-4.32784e+17 +/- 7.40e+9] + [-2.04018e+17 +/- 4.06e+11]j; both nonzero: True
+  k = 3: even det = [2.40407e+24 +/- 5.98e+16] + [2.44528e+24 +/- 3.65e+18]j, odd det = [3.55486e+22 +/- 8.98e+15] + [5.79348e+20 +/- 2.86e+14]j; both nonzero: True
+  k = 4: even det = [-5.88012e+28 +/- 2.59e+22] + [7.87111e+28 +/- 2.18e+22]j, odd det = [8.53894e+25 +/- 1.12e+19] + [5.96607e+26 +/- 4.73e+20]j; both nonzero: True
+  k = 5: even det = [-8.07844e+32 +/- 4.71e+26] + [3.47267e+32 +/- 1.61e+26]j, odd det = [-1.37977e+30 +/- 6.44e+23] + [3.45229e+30 +/- 1.55e+24]j; both nonzero: True
+  k = 6: even det = [-3.03148e+36 +/- 1.47e+30] + [1.80467e+36 +/- 4.38e+30]j, odd det = [-2.74703e+33 +/- 4.13e+27] + [1.07934e+34 +/- 4.82e+28]j; both nonzero: True
+  k = 10: even det = [-3.24333e+48 +/- 1.08e+42] + [-6.44714e+48 +/- 4.65e+41]j, odd det = [-9.79931e+45 +/- 1.96e+39] + [-3.25312e+45 +/- 6.61e+38]j; both nonzero: True
+  k = 20: even det = [-3.69737e+72 +/- 3.70e+66] + [-4.25830e+72 +/- 3.60e+66]j, odd det = [-2.81659e+69 +/- 3.09e+63] + [-2.05424e+68 +/- 4.65e+62]j; both nonzero: True
+  k = 30: even det = [7.53470e+91 +/- 3.18e+85] + [1.65486e+92 +/- 5.71e+85]j, odd det = [4.62717e+88 +/- 1.80e+82] + [1.75093e+88 +/- 4.43e+82]j; both nonzero: True
+  k = 40: even det = [3.32764e+109 +/- 2.93e+103] + [-1.35104e+108 +/- 4.46e+102]j, odd det = [4.00766e+105 +/- 3.92e+98] + [-4.30512e+105 +/- 8.99e+98]j; both nonzero: True
+  k = 50: even det = [-1.16280e+125 +/- 2.46e+119] + [1.99283e+125 +/- 4.67e+119]j, odd det = [7.24513e+120 +/- 2.97e+114] + [2.82336e+121 +/- 6.47e+114]j; both nonzero: True
+  k = 60: even det = [-8.41937e+139 +/- 4.47e+133] + [1.35282e+140 +/- 3.92e+134]j, odd det = [3.36358e+135 +/- 3.82e+129] + [1.49368e+136 +/- 3.02e+130]j; both nonzero: True
+  k = 70: even det = [1.66090e+154 +/- 1.81e+148] + [1.01695e+154 +/- 1.30e+148]j, odd det = [1.44655e+150 +/- 3.29e+144] + [-3.35013e+149 +/- 9.30e+142]j; both nonzero: True
+  k = 74: even det = [3.92522e+159 +/- 4.55e+153] + [4.06240e+159 +/- 4.51e+153]j, odd det = [3.96097e+155 +/- 6.55e+148] + [1.03262e+154 +/- 1.03e+147]j; both nonzero: True
+  all k = 2..74, both sectors, nonzero: True
+  k >= 75: energy bound Re sigma <= 1 - (k alpha)^2/R, and (75 alpha)^2 = [5858.53366637 +/- 4.25e-9] > R on the interval: True
+radii on [a,b] x J: sigma 5.7427e-424 ; d sigma/dR 9.4031e-360 ; d sigma/d alpha 5.5695e-356 ; <f*, M f> 2.2339e-355 ; Lambda 6.7402e-280 6.7402e-280 ; determinants k = 1..74: largest radius/|det| = 1.3007e-160 at k = 74
+=== 1c. the branch is the only zero of the even determinant in an explicitly stated square S containing B (rigorous; alpha and R are balls) ===
+  half-width 2^-48: D'(S) contains 0, smaller square tried
+  half-width 2^-64: D'(S) contains 0, smaller square tried
+  half-width 2^-80: D'(S) contains 0, smaller square tried
+  half-width 2^-96: D'(S) contains 0, smaller square tried
+  half-width 2^-112: D'(S) contains 0, smaller square tried
+  S = { |Re s| <= 2^-128, |Im s - omega_hat| <= 2^-128 },  omega_hat = n_omega / 2^200,  n_omega = -432948949042116179590228053756640003633334746637380868987654
+  omega_hat = -0.269424792442301389908322110090504722414533117142331436991922,  2^-128 = 2.9387e-39
+  D'(S) = [-7.644e+13 +/- 6.23e+9] + [-4.683e+13 +/- 7.30e+9]j does not contain 0: True ; s0 in S and s0 - D(s0)/D'(S) in the interior of S: True ; B inside S: True
+  => for every (alpha, R) in [a,b] x J the even determinant has exactly one zero in S, and it is sigma(alpha, R) of step 1
+=== 2. ends of J: sign of Re sigma(alpha, R_hat -+ 2^-1500) for every alpha in [a, b] (rigorous; alpha is a ball, R exact) ===
+  Re sigma([a,b], R_hat - 2^-1500) in [-4.7969278377071540008e-458 +/- 1.36e-478] radius 2.1030e-480  < 0 certified: True
+  Re sigma([a,b], R_hat + 2^-1500) in [4.7969278377071540007e-458 +/- 3.11e-478] radius 2.1030e-480  > 0 certified: True
+  both enclosures lie inside the box B of step 1 (same eigenvalue branch): True
+  Re(d sigma/dR) > 0 on [a,b] x J: True  => for every alpha in [a,b] exactly one R*(alpha) in J, in its interior; R* is real-analytic on [a,b]
+=== 3. the two ends a and b: R*(a), R*(b) within 2^-2900 and the sign of dR*/d alpha (rigorous; alpha exact, R a ball) ===
+  alpha = a: R_hat_a = 5772.221816209698237133758566401708443008955637048725105826734913834054
+    Re sigma(a, R_hat_a - 2^-2900) in [-1.73368126358e-879 +/- 1.40e-891] < 0 certified: True;  Re sigma(a, R_hat_a + 2^-2900) in [1.73368126358e-879 +/- 1.40e-891] > 0 certified: True
+    these lie in the box B_a of the ball run: True;  Re d sigma/dR > 0 on the R-ball: True;  R-ball inside J and B_a inside B (so this is R*(a) of steps 1-2): True
+    d sigma/d alpha at (a, R*(a)) in [6.625448529851506232340620e-513 +/- 4.64e-539] + [-0.3830988057614949205850257 +/- 3.09e-26]j, radius 2.0129e-777;  Re > 0 certified: True
+    dR*/d alpha (a) = -Re sigma_alpha / Re sigma_R in [-3.937844870191078069153892e-507 +/- 4.86e-532], radius 8.4597e-772;  < 0 certified: True
+  alpha = b: R_hat_b = 5772.221816209698237133758566401708443008955637048725105826734913834054
+    Re sigma(b, R_hat_b - 2^-2900) in [-1.73368126358e-879 +/- 1.40e-891] < 0 certified: True;  Re sigma(b, R_hat_b + 2^-2900) in [1.73368126358e-879 +/- 1.40e-891] > 0 certified: True
+    these lie in the box B_b of the ball run: True;  Re d sigma/dR > 0 on the R-ball: True;  R-ball inside J and B_b inside B (so this is R*(b) of steps 1-2): True
+    d sigma/d alpha at (b, R*(b)) in [-6.625448529851506232145549e-513 +/- 3.22e-538] + [-0.3830988057614949205850257 +/- 3.09e-26]j, radius 2.0129e-777;  Re < 0 certified: True
+    dR*/d alpha (b) = -Re sigma_alpha / Re sigma_R in [3.937844870191078069037951e-507 +/- 3.22e-534], radius 8.4597e-772;  > 0 certified: True
+=== 4. second derivatives on [a,b] x J: Taylor jets of the even determinant in (s, alpha, R) over B x [a,b] x J, tail by Cauchy's inequality with radius 2^-30 (rigorous) ===
+  tail bounds on the complex polydiscs: 3.5912e-943 4.1625e-943 ;  D_s (jets) = [-7.64424640773e+13 +/- 18.7] + [-4.68264614451e+13 +/- 31.1]j
+  consistency with step 1: D_s overlaps D'(box): True ; -D_alpha/D_s overlaps the adjoint-formula sigma_alpha: True ; -D_R/D_s overlaps the adjoint-formula sigma_R: True
+    -D_alpha/D_s = [+/- 1.68e-386] + [-0.3830988057614949205850257 +/- 3.09e-26]j radius 2.3710e-386 ;  -D_R/D_s = [1.682506230757133962574853e-6 +/- 4.88e-31] + [8.112777077949572498490445e-6 +/- 2.63e-31]j radius 1.9530e-390
+  sigma_alpha,alpha in [-0.3734288895952778034688315 +/- 6.10e-27] + [-0.05496298887464567601621116 +/- 2.34e-27]j radius 9.6569e-384
+  sigma_alpha,R     in [-7.926611458976316636518568e-6 +/- 1.95e-31] + [1.282771749275721935264298e-5 +/- 2.18e-30]j radius 7.0640e-388
+  sigma_R,R         in [-7.213090976378331485519137e-10 +/- 4.80e-35] + [-1.576236770808441990540531e-9 +/- 4.85e-34]j radius 5.0666e-392
+  comparison with finite differences of the adjoint formulas at the centre of step 0 (NOT rigorous, step 2^-1500): |sigma_aa - FD| <= 1.5265e-452; |sigma_aR - FD in alpha of sigma_R| <= 2.3951e-457; |sigma_aR - FD in R of sigma_alpha| <= 1.0417e-453; |sigma_RR - FD| <= 1.8418e-457
+  Re sigma_alpha,alpha < 0 on [a,b] x J (alpha -> Re sigma(alpha, R) strictly concave on [a,b] for every R in J): True
+  d^2 R*/d alpha^2 = -(h_aa + 2 h_aR R*' + h_RR R*'^2)/h_R, h = Re sigma, |R*'| <= L = 2.3407e-350 :
+  d^2 R*/d alpha^2 on [a,b] in [221947.9980334060553417642885061804772864 +/- 4.13e-35] radius 1.0977e-348 ;  > 0 certified: True
+=== 5. conclusion ===
+  R* is C^1 on [a,b], dR*/d alpha (a) < 0 < dR*/d alpha (b): the minimum of R* over [a,b] is attained at an interior point alpha_c, and dR*/d alpha (alpha_c) = 0.
+  d^2 R*/d alpha^2 > 0 on [a,b]: R* is strictly convex there, alpha_c is the only minimiser and the only zero of dR*/d alpha in [a,b].
+  alpha_c in (a, b):  alpha_c = 1.0205474492853335062494640066413477873019914160695022130153661087698376856748193 +/- 1.7742e-512
+  sup |dR*/d alpha| on [a,b] <= L = 2.3407e-350 ;  L (b - a) <= 8.3058e-862
+  R_c = R*(alpha_c) in [5772.22181620969823713375856640170844300895563704872510582673491383405395914256441497818904 +/- 2.94e-87]  radius 4.1529e-862
+  R_c decimal: 5772.2218162096982371337585664017084430089556370487251058267349138340539591425644149781890370671123469405696542
+  Landau constant (fixed pressure gradient), every alpha in [a,b], R = R*(alpha): Lambda in [29.68782061320760019876488201799584695260 +/- 3.96e-39] + [-143.7623565620980157308034970465969724571 +/- 3.56e-38]j, radius 6.7402e-280
+      R_2 = -Re Lambda / Re sigma_R in [-17644998.9132271874273917044816 +/- 2.68e-23]
+  Landau constant (fixed flux), every alpha in [a,b], R = R*(alpha): Lambda in [30.95618697165163715558252551370585199336 +/- 4.43e-39] + [-172.8335233207012799915189358143525306694 +/- 2.36e-38]j, radius 6.7402e-280
+      R_2 = -Re Lambda / Re sigma_R in [-18398854.2840172661379608870263 +/- 4.51e-23]
+  d sigma/dR on [a,b] x J in [1.682506230757133962574852512272954952410e-6 +/- 1.32e-46] + [8.112777077949572498490444738156895431454e-6 +/- 1.51e-46]j
+  omega = Im sigma on [a,b] x J in [-0.2694247924423013899083221100905047224145 +/- 3.32e-41] ; c = -omega/alpha in [0.2640002604787984433393402650617452047644 +/- 1.73e-41]
+ALL CHECKS PASSED
+CPU seconds: 59.6

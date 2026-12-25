@@ -1,0 +1,40 @@
+start 2026-12-25T10:21:27Z
+verify.sh quick
+work folder: <workdir>/verify-quick
+  python 3.13.5 CPython
+  platform macOS-27.3-arm64-arm-64bit-Mach-O
+  flint 0.9.0
+  sympy 1.14.0
+  mpmath 1.3.0
+  numpy 2.4.4
+  scipy 1.17.1
+comparison rules: OVERALL selftest: PASS (28 cases)
+running 11 runs (one at a time, one thread each)
+  finished landau_p3000_N1400: exit 0 (expected 0), 7 s
+  finished nonres_p4000: exit 0 (expected 0), 7 s
+  finished nc_landau_N600: exit 1 (expected 1), 0 s
+  finished nc_landau_shiftR: exit 1 (expected 1), 1 s
+  finished hardened_alpha0: exit 0 (expected 0), 31 s
+  finished nc1_hardened_N100: exit 2 (expected 2), 0 s
+  finished nose_main: exit 0 (expected 0), 65 s
+  finished nc3_nose_offset: exit 2 (expected 2), 62 s
+  finished landau_formula: exit 0 (expected 0), 0 s
+  finished closure_identity: exit 0 (expected 0), 0 s
+  finished float_wave_N72_K3: exit 0 (expected 0), 6 s
+all runs finished in 179 s
+comparison (quick): 11 runs
+MATCH landau_p3000_N1400 (cert, exit 0, 96 lines)
+MATCH nonres_p4000 (cert, exit 0, 132 lines)
+MATCH nc_landau_N600 (control, exit 1, 2 lines)
+MATCH nc_landau_shiftR (control, exit 1, 19 lines)
+MATCH hardened_alpha0 (cert, exit 0, 59 lines)
+MATCH nc1_hardened_N100 (control, exit 2, 3 lines)
+MATCH nose_main (cert, exit 0, 116 lines)
+MATCH nc3_nose_offset (control, exit 2, 88 lines)
+MATCH landau_formula (cert, exit 0, 6 lines)
+MATCH closure_identity (float, exit 0, 8 lines)
+MATCH float_wave_N72_K3 (float, exit 0, 45 lines)
+OVERALL verify: PASS (11 of 11 runs match)
+logs and outputs kept in <workdir>/verify-quick
+exit 0
+end 2026-12-25T10:24:27Z

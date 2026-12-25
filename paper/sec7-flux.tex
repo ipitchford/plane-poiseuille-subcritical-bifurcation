@@ -1,0 +1,46 @@
+\section{Fixed flux}\label{sec:flux}
+
+\subsection{Formulation and Theorem C}
+Under FL the $\xi$-mean of the first momentum equation is $\partial_tu_0=\frac1Ru_0''+\mean{\varphi_\xi\Delta\varphi}-K(t)$, with $K(t)$ the free perturbation of the mean pressure gradient, and with the constraint $\int u_0\dd y=0$. Integrating over $y$, $K=\frac12\int[\frac1Ru_0''+\mean{\varphi_\xi\Delta\varphi}]\dd y$, so with $\Pi r:=r-\frac12\int_{-1}^1r\dd y$:
+\begin{equation}\label{eq:Ffl}
+\begin{gathered}
+X_0^\fl=\{u_0\in X_0:\textstyle\int u_0\dd y=0\},\qquad Y_0^\fl=\{r\in L^2(-1,1):\textstyle\int r\dd y=0\},\\
+X^\fl=\Xne\times X_0^\fl,\qquad Y^\fl=\Yne\times Y_0^\fl,\\
+F^\fl=\bigl(F_{\neq},\ \Pi[\tfrac1Ru_0''+\mean{\varphi_\xi\Delta\varphi}]\bigr),\qquad\partial_t\fM w=F^\fl(w,R,c).
+\end{gathered}
+\end{equation}
+$F^\fl(w,R,c)=0$ if and only if $F_{\neq}=0$ and $\frac1Ru_0''+\mean{\varphi_\xi\Delta\varphi}=K$ for a constant $K$; by the proof of Lemma~\ref{lem:equiv} (now $\mean{\mathcal N_1}=K$, so $\mathcal N-Ke_1=\nabla q$) this is a travelling wave of \eqref{eq:ns} with flux $4/3$ and pressure $p=-2x/R+K(x-ct)+q(x-ct,y)$.
+
+\begin{theoremC}[closure FL]
+Assume \textup{S1, S2, S3} (the same hypotheses: they concern $k\neq0$ only). Then Theorems A and B hold with $X,Y,F$ replaced by $X^\fl,Y^\fl,F^\fl$, and with $u_0$ in \eqref{eq:u0}, \eqref{eq:J1} replaced by
+\begin{equation}\label{eq:u0fl}
+u_0^\fl:\qquad\tfrac1{R_*}u_0''=-2\alpha\Im(\cj fg)+K,\quad u_0(\pm1)=0,\quad\textstyle\int u_0\dd y=0,
+\end{equation}
+($K$ the constant fixed by the last condition), which defines $\Lfl$ by \eqref{eq:J1}, \eqref{eq:Lambda}; \textup{(N)} is then the condition $\Re\Lfl\neq0$. The perturbations in Theorem B are those of the same period and the same flux.
+\end{theoremC}
+
+\begin{lemma}[the mean mode at fixed flux]\label{lem:mode0}
+$u\mapsto\Pi(u''/R_*)$ is an isomorphism $X_0^\fl\to Y_0^\fl$.
+\end{lemma}
+\begin{proof}
+Injective: $\Pi u''=0$ means that $u''$ is a constant $\kappa'$, so $u=\kappa'(y^2-1)/2$ and $\int u=-2\kappa'/3=0$. Surjective: for $r\in Y_0^\fl$ let $u_a''=R_*r$, $u_a(\pm1)=0$, and $u=u_a+\frac34(\int u_a)(y^2-1)$; then $\int u=0$ and $\Pi(u''/R_*)=\Pi r=r$. Boundedness of the inverse is clear from the formula.
+\end{proof}
+
+\begin{proof}[Proof of Theorem C]
+The proofs of Sections~\ref{sec:setting}--\ref{sec:thmB} use only: (a) $F=L(R,c)+B$ analytic with the symmetry \eqref{eq:equivariance} ($\Pi$ is bounded and commutes with $T_\theta$); (b) Proposition~\ref{prop:kernel}; (c) boundedness of $\fM:X^\fl\to Y^\fl$; (d) the expansions of Section~\ref{sec:lambda}. For (b) the only change is in the mode $k=0$, which is Lemma~\ref{lem:mode0}. For (d): the mean equation at order $|A|^2$ is $\Pi[\frac1{R_*}u_0''+2\alpha\Im(\cj fg)]=0$, which is \eqref{eq:u0fl}; the $E_1$-component of $N$ is unchanged in form.
+\end{proof}
+
+\subsection{An exact relation between the two closures}
+\begin{proposition}\label{prop:closure}
+Let $u_0^\pg$ be defined by \eqref{eq:u0} and $\kappa:=-\frac34\int_{-1}^1u_0^\pg\dd y$. Then $u_0^\fl=u_0^\pg+\kappa U$ and
+\begin{equation}\label{eq:closure}
+\Lfl-\Lpg=\kappa(R_*\sR+i\omega_*),\qquad R_2^\fl=R_2^\pg-\kappa R_*,\qquad c_2^\fl=c_2^\pg+\kappa c_*.
+\end{equation}
+\end{proposition}
+\begin{proof}
+$\delta:=u_0^\fl-u_0^\pg$ solves $\delta''/R_*=K$, $\delta(\pm1)=0$, so $\delta=\kappa U$ with $\kappa=-KR_*/2$, and $\int u_0^\fl=0$ gives $\kappa=-\frac34\int u_0^\pg$. Then $J_1^\fl-J_1^\pg=i\alpha(\kappa Ug-f\kappa U'')=\kappa\,i\alpha(Ug+2f)=\kappa(\frac1{R_*}M_1^2f-\sigma_*g)$ by the Orr--Sommerfeld equation, and by \eqref{eq:Lambda}, \eqref{eq:sigmaR}: $\Lfl-\Lpg=-\kappa(-R_*\sR-\sigma_*)$. The rest follows from the formulas for $R_2$, $c_2$ in Theorem A ($\omega_*=-\alpha c_*$).
+\end{proof}
+
+\begin{remark}[why the two branches are related]\label{rem:rescale}
+If $(u,p)$ solves \eqref{eq:ns} at Reynolds number $R$, then $\hat u(x,y,t)=\vartheta^{-1}u(x,y,t/\vartheta)$, $\hat p=\vartheta^{-2}p$ solves it at $\vartheta R$. A PG wave of amplitude $s$ has flux $\frac43+s^2\int u_0^\pg+O(s^4)$; with $\vartheta=\frac34$ of that flux it becomes an FL wave at $\hat R=R(s)(1+\frac34s^2\int u_0^\pg+O(s^4))$ with speed $c(s)/\vartheta$, and by the uniqueness part of Theorem C it is on the FL branch. This reproduces the last two identities of Proposition~\ref{prop:closure}. So the two branches are the same family of flows up to this rescaling of velocity, time, pressure and Reynolds number; what differs is the class of perturbations in Theorem B, and with it the unstable eigenvalue ($2\Re\Lpg s^2$ against $2\Re\Lfl\hat s^2$; the time rescaling changes $\mu$ only by the factor $\vartheta^{-1}=1+O(s^2)$). The sign of $\Re\Lpg$ does not determine the sign of $\Re\Lfl$ in general: by \eqref{eq:closure} they differ by $\kappa R_*\Re\sR$. Both are certified below.
+\end{remark}

@@ -1,0 +1,32 @@
+\section{A direct computation of the waves (not part of any proof)}\label{sec:float}
+Nothing in this section is certified; it is an illustration, and a check that the formulas of Sections~\ref{sec:thmA}--\ref{sec:flux} describe the waves that a standard discretisation finds. The program \tsc{nonrigorous/\allowbreak{}float\_wave\_check.py 72 3} works in double precision at $\alpha=1.0205474$, with Chebyshev collocation in $y$ ($73$ points) and Fourier modes $k=0,\dots,3$ in $\xi=x-ct$.
+\begin{enumerate}[leftmargin=1.6em]
+\item It locates the discrete neutral point, $R_{*,N}=5772.221777860$ (the certified $R_*$ differs by $3.8\cdot10^{-5}$), and evaluates the formulas of Section~\ref{sec:lambda} with the discrete operators: $\Lpg\approx29.687795-143.762319\,i$, $\Lfl\approx30.956162-172.833480\,i$, $R_2^\pg\approx-17644979.2$, $R_2^\fl\approx-18398834.5$, within about $10^{-7}$ relative to the certified values.
+\item It solves the travelling-wave equations directly by Newton's method, with $\varphi_1(0)=s$ prescribed and $(R,c)$ unknown. The residual uses neither the formula for $\Lambda$ nor any adjoint. The waves are found at $s^2=2.5\cdot10^{-7},\dots,4\cdot10^{-6}$ with residuals below $4\cdot10^{-11}$ (Figure~\ref{fig:waves}); $R(s)<R_{*,N}$ in both closures. Richardson extrapolation from the two smallest amplitudes gives $R_2\approx-17644041$ (PG) and $-18397867$ (FL), within $6\cdot10^{-5}$ relative to the certified values; the remaining difference is consistent with the $O(s^4)$ term.
+\item It computes the eigenvalues of the linearisation about each computed wave, in the co-moving frame, for perturbations of period $2\pi/\alpha$ in the same truncation ($k\le3$). At $s^2=10^{-6}$ the four eigenvalues nearest $0$ are $2.5\cdot10^{-10}$ (the translation eigenvalue, $0$ up to discretisation), $5.88\cdot10^{-5}$, $-4.2\cdot10^{-4}$, $-1.7\cdot10^{-3}$ (PG), against the prediction $2s^2\Re\Lpg=5.94\cdot10^{-5}$ of Theorem B; for FL $6.06\cdot10^{-5}$ against $6.19\cdot10^{-5}$. The positive eigenvalue is the largest real part found in the computed spectrum.
+\end{enumerate}
+The independent check \tsc{nonrigorous/\allowbreak{}collocation\_crosscheck.py} (Chebyshev collocation of the full Orr--Sommerfeld problem, no parity reduction, 256-bit midpoints, $N=96$ and $128$) gives at $(\hat\alpha,\hat R)$ of Theorem E the eigenvalue $\sigma$ within $9\cdot10^{-36}$ of the certified one ($N=128$), $\sigma_\alpha$, $\sR$, $\Re\sigma_{\alpha\alpha}$ and $R_*''\approx221947.998033$, in agreement with the certified values to the accuracy of the difference quotients it uses.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=3cm,y=0.09cm]
+  \draw[->] (0,0) -- (4.3,0) node[right] {\small $s^2\;(\times10^{-6})$};
+  \draw[->] (0,0) -- (0,82) node[left] {\small $R$};
+  \foreach \x in {0,1,2,3,4} \draw (\x,0) -- (\x,-1.2) node[below] {\small $\x$};
+  \foreach \yy/\lab in {5/5700,25/5720,45/5740,65/5760} {\draw (0,\yy) -- (-0.04,\yy) node[left] {\small \lab};}
+  \draw[densely dotted] (0,77.2218) -- (-0.04,77.2218) node[left] {\small $R_*$};
+  \draw[thick] (0,77.2218) -- (4.1,4.8774);
+  \draw[thick,dashed] (0,77.2218) -- (4.1,1.7866);
+  \foreach \x/\y in {0.25/72.828358,0.5/68.470120,1/59.857226,2/43.031853,4/10.880185} \fill (\x,\y) circle (2.2pt);
+  \foreach \x/\y in {0.25/72.640484,0.5/68.095537,1/59.112631,2/41.560280,4/8.002631} \draw (\x,\y) ++(-2.4pt,-2.4pt) rectangle ++(4.8pt,4.8pt);
+  \begin{scope}[shift={(2.45,72)}]
+    \fill (0,0) circle (2.2pt); \draw (0.15,0) node[right] {\small computed waves, PG};
+    \draw (0,-6) ++(-2.4pt,-2.4pt) rectangle ++(4.8pt,4.8pt); \draw (0.15,-6) node[right] {\small computed waves, FL};
+    \draw[thick] (-0.08,-12) -- (0.08,-12); \draw (0.15,-12) node[right] {\small $R_*+R_2^\pg s^2$ (certified slope)};
+    \draw[thick,dashed] (-0.08,-18) -- (0.08,-18); \draw (0.15,-18) node[right] {\small $R_*+R_2^\fl s^2$ (certified slope)};
+  \end{scope}
+\end{tikzpicture}
+\caption{Reynolds number $R$ of the travelling waves computed directly by Newton's method (Section~\ref{sec:float}; double precision, not certified) against $s^2$, where here $s=\varphi_1(0)$ is the centre-line amplitude of the fundamental (it equals the amplitude of Theorem A up to $O(s^3)$, so the slopes at $s=0$ are the same), at $\alpha=1.0205474$, with the lines through $R_*$ whose slopes are the certified $R_2^\pg=-17644980.195\ldots$ and $R_2^\fl=-18398835.459\ldots$ of Theorem D. The discrete neutral point lies $3.8\cdot10^{-5}$ below $R_*$, far below the resolution of the plot. The curvature of the computed points is the $O(s^4)$ term.}\label{fig:waves}
+\end{figure}
+
+What this computation does not show: it does not prove that the computed waves exist, that they are the waves of Theorem A, or that the computed spectrum is the spectrum of the linearisation. It is consistent with the certified constants and provides a useful non-rigorous check of the signs and normalisation factors connecting the analytic formulas, the certificate programs and a direct discretisation.

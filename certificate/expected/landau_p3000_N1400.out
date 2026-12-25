@@ -1,0 +1,97 @@
+prec bits 3000  N 1400  rho_f 5/2  rho_h 3/2  alpha0 = 5102737/5000000
+Newton iterations 9
+x0: R0 = 5772.221816209967797800146577069484811027594173281734930757311613326616
+    w0 = 0.2694247735611468619755157078712055004673480628092078574162906188129269
+Krawczyk box: |R-R0| <= 2^-20*4096, |w-w0| <= 2^-20 : no decision
+Krawczyk box: |R-R0| <= 2^-30*4096, |w-w0| <= 2^-30 : no decision
+Krawczyk box: |R-R0| <= 2^-40*4096, |w-w0| <= 2^-40 : no decision
+Krawczyk box: |R-R0| <= 2^-50*4096, |w-w0| <= 2^-50 : no decision
+Krawczyk box: |R-R0| <= 2^-60*4096, |w-w0| <= 2^-60 : no decision
+Krawczyk box: |R-R0| <= 2^-80*4096, |w-w0| <= 2^-80 : no decision
+Krawczyk box: |R-R0| <= 2^-120*4096, |w-w0| <= 2^-120 : no decision
+Krawczyk box: |R-R0| <= 2^-160*4096, |w-w0| <= 2^-160 : PASS (unique zero in box)
+Krawczyk box: |R-R0| <= 2^-200*4096, |w-w0| <= 2^-200 : PASS (unique zero in box)
+Krawczyk box: |R-R0| <= 2^-400*4096, |w-w0| <= 2^-400 : PASS (unique zero in box)
+Krawczyk box: |R-R0| <= 2^-800*4096, |w-w0| <= 2^-800 : PASS (unique zero in box)
+Krawczyk box: |R-R0| <= 2^-1600*4096, |w-w0| <= 2^-1600 : PASS (unique zero in box)
+Krawczyk box: |R-R0| <= 2^-1800*4096, |w-w0| <= 2^-1800 : PASS (unique zero in box)
+largest box passing: q = 160 ; enclosure taken from q = 1800
+R*     = [5772.221816209967797800146577069484811027594173281734930757311613326616 +/- 1.42e-68]
+omega* = [0.2694247735611468619755157078712055004673480628092078574162906188129269 +/- 5.00e-72]
+c*=omega*/alpha0 = [0.264000254727165893495506144909296227169211408317935901278364 +/- 4.29e-61]
+D(x*) enclosure contains 0: True |D| <= [5.4651e-504 +/- 8.38e-510]
+dD/ds  = [-38221219124673.9503141091523189 +/- 3.00e-17] + [-23413198770425.2233773234149688 +/- 3.22e-17]j  (nonzero: simple zero of the even determinant in s)
+d sigma/dR (implicit, -D_R/D_s) = [1.68250662142260519312839140373782674226332319338880113382550e-6 +/- 3.18e-66] + [8.11277644573083210200085091775356253375600543535543755884059e-6 +/- 1.88e-66]j
+f = f1 + beta f2 with f1(0) = 1, f2(0) = 0 (so f(0) = 1); divisor f2(1) = [1119227426837.1327303 +/- 4.01e-8] + [-360927062802.40635469 +/- 1.01e-9]j  (0 excluded)
+f(1) encl. [+/- 2.92e-502] + [+/- 2.92e-502]j  f'(1) encl. [+/- 2.73e-500] + [+/- 2.73e-500]j  tail const M_f [8.2478e+4 +/- 0.237]
+f''(0) = 2 c_2 = [-1.675873613137581347987054434677959083760 +/- 2.02e-40] + [-1.946857589624671856150348843679001859734e-8 +/- 3.47e-48]j
+f''(1) = [43.27519033154203319652953532370885659494 +/- 2.03e-39] + [-38.60211061449108890680690677955533383142 +/- 3.06e-40]j  (nonzero: with the Lagrange identity this gives phi'(1) = 0, DERIVATION.md section 2)
+odd determinant at (R*, sigma*) = [-28745940050.975327599 +/- 9.87e-11] + [-96173139460.157126918 +/- 2.20e-10]j  (nonzero)
+adjoint: phi = phi1 + betaA phi2 with phi1(0) = 1, phi2(0) = 0 (so phi(0) = 1); divisor phi2(1) = [-86010104921.392103431 +/- 1.03e-10] + [20425723693.577511251 +/- 4.19e-10]j  (0 excluded)
+adjoint: phi(1) encl. [+/- 1.45e-503] + [+/- 1.45e-503]j  phi'(1) encl. [+/- 1.37e-501] + [+/- 1.37e-501]j  (phi'(1) contains 0: True)
+adjoint determinant encl. contains 0: True  |.| <= [9.7071e-508 +/- 1.05e-513]
+I0 = int_0^1 phi (f''-alpha^2 f) = [-5.08627995849715859790850653088 +/- 2.16e-30] + [-0.276900260405368883613458612090 +/- 6.73e-32]j  (nonzero: algebraically simple)
+d sigma/dR (adjoint formula)    = [1.68250662142260519312839140373782674226332319338880113382550e-6 +/- 3.18e-66] + [8.11277644573083210200085091775356253375600543535543755884059e-6 +/- 1.88e-66]j
+  the two enclosures overlap: True
+  Re d sigma/dR > 0 certified.  R* d sigma/dR = [0.0097118014260932868614148634820723164176634643556267 +/- 3.53e-53] + [0.046828745190081870927357452093036199636411214406535 +/- 2.79e-52]j
+u0_P(0) = [-98.75502194530390289001392445084496611443 +/- 3.06e-39] + [+/- 3.46e-531]j
+q = int_0^1 u0_P dy = [-87.06702410293142133025708351077151663660 +/- 1.10e-39] + [+/- 6.91e-531]j
+forcing remainder: |F_n - (P_F)_n| <= epsF * (3/2)^-n, epsF = [3.7133e-258 +/- 4.58e-263]
+odd determinant at (2 alpha0, 2 sigma*) = [-72130613922726456.098 +/- 8.53e-5] + [-34003005141849780.168 +/- 2.31e-4]j  (nonzero: h exists and is unique)
+h(1) encl. [+/- 9.03e-176] + [+/- 9.03e-176]j  h'(1) encl. [+/- 1.20e-173] + [+/- 1.20e-173]j  tail const M_h [2.3829e-260 +/- 3.47e-265]
+h'(0) = [7.097690009415180667768396349146085159951 +/- 8.58e-41] + [-1.075688546499820112944157591954849383375 +/- 3.78e-40]j
+flux check: int_0^1 u0_Q = [+/- 2.16e-482] + [+/- 2.08e-530]j
+
+LANDAU fixed pressure gradient: Lambda_P = [29.6877960131877291218761868548905777528195467668281755802232 +/- 2.78e-59] + [-143.762321664250712956540544546290535630435637945707089466437 +/- 1.92e-58]j
+LANDAU fixed flux             : Lambda_Q = [30.9561624864605510586762253087511224434424378766561752557205 +/- 3.66e-59] + [-172.833482315351196052321139478016671300931059238566312767004 +/- 7.05e-59]j
+  via identity Lambda_P - (3/2) q (sigma + R dsigma/dR) = [30.9561624864605510586762253087511224434424378766561752557205 +/- 3.66e-59] + [-172.833482315351196052321139478016671300931059238566312767004 +/- 7.05e-59]j
+  overlap: True
+Re Lambda_P > 0 and Re Lambda_Q > 0 certified (subcritical in this normalisation).
+mean-flow part and harmonic part of Lambda_P:
+  mean-flow part = [39.47256898734954760861253998083974100505 +/- 3.51e-39] + [-86.99102701981515283240017289949171506907 +/- 1.28e-40]j
+  harmonic part  = [-9.784772974161818486736353125949163252227 +/- 5.42e-41] + [-56.77129464443556012414037164679882056137 +/- 4.49e-39]j
+adjoint-free (bordered) Lambda_P, computed only: 29.6877960131877291218761868548905777528195468 - 143.762321664250712956540544546290535630435638j
+  difference from the adjoint value: 2.5327e-567 - 3.4075e-567j
+adjoint-free (bordered) Lambda_Q, computed only: 30.9561624864605510586762253087511224434424379 - 172.833482315351196052321139478016671300931059j
+  difference from the adjoint value: 2.6737e-567 - 4.0035e-567j
+substitution into the vorticity equation (computed only): |residual_k| / eps^(order of the first neglected term - 2)
+ fixed pressure gradient: f3(1) = 3.59e-873 + 1.55e-875j, f3'(1) = 4.34e-871 + 1.02e-870j (both ~ 0 by construction and by the value of Lambda)
+   y=0.3 eps=1e-3: |r0|/eps^2 = 0.0001338  |r1|/eps^3 = 0.2588  |r2|/eps^2 = 0.006027
+   y=0.3 eps=1e-5: |r0|/eps^2 = 1.338e-8  |r1|/eps^3 = 2.588e-5  |r2|/eps^2 = 6.027e-7
+   y=0.3 eps=1e-7: |r0|/eps^2 = 1.338e-12  |r1|/eps^3 = 2.588e-9  |r2|/eps^2 = 6.027e-11
+   y=0.9 eps=1e-3: |r0|/eps^2 = 0.09299  |r1|/eps^3 = 3.624  |r2|/eps^2 = 0.3227
+   y=0.9 eps=1e-5: |r0|/eps^2 = 9.303e-6  |r1|/eps^3 = 0.0003624  |r2|/eps^2 = 3.228e-5
+   y=0.9 eps=1e-7: |r0|/eps^2 = 9.303e-10  |r1|/eps^3 = 3.624e-8  |r2|/eps^2 = 3.228e-9
+ fixed flux: f3(1) = -6.13e-874 - 7.91e-874j, f3'(1) = -1.54e-872 + 1.43e-871j (both ~ 0 by construction and by the value of Lambda)
+   y=0.3 eps=1e-3: |r0|/eps^2 = 0.004710  |r1|/eps^3 = 0.1654  |r2|/eps^2 = 0.005560
+   y=0.3 eps=1e-5: |r0|/eps^2 = 4.710e-7  |r1|/eps^3 = 1.654e-5  |r2|/eps^2 = 5.559e-7
+   y=0.3 eps=1e-7: |r0|/eps^2 = 4.710e-11  |r1|/eps^3 = 1.654e-9  |r2|/eps^2 = 5.559e-11
+   y=0.9 eps=1e-3: |r0|/eps^2 = 0.07213  |r1|/eps^3 = 3.406  |r2|/eps^2 = 0.3263
+   y=0.9 eps=1e-5: |r0|/eps^2 = 7.215e-6  |r1|/eps^3 = 0.0003406  |r2|/eps^2 = 3.264e-5
+   y=0.9 eps=1e-7: |r0|/eps^2 = 7.215e-10  |r1|/eps^3 = 3.406e-8  |r2|/eps^2 = 3.264e-9
+ control (harmonic part of N_1 with the wrong sign, Lambda = 49.257342 - 30.219732j): |r1|/eps^3 = 2.583  (does not vanish: the check discriminates)
+actual radii of the enclosures (the +/- printed above is limited by the number of digits shown):
+  radius of R*                    : re 4.605e-546  im 0
+  radius of omega*                : re 3.550e-551  im 0
+  radius of d sigma/dR (implicit) : re 1.425e-519  im 1.425e-519
+  radius of d sigma/dR (adjoint)  : re 6.483e-486  im 6.483e-486
+  radius of I0                    : re 1.125e-481  im 1.125e-481
+  radius of q                     : re 7.168e-483  im 6.902e-531
+  radius of Lambda_P              : re 8.655e-138  im 8.655e-138
+  radius of Lambda_Q              : re 8.655e-138  im 8.655e-138
+  radius of Lambda_Q (identity)   : re 8.655e-138  im 8.655e-138
+
+constants of the branch (ball arithmetic on the enclosures above):
+kappa = -(3/2) q = [130.6005361543971319953856252661572749549 +/- 1.65e-39] + [+/- 1.04e-530]j
+BRANCH fixed pressure gradient:
+  R_2 = -Re Lambda / Re(d sigma/dR) = [-17644980.19513640229458801406147979282943 +/- 2.35e-33]  (R_2 < 0 certified: subcritical)
+  c_2 = -(Im Lambda + R_2 Im(d sigma/dR)) / alpha0 = [281.1354978482531424017081984591536494503 +/- 2.83e-38]
+  2 Re Lambda = [59.37559202637545824375237370978115550564 +/- 9.07e-40]  (2 Re Lambda > 0 certified: unstable)
+  radii: R_2 5.144e-132  c_2 4.938e-137  2 Re Lambda 1.731e-137
+BRANCH fixed flux:
+  R_2 = -Re Lambda / Re(d sigma/dR) = [-18398835.45913553207118746776860947635456 +/- 3.77e-33]  (R_2 < 0 certified: subcritical)
+  c_2 = -(Im Lambda + R_2 Im(d sigma/dR)) / alpha0 = [315.6140726605184240290658749143839340296 +/- 4.01e-38]
+  2 Re Lambda = [61.91232497292110211735245061750224488688 +/- 4.88e-39]  (2 Re Lambda > 0 certified: unstable)
+  radii: R_2 5.144e-132  c_2 4.938e-137  2 Re Lambda 1.731e-137
+elapsed 7.2 s
+ALL CHECKS PASSED

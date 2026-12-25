@@ -1,0 +1,53 @@
+\section{The coefficient \texorpdfstring{$\Lambda$}{Lambda}}\label{sec:lambda}
+
+Throughout this section $(R,c)=(R_*,c_*)$, $\sigma_*=i\omega_*$, $g:=M_1f$, and $\cL_k:=\cL_k(R_*,c_*)=L_k(R_*)-k\sigma_*M_k$.
+
+\subsection{Order \texorpdfstring{$|A|^2$}{|A| squared}: second harmonic and mean flow}
+Take $\varphi^{(1)}=AfE_1+\cj A\cj fE_{-1}$, so that $\Delta\varphi^{(1)}=AgE_1+\text{c.c.}$ and
+\[
+\varphi^{(1)}_y=Af'E_1+\text{c.c.},\quad \varphi^{(1)}_\xi=i\alpha AfE_1+\text{c.c.},\quad \Delta\varphi^{(1)}_\xi=i\alpha AgE_1+\text{c.c.},\quad \Delta\varphi^{(1)}_y=Ag'E_1+\text{c.c.}
+\]
+The $E_2$-coefficient of $J(\varphi^{(1)},\Delta\varphi^{(1)})=\varphi_y\Delta\varphi_\xi-\varphi_\xi\Delta\varphi_y$ is $A^2(f'\cdot i\alpha g-i\alpha f\cdot g')=i\alpha A^2(f'g-fg')$. Its $E_0$-coefficient is
+\[
+|A|^2\bigl[f'(-i\alpha\cj g)+\cj{f'}(i\alpha g)-(i\alpha f)\cj{g'}-(-i\alpha\cj f)g'\bigr]=i\alpha|A|^2\bigl[(\cj fg)'-(f\cj g)'\bigr]=-2\alpha|A|^2(\Im\cj fg)'.
+\]
+The mean of $\varphi_\xi\Delta\varphi$ is $\mean{\varphi^{(1)}_\xi\Delta\varphi^{(1)}}=|A|^2(i\alpha f\cj g-i\alpha\cj fg)=2\alpha|A|^2\Im(\cj fg)$. So
+\[
+N(\zeta_A)=\bigl(-i\alpha A^2(f'g-fg')E_2+\text{c.c.},\ 2\alpha|A|^2\Im(\cj fg)\bigr);
+\]
+it has no $E_{\pm1}$ component, hence $\ell(N(\zeta_A))=0$ and $QN(\zeta_A)=N(\zeta_A)$. Define
+\begin{align}
+h\in\cD:&\qquad (L_2(R_*)-2i\omega_*M_2)h=i\alpha(f'g-fg'),\label{eq:h}\\
+u_0\in X_0:&\qquad \tfrac1{R_*}u_0''=-2\alpha\Im(\cj fg),\qquad u_0(\pm1)=0.\label{eq:u0}
+\end{align}
+$h$ exists and is unique by S2 with $k=2$ and Lemma~\ref{lem:fredholm}(b). At $(R_*,c_*)$ the first equation of \eqref{eq:LS} is $L_*V=-QN(\zeta_A+V)$; since $V=O(|A|^2)$ and $N$ is quadratic,
+\begin{equation}\label{eq:V2}
+V(A,R_*,c_*)=V_2(A)+O(|A|^3),\qquad V_2(A):=-(L_*|_{X_1})^{-1}N(\zeta_A)=\bigl(A^2hE_2+\text{c.c.},\ |A|^2u_0\bigr).
+\end{equation}
+(Check: $\cL_2(A^2h)-i\alpha A^2(f'g-fg')=0$ and $\frac1{R_*}|A|^2u_0''+2\alpha|A|^2\Im(\cj fg)=0$.) Since $(\Im\cj ff')'=\Im(\cj ff'')=\Im(\cj fg)$, the mean flow is also $u_0'=-2\alpha R_*\Im(\cj ff')$, i.e.\ $u_0(y)=2\alpha R_*\int_y^1\Im(\cj ff')\dd s$; this is the form used by the primary certificate. The mean flow is the response to the Reynolds stress $\mean{\tilde u_1\tilde u_2}=-2\alpha|A|^2\Im(\cj ff')$.
+
+\subsection{Order \texorpdfstring{$|A|^2A$}{|A| squared times A}: the solvability condition}
+By \eqref{eq:ellL}, $\Phi(A,R_*,c_*)=\ell\bigl(L_*(\zeta_A+V)+N(\zeta_A+V)\bigr)=\ell(N(\zeta_A+V))=\ell(N(\zeta_A))+2\ell(B(\zeta_A,V))+\ell(N(V))=2\ell(B(\zeta_A,V_2(A)))+O(|A|^4)$. So $\Lambda|A|^2A$ is $\ell$ of the $E_1$-part of the terms of $N(\zeta_A+V_2)$ that are bilinear in $(\zeta_A,V_2)$. With $m:=M_2h$ these are, from $N_{\neq}=-u_0\Delta\varphi_\xi+u_0''\varphi_\xi-\Pne J(\varphi,\Delta\varphi)$:
+\begin{enumerate}[label=(\arabic*)]
+\item mean flow times fundamental: $-|A|^2u_0\cdot i\alpha Ag+|A|^2u_0''\cdot i\alpha Af=-i\alpha|A|^2A(u_0g-fu_0'')$;
+\item second harmonic times conjugate fundamental, in $J(\varphi,\Delta\varphi)$ with $\varphi=\varphi^{(1)}+\varphi^{(2)}$, $\varphi^{(2)}=A^2hE_2+\text{c.c.}$ The $E_{-1}$-coefficients of $(\varphi^{(1)}_y,\varphi^{(1)}_\xi,\Delta\varphi^{(1)}_\xi,\Delta\varphi^{(1)}_y)$ are $\cj A(\cj{f'},-i\alpha\cj f,-i\alpha\cj g,\cj{g'})$; the $E_2$-coefficients of $(\varphi^{(2)}_y,\varphi^{(2)}_\xi,\Delta\varphi^{(2)}_\xi,\Delta\varphi^{(2)}_y)$ are $A^2(h',2i\alpha h,2i\alpha m,m')$. The $E_1$-coefficient of $\varphi^{(1)}_y\Delta\varphi^{(2)}_\xi-\varphi^{(1)}_\xi\Delta\varphi^{(2)}_y+\varphi^{(2)}_y\Delta\varphi^{(1)}_\xi-\varphi^{(2)}_\xi\Delta\varphi^{(1)}_y$ is therefore
+\begin{equation}\label{eq:Jharm}
+|A|^2A\bigl[\cj{f'}\cdot2i\alpha m+i\alpha\cj f\cdot m'-i\alpha h'\cj g-2i\alpha h\cj{g'}\bigr].
+\end{equation}
+\end{enumerate}
+Since $J$ enters $N_{\neq}$ with a minus sign, (1) and \eqref{eq:Jharm} give: the $E_1$-coefficient of $N(\zeta_A+V_2)$ at order $|A|^2A$ is $-|A|^2AJ_1$ with
+\begin{equation}\label{eq:J1}
+J_1:=i\alpha\bigl[(u_0g-fu_0'')+2\cj f'm+\cj fm'-h'\cj g-2h\cj g'\bigr],\qquad m=M_2h,
+\end{equation}
+and
+\begin{equation}\label{eq:Lambda}
+\Lambda=-\frac{\ip{f^*}{J_1}}{\ip{f^*}{M_1f}} .
+\end{equation}
+Since $\Phi=A\gamma(|A|^2,R_*,c_*)$ and $\gamma(0,R_*,c_*)=0$, this $\Lambda$ is $\partial_t\gamma(0,R_*,c_*)$ of \eqref{eq:Lambdadef}, the coefficient in Theorem A. It splits as $\Lambda=\Lambda^{\mathrm{mean}}+\Lambda^{\mathrm{harm}}$, the contributions of the first bracket of \eqref{eq:J1} (mean flow) and of the remaining four terms (second harmonic); the certificates print both parts.
+
+The amplitude in Theorem A is normalised by $f(0)=1$ through $s=\ip{f^*}{M_1\varphi_1}/\ip{f^*}{M_1f}$. Any other amplitude $\hat s=s+O(s^3)$, for instance $\hat s=\varphi_1(0)$, gives the same $R_2$ and $c_2$. Replacing $f$ by $\lambda f$ multiplies $\Lambda$, $R_2$ and $c_2$ by $|\lambda|^2$ and divides $|s|$ by $|\lambda|$, so $R_2s^2$ and $c_2s^2$ are unchanged; the signs of $\Re\Lambda$ and of $R_2$ do not depend on the normalisation.
+
+\subsection{The same formulas in the variables of the programs}\label{sec:programvars}
+The primary certificate works with the bilinear pairing $\int\phi v\dd y$, the adjoint eigenfunction $\phi=\cj{f^*}$, and $\sigma_*=-i\omega$ with $\omega=-\omega_*>0$. In those variables its equations read: the second harmonic solves $(2\sigma_*+2i\alpha U)M_2h-2i\alpha U''h-\frac1{R_*}M_2^2h=i\alpha(ff'''-f'f'')$, which is $-(L_2-2\sigma_*M_2)h=-i\alpha(f'g-fg')$, i.e.\ \eqref{eq:h}; the mean flow is $u_0'=-2\alpha R_*\Im(\cj ff')$, i.e.\ \eqref{eq:u0}; the cubic forcing is $N_1=i\alpha\{u_0''f-u_0M_1f-\cj f(M_2h)'-2\cj f'M_2h+2h(M_1\cj f)'+h'M_1\cj f\}=-J_1$; and $\Lambda=\int\phi N_1/\int\phi M_1f$, which is \eqref{eq:Lambda}. Its printed quantity $I_0=\int_0^1\phi M_1f\dd y$ equals $\frac12\ip{f^*}{M_1f}$ because the integrand is even. The second implementation uses the conventions of this paper directly, with $F_2=-i\alpha(f'g-fg')$ and $(2\sigma_*M_2-L_2)h=F_2$, which is \eqref{eq:h}.
+
+The coefficient identities of this section (the $E_2$, mean and $E_1$ coefficients of the nonlinearity, and the fixed-flux identity of Proposition~\ref{prop:closure} at the level of $J_1$) are also checked exactly by a short computer-algebra script, \tsc{symbolic/\allowbreak{}landau\_formula\_check.py}, which treats $f$, $\cj f$, $h$, $\cj h$, $u_0$ as independent symbolic functions. The script labels $J_1$ as ``(6.5)'' and the closure identity as ``(8.3)''; these are \eqref{eq:J1} and \eqref{eq:closure} here. The primary certificate also checks the expansion against the vorticity equation itself, by substitution at two points in $y$ with the nonlinear term evaluated in physical space (Appendix~\ref{app:bundle}); that check is computed, not certified.

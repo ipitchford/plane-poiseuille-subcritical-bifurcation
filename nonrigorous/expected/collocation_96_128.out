@@ -1,0 +1,18 @@
+N = 96 collocation points: at (alpha_hat, R_hat) of the certificate
+   sigma                = -4.87051341141e-24 + -0.269424792442301389908322876267 i
+   |sigma - i omega_cert| = 4.9304e-24    (certificate: Re sigma = 0 at R*(alpha), Im sigma = -0.26942479244230138990832...)
+   sigma_alpha (central difference, h = 1e-8) = -1.18845432249e-17 + -0.38309880576149490597 i   (certificate: Re = 0 at the minimum, Im = -0.38309880576149492058...)
+   Re sigma_alpha,alpha (second difference)    = -0.373428889595278   (certificate: -0.37342888959527780346...; the difference quotient itself has an O(h^2) error)
+   sigma_R (central difference, h = 1e-4)      = 1.68250623075713e-6 + 8.11277707794957e-6 i   (certificate: 1.68250623075713396e-6 + 8.11277707794957250e-6 i)
+   -Re sigma_alpha,alpha / Re sigma_R          = 221947.998033   (certificate: d^2R*/d alpha^2 = 221947.998033406...)
+   at alpha = 1, R = 5814.8287571131104408...: sigma = -3.91796165934e-24 + -0.261232741455707088491580702644 i   (certificate: Re = 0, Im = -0.26123274145570708849157995...)
+   CPU seconds so far: 3.9
+N = 128 collocation points: at (alpha_hat, R_hat) of the certificate
+   sigma                = 7.23364751606e-36 + -0.269424792442301389908322110091 i
+   |sigma - i omega_cert| = 8.8074e-36    (certificate: Re sigma = 0 at R*(alpha), Im sigma = -0.26942479244230138990832...)
+   sigma_alpha (central difference, h = 1e-8) = -1.18844605567e-17 + -0.38309880576149490597 i   (certificate: Re = 0 at the minimum, Im = -0.38309880576149492058...)
+   Re sigma_alpha,alpha (second difference)    = -0.373428889595278   (certificate: -0.37342888959527780346...; the difference quotient itself has an O(h^2) error)
+   sigma_R (central difference, h = 1e-4)      = 1.68250623075713e-6 + 8.11277707794957e-6 i   (certificate: 1.68250623075713396e-6 + 8.11277707794957250e-6 i)
+   -Re sigma_alpha,alpha / Re sigma_R          = 221947.998033   (certificate: d^2R*/d alpha^2 = 221947.998033406...)
+   at alpha = 1, R = 5814.8287571131104408...: sigma = 5.43010570569e-36 + -0.261232741455707088491579953079 i   (certificate: Re = 0, Im = -0.26123274145570708849157995...)
+   CPU seconds so far: 11.4

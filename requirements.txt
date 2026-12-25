@@ -1,0 +1,8 @@
+# The versions that produced the reference outputs in <folder>/expected/ (ENVIRONMENT.md).
+# python-flint (Arb ball arithmetic) for the certificates; SymPy (with mpmath) for the symbolic check;
+# NumPy and SciPy for the floating-point illustrations.
+python-flint==0.9.0
+sympy==1.14.0
+mpmath==1.3.0
+numpy==2.4.4
+scipy==1.17.1

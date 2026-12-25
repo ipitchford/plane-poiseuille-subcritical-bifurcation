@@ -1,0 +1,58 @@
+\section{Results at the wavenumber \texorpdfstring{$\alpha_0=1.0205474$}{alpha0 = 1.0205474}}\label{sec:alpha0}
+
+\begin{theoremD}
+Let $\alpha_0=10205474/10^7$. There is exactly one pair $(R_*,\omega_*)$ with $|R_*-R_0|\le2^{-148}$ and $|\omega_*-\omega_0|\le2^{-160}$ such that the even boundary determinant at wavenumber $\alpha_0$ and Reynolds number $R_*$ vanishes at $\sigma=i\omega_*$, where $R_0$ and $-\omega_0$ are the decimals (66 and 70 digits after the point) that the primary certificate prints as \tsc{R0} and \tsc{w0}. For this pair
+\begin{gather*}
+R_*=5772.22181620996779780014657\ldots,\qquad\omega_*=-0.269424773561146861975515\ldots,\\
+c_*=0.264000254727165893495506\ldots,
+\end{gather*}
+and S1, S2, S3 hold, and N holds for both closures, with the values in Table~\ref{tab:alpha0} (which gives more digits). Consequently Theorems A, B, C apply at $(\alpha_0,R_*)$: in both closures a real-analytic branch of travelling waves of period $2\pi/\alpha_0$ bifurcates subcritically, unique up to translation among nearby solutions other than the laminar flow,
+\begin{align*}
+\text{PG:}\quad R(s)&=R_*-17\,644\,980.195136402294\ldots\,s^2+O(s^4), & c(s)&=c_*+281.13549\ldots\,s^2+O(s^4),\\
+\text{FL:}\quad R(s)&=R_*-18\,398\,835.459135532071\ldots\,s^2+O(s^4), & c(s)&=c_*+315.61407\ldots\,s^2+O(s^4),
+\end{align*}
+and for small $s\neq0$ each wave has the positive real eigenvalue
+\[
+\mu(s)=59.3755920263754\ldots\,s^2+O(s^4)\ \ \text{(PG)},\qquad \mu(s)=61.9123249729211\ldots\,s^2+O(s^4)\ \ \text{(FL)},
+\]
+so every small wave is spectrally unstable. The Lyapunov--Schmidt amplitude $s$ is defined by the projection in Theorem A and the eigenfunction is normalised by $f(0)=1$; consequently the centre-line amplitude of the fundamental is $\varphi_1(0)=s+O(s^3)$.
+\end{theoremD}
+
+\begin{proof}
+The primary certificate (\tsc{certificate/\allowbreak{}landau\_cert.py 3000 1400}, 3000-bit balls, truncation $N=1400$, weights $\rho_f=\frac52$, $\rho_h=\frac32$) proves, with the methods of Section~\ref{sec:certificate}: the Krawczyk test passes on the box $|R-R_0|\le2^{-160}\cdot4096$, $|\omega-\omega_0|\le2^{-160}$ (C1); $\partial_sD_{\mathrm e}\neq0$ and $D_{\mathrm o}\neq0$ at the zero (C2, Lemma~\ref{lem:parity}); $z_2(1)\neq0$ and $\psi_2^*(1)\neq0$ (the program prints both balls and stops otherwise), $f''(1)\neq0$ and $\ip{f^*}{M_1f}\neq0$ (C3, Lemmas~\ref{lem:adjoint}(i) and~\ref{lem:parity}(c)); $D_{\mathrm o}\neq0$ at $(2\alpha_0,2\sigma_*)$ and the existence of $h$; $\Re\sR>0$, by \eqref{eq:sigmaR2} and by $-\partial_RD_{\mathrm e}/\partial_sD_{\mathrm e}$, the two enclosures overlapping (C5); $\Re\Lpg>0$ and $\Re\Lfl>0$, with $\Lfl$ also obtained from \eqref{eq:closure} with overlapping enclosures (C6). The non-resonance certificate (\tsc{certificate/\allowbreak{}nonres\_cert.py 4000}) repeats the Krawczyk step and proves $D_{\mathrm e}\neq0$ and $D_{\mathrm o}\neq0$ at $(k\alpha_0,R_*,k\sigma_*)$ for $k=2,\dots,62$ (truncation $N=1400+60k$), and $(63\alpha_0)^2=4133.78\ldots>R_*/\sqrt2=4081.57\ldots$ (C4, with Lemma~\ref{lem:energy}(b)). The conclusions follow from Theorems A--C and the formulas there.
+\end{proof}
+
+\begin{table}[ht]
+\caption{Certified constants at $\alpha_0=10205474/10^7$ (primary certificate; for the quantities independently recomputed by the second implementation, every printed digit agrees, as listed in Section~\ref{sec:second}). Each decimal differs from the exact value by less than one unit in its last digit. Conventions of Section~\ref{sec:conventions}; $f(0)=1$.}\label{tab:alpha0}
+\footnotesize
+\begin{tabular}{@{}lll@{}}
+\toprule
+quantity & real part & imaginary part \\
+\midrule
+$R_*$ & $5772.2218162099677978001465770695$ & \\
+$\omega_*$ & $-0.269424773561146861975515707871$ & \\
+$c_*=-\omega_*/\alpha_0$ & $0.264000254727165893495506144909$ & \\
+$10^6\,\sR$ & $1.68250662142260519312839140374$ & $8.11277644573083210200085091775$ \\
+$R_*\sR$ & $0.00971180142609328686141486348207$ & $0.0468287451900818709273574520930$ \\
+$\ip{f^*}{M_1f}$ (Lemma~\ref{lem:adjoint}, $f^*(0)=1$) & $-10.17255991699431719581701$ & $-0.5538005208107377672269172$ \\
+$\Lpg$ & $29.6877960131877291218761868549$ & $-143.762321664250712956540544546$ \\
+\quad mean-flow part & $39.4725689873495476086125399808$ & $-86.9910270198151528324001728995$ \\
+\quad second-harmonic part & $-9.78477297416181848673635312595$ & $-56.7712946444355601241403716468$ \\
+$\Lfl$ & $30.9561624864605510586762253088$ & $-172.833482315351196052321139478$ \\
+\quad mean-flow part$^{a}$ & $40.7409354606223695454125784347$ & $-116.062187670915635928180767831$ \\
+$\kappa=-\frac34\int u_0^\pg$ & $130.600536154397131995385625266$ & \\
+$R_2^\pg$ & $-17644980.1951364022945880140615$ & \\
+$R_2^\fl$ & $-18398835.4591355320711874677686$ & \\
+$c_2^\pg$ & $281.135497848253142401708198459$ & \\
+$c_2^\fl$ & $315.614072660518424029065874914$ & \\
+$2\Re\Lpg$ & $59.3755920263754582437523737098$ & \\
+$2\Re\Lfl$ & $61.9123249729211021173524506175$ & \\
+\bottomrule
+\multicolumn{3}{@{}l}{\footnotesize $^{a}$ printed by the second implementation only; it equals $\Lfl$ minus the second-harmonic part.}
+\end{tabular}
+\end{table}
+
+The widths of the underlying enclosures are much smaller than the digits shown: in the primary run the ball around $R_*$ has radius $4.6\cdot10^{-546}$, around $\omega_*$ $3.6\cdot10^{-551}$, around $\Lambda$ $8.7\cdot10^{-138}$, and around $R_2$ $5.1\cdot10^{-132}$. The numbers are limited only by the number of digits printed. Proposition~\ref{prop:closure} can be read off the table: $R_2^\fl-R_2^\pg=-753855.2639991\ldots=-\kappa R_*$, and the mean-flow parts of $\Lpg$ and $\Lfl$ differ by $\kappa(R_*\sR+i\omega_*)$ while the second-harmonic parts coincide.
+
+\subsection{The second implementation}\label{sec:second}
+The second implementation (\tsc{second\_implementation/\allowbreak{}ppf\_neutral\_hardened.py 2000 4000}; truncation $N=2000/2001$, 4000-bit balls, Lemma~\ref{lem:majorant} and Corollary~\ref{cor:W} for the tails) was written separately from the primary certificate and uses a different normalisation of the basis, a different tail bound, a different existence argument and a different form of the adjoint argument (Lemma~\ref{lem:adjoint}(ii)). It proves: for every $R$ in the interval $\hat R\pm2^{-2600}$, with $\hat R$ the 70-digit decimal of $R_*$ above, there is exactly one zero $\sigma(R)$ of $D_{\mathrm e}$ in a square of half-width $4.2\cdot10^{-752}$, it is simple, $\Re\sigma'(R)>0$, and $\Re\sigma(\hat R\mp2^{-2600})=\mp3.53157\ldots\cdot10^{-789}$; hence exactly one neutral $R$ in that interval. At it, $D_{\mathrm o}\neq0$, $\ip{f^*}{M_1f}\neq0$, $D_{\mathrm e}\neq0$ and $D_{\mathrm o}\neq0$ at $(k\alpha_0,k\sigma)$ for $k=2,\dots,74$, $(75\alpha_0)^2=5858.53\ldots>R$ (Lemma~\ref{lem:energy}(a)), and $\Re\Lpg>0$, $\Re\Lfl>0$, with $\Lambda$ enclosed in balls of radius $1.5\cdot10^{-581}$. Every digit it prints for $R_*$, $\omega_*$, $c_*$, $\sR$, $\ip{f^*}{M_1f}$, $\Lpg$, $\Lfl$ (with their mean-flow and harmonic parts) and $R_2$ coincides with the corresponding digits of the primary certificate. Its neutral point is the point of Theorem~D: it is a zero of the same map inside the Krawczyk box, where that zero is unique. The statement ``a second implementation agrees'' in this paper refers to $\alpha_0$ only.

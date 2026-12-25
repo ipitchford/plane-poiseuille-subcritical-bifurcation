@@ -1,0 +1,106 @@
+\section{Theorem A: the branch of travelling waves}\label{sec:thmA}
+
+\begin{theoremA}[closure PG]
+Assume \textup{S1, S2, S3} at $(\alpha,R_*)$, and let $f$, $f^*$ be as in \textup{S1}. Then there exist $s_0>0$ and real-analytic maps $s\mapsto(w(s),R(s),c(s))$ from $(-s_0,s_0)$ into $X\times(0,\infty)\times\R$ such that:
+\begin{enumerate}[label=\arabic*.]
+\item $F(w(s),R(s),c(s))=0$ for all $s$; $w(0)=0$, $R(0)=R_*$, $c(0)=c_*=-\omega_*/\alpha$; $w(s)\neq0$ for $s\neq0$. By Lemma~\ref{lem:equiv} each $w(s)$, $s\neq0$, is a travelling wave of \eqref{eq:ns} with period $2\pi/\alpha$, speed $c(s)$, Reynolds number $R(s)$ and unchanged mean pressure gradient.
+\item $R$ and $c$ are even: $R(s)=\cR(s^2)$, $c(s)=\cC(s^2)$ with $\cR,\cC$ real-analytic near $0$, and $w(-s)=T_{\pi/\alpha}w(s)$. With $h$ and $u_0$ defined in \eqref{eq:h}, \eqref{eq:u0},
+\begin{align*}
+w(s)&=\bigl(sfE_1+s^2hE_2+\text{c.c.},\ s^2u_0\bigr)+O(s^3)\ \text{in }X,\\
+R(s)&=R_*+R_2s^2+O(s^4),\qquad R_2=-\Re\Lambda/\Re\sR,\\
+c(s)&=c_*+c_2s^2+O(s^4),\qquad c_2=-(\Im\Lambda+R_2\Im\sR)/\alpha,
+\end{align*}
+with $\Lambda$ given by \eqref{eq:Lambda}. The amplitude is intrinsic: $s=\ip{f^*}{M_1\varphi_1}/\ip{f^*}{M_1f}$ for $w(s)=(\varphi,u_0)$.
+\item (Local uniqueness.) There is $\varepsilon>0$ such that every solution $(w,R,c)\in X\times\R\times\R$ of $F(w,R,c)=0$ with $\|w\|_X+|R-R_*|+|c-c_*|<\varepsilon$ is either the laminar flow $w=0$ or of the form $w=T_\theta w(s)$, $R=R(s)$, $c=c(s)$ for some $\theta\in\R$ and $s\in(0,s_0)$.
+\item If moreover \textup{(N)} holds, $R_2\neq0$: for small $s\neq0$ the waves exist only on one side of $R_*$. If $\Re\sR>0$ and $\Re\Lambda>0$ then $R_2<0$ (subcritical: the waves exist for $R<R_*$).
+\end{enumerate}
+\end{theoremA}
+
+Theorem A is a theorem of classical type, a Hopf bifurcation with translation symmetry treated by a Lyapunov--Schmidt reduction, as in Joseph and Sattinger \cite{JS72}, Iooss \cite{Ioo72} and, for plane Poiseuille flow, Chen and Joseph \cite{CJ73}; no novelty is claimed for it. It is proved here in full because the certificates must be matched to precise hypotheses and to a precise formula for $\Lambda$. The proof occupies the rest of this section and Section~\ref{sec:lambda}.
+
+\subsection{Kernel, range and projections}
+Let $L_*:=L(R_*,c_*)$ and $e:=(fE_1,0)$, an element of the complexification $X_\C$; $\cj e$ is its conjugate. For $A\in\C$ put $\zeta_A:=Ae+\cj A\cj e\in X$. On $Y_\C$ define the bounded functional
+\[
+\ell(r,r_0):=\ip{f^*}{r_1}/\ip{f^*}{M_1f}\qquad(r_1\text{ the }E_1\text{-coefficient of }r).
+\]
+Then $\ell(\fM e)=1$, $\ell(\fM\cj e)=0$, $\ell(T_\theta r)=e^{i\alpha\theta}\ell(r)$, and for every $w\in X_\C$
+\begin{equation}\label{eq:ellL}
+\ell(L_*w)=\frac{\ip{f^*}{(L_1(R_*)-i\omega_*M_1)\varphi_1}}{\ip{f^*}{M_1f}}=\frac{\ip{(L_1^*+i\omega_*M_1)f^*}{\varphi_1}}{\ip{f^*}{M_1f}}=0
+\end{equation}
+by \eqref{eq:Lk}. For real $r\in Y$ let $Qr:=r-\ell(r)\fM e-\cj{\ell(r)}\fM\cj e$. $Q$ is a bounded projection ($\ell(Qr)=0$), its range is $\ker\ell\cap Y$, and $Q$ commutes with $T_\theta$. Let $X_1:=\{w\in X:\ell(\fM w)=0\}$. Every $w\in X$ is uniquely $w=\zeta_A+v$ with $A=\ell(\fM w)$ and $v\in X_1$.
+
+\begin{proposition}\label{prop:kernel}
+Under \textup{S1} and \textup{S2}: $\ker L_*=\{\zeta_A:A\in\C\}$, $\operatorname{Range}L_*=QY$, and $L_*$ restricted to $X_1$ is an isomorphism of $X_1$ onto $QY$.
+\end{proposition}
+\begin{proof}
+$L_*$ acts mode by mode: $\cL_k(R_*,c_*)=L_k(R_*)-ik\omega_*M_k$ on $\varphi_k$ ($k\neq0$) and $\frac1{R_*}\frac{\mathrm d^2}{\mathrm dy^2}$ on $u_0$. The latter is an isomorphism $X_0\to Y_0$. For $k\ge2$, $\cL_k(R_*,c_*)$ is injective on $\cD$ by S2, hence an isomorphism $\cD\to L^2$ (Lemma~\ref{lem:fredholm}(b)); for $k\le-2$ conjugate. For $|k|\ge k_0:=(2R_*)^{1/2}/\alpha$ its inverse is bounded from $L^2$ to $(\cD,|\cdot|_{4,k\alpha})$ by a constant independent of $k$ (Lemma~\ref{lem:large}(b)); for the finitely many $2\le|k|<k_0$ it is bounded as well. For $k=1$, $T:=L_1(R_*)-i\omega_*M_1$ has kernel $\operatorname{span}\{f\}$ and range $\{r:\ip{f^*}r=0\}$ (S1, Lemma~\ref{lem:fredholm}(c)), and $T$ restricted to the closed subspace $\cD_1:=\{p\in\cD:\ip{f^*}{M_1p}=0\}$ is a bounded bijection onto its range (injective because $\ip{f^*}{M_1f}\neq0$), with bounded inverse by the open mapping theorem. Consequently: $L_*w=0$ if and only if $\varphi_k=0$ for $|k|\ge2$, $u_0=0$ and $\varphi_1\in\operatorname{span}\{f\}$; by \eqref{eq:ellL} $\operatorname{Range}L_*\subset QY$; and for $(r,r_0)\in QY$ the element with $\varphi_k=\cL_k(R_*,c_*)^{-1}r_k$ ($|k|\ge2$), $\varphi_1=(T|_{\cD_1})^{-1}r_1$, $\varphi_{-1}=\cj{\varphi_1}$, $u_0''=R_*r_0$ lies in $X_1$, is mapped to $(r,r_0)$, and has $X$-norm at most $C\|(r,r_0)\|_Y$.
+\end{proof}
+
+\subsection{Lyapunov--Schmidt reduction}
+Write $w=\zeta_A+v$, $v\in X_1$. Then $F(w,R,c)=0$ is equivalent to the pair
+\begin{equation}\label{eq:LS}
+G(v,A,R,c):=QF(\zeta_A+v,R,c)=0,\qquad \ell\bigl(F(\zeta_A+v,R,c)\bigr)=0.
+\end{equation}
+$G:X_1\times\C\times(0,\infty)\times\R\to QY$ is real-analytic (Lemma~\ref{lem:analytic}), $G(0,0,R_*,c_*)=0$, and $D_vG(0,0,R_*,c_*)=QL_*|_{X_1}=L_*|_{X_1}$ is an isomorphism (Proposition~\ref{prop:kernel}). By the analytic implicit function theorem there are $\rho_0,\rho_1,\delta>0$ and a real-analytic map $V:\{|A|<\rho_0\}\times\{|R-R_*|<\delta\}\times\{|c-c_*|<\delta\}\to X_1$ such that, in that set, $G(v,A,R,c)=0$ with $\|v\|_X<\rho_1$ if and only if $v=V(A,R,c)$. Since $F(0,R,c)=0$,
+\begin{equation}\label{eq:V0}
+V(0,R,c)=0.
+\end{equation}
+By \eqref{eq:equivariance}, $T_\theta\zeta_A=\zeta_{e^{i\alpha\theta}A}$, $QT_\theta=T_\theta Q$, $T_\theta X_1=X_1$ and the isometry of $T_\theta$, the function $T_\theta V(A,R,c)$ solves $G(\cdot,e^{i\alpha\theta}A,R,c)=0$ in the ball of radius $\rho_1$, so
+\begin{equation}\label{eq:Vequiv}
+V(e^{i\alpha\theta}A,R,c)=T_\theta V(A,R,c).
+\end{equation}
+Define the reduced function $\Phi(A,R,c):=\ell\bigl(F(\zeta_A+V(A,R,c),R,c)\bigr)\in\C$. Because $QF(\zeta_A+V)=0$ and $F$ is real,
+\begin{equation}\label{eq:reduced}
+F(\zeta_A+V(A,R,c),R,c)=\Phi(A,R,c)\,\fM e+\cj{\Phi(A,R,c)}\,\fM\cj e,
+\end{equation}
+and $\Phi(e^{i\alpha\theta}A,R,c)=e^{i\alpha\theta}\Phi(A,R,c)$.
+
+\begin{lemma}[form of the reduced equation]\label{lem:gamma}
+There is a complex-valued function $\gamma(t,R,c)$, real-analytic near $(0,R_*,c_*)$, with $\Phi(A,R,c)=A\,\gamma(|A|^2,R,c)$.
+\end{lemma}
+\begin{proof}
+$\Phi$ is real-analytic in $(\Re A,\Im A,R,c)$, so it has a power series $\sum c_{pqmn}A^p\cj A^q(R-R_*)^m(c-c_*)^n$, absolutely convergent for $|A|<\rho$, $|R-R_*|<\rho$, $|c-c_*|<\rho$. The equivariance for all $\theta$ gives $c_{pqmn}(e^{i(p-q)\alpha\theta}-e^{i\alpha\theta})=0$, so $c_{pqmn}=0$ unless $p=q+1$. Put $\gamma(t,R,c)=\sum c_{q+1,q,m,n}t^q(R-R_*)^m(c-c_*)^n$, which converges absolutely for $|t|<\rho^2$.
+\end{proof}
+
+So the small solutions of $F=0$ are: $A=0$ (then $w=V(0,R,c)=0$, the laminar flow), or
+\begin{equation}\label{eq:gamma0}
+\gamma(|A|^2,R,c)=0,
+\end{equation}
+two real equations for $(R,c)$ at a given amplitude.
+
+\subsection{The coefficients of \texorpdfstring{$\gamma$}{gamma} at first order}\label{sec:coeffs}
+\begin{lemma}\label{lem:gamma1}
+$\gamma(0,R_*,c_*)=0$, $\partial_R\gamma(0,R_*,c_*)=\sR$, $\partial_c\gamma(0,R_*,c_*)=i\alpha$.
+\end{lemma}
+\begin{proof}
+At $(R_*,c_*)$, $G=0$ reads $L_*V=-QN(\zeta_A+V)$, so $V(A,R_*,c_*)=O(|A|^2)$. Now $\gamma(0,R,c)$ is the coefficient of $A$ in $\Phi$, namely $\ell\bigl(L(R,c)(e+V_A(R,c))\bigr)$ with $V_A:=\partial_AV(0,R,c)$ (Wirtinger derivative), and $V_A(R_*,c_*)=0$. At $(R_*,c_*)$ this is $\ell(L_*e)=0$. Differentiating in $R$ at $(R_*,c_*)$: $\ell(\partial_RLe)+\ell(\partial_RLV_A)+\ell(L_*\partial_RV_A)=\ell(\partial_RLe)$ by $V_A(R_*,c_*)=0$ and \eqref{eq:ellL}; and $\partial_RL(\varphi,u_0)=-R^{-2}(\Delta^2\varphi,u_0'')$, so $\ell(\partial_RLe)=-R_*^{-2}\ip{f^*}{M_1^2f}/\ip{f^*}{M_1f}=\sR$. Likewise $\partial_cL(\varphi,u_0)=(\partial_\xi\Delta\varphi,0)$ and $\ell(\partial_cLe)=\ip{f^*}{i\alpha M_1f}/\ip{f^*}{M_1f}=i\alpha$.
+\end{proof}
+
+\begin{proof}[Proof of Remark~\ref{rem:sigmaR}]
+Let $R$ and $c$ be complex, near $R_*$ and $c_*$. The operator $\cL_1(R,c)=L_1(R)+i\alpha cM_1$ is a polynomial in $(1/R,c)$ with coefficients in $B(\cD,L^2)$. Define the bounded operator $S(R,c):\cD_1\times\C\to L^2$, $S(R,c)(v,\gamma):=\cL_1(R,c)v-\gamma M_1f$. $S(R_*,c_*)$ is an isomorphism: $T=\cL_1(R_*,c_*)$ maps $\cD_1$ bijectively onto $\{r:\ip{f^*}r=0\}$ (proof of Proposition~\ref{prop:kernel}), and $M_1f$ spans a complement of that hyperplane (S1). Hence $S(R,c)$ is invertible for $(R,c)$ in a complex neighbourhood of $(R_*,c_*)$, with inverse holomorphic in $(R,c)$ (Neumann series). Put $(v_1,\gamma_0)(R,c):=-S(R,c)^{-1}\cL_1(R,c)f$, the unique solution in $\cD_1\times\C$ of
+\begin{equation}\label{eq:S}
+\cL_1(R,c)(f+v_1)=\gamma_0M_1f.
+\end{equation}
+For real $(R,c)$, $\gamma_0(R,c)=\gamma(0,R,c)$: the Wirtinger derivative $\partial_A$ of \eqref{eq:reduced} at $A=0$ reads $L(R,c)(e+V_A)=\gamma(0,R,c)\fM e$, whose $E_1$-coefficient is \eqref{eq:S} with $v_1=(V_A)_1\in\cD_1$ and $\gamma_0=\gamma(0,R,c)$. So $\gamma_0$ is the holomorphic extension of $\gamma(0,\cdot,\cdot)$, and by Lemma~\ref{lem:gamma1} $\gamma_0(R_*,c_*)=0$, $\partial_R\gamma_0=\sR$, $\partial_c\gamma_0=i\alpha$ there. Eigenvalues: let $(R,c)$ be near $(R_*,c_*)$ and $\sigma=-i\alpha c$. If $\gamma_0(R,c)=0$ then \eqref{eq:S} says that $\sigma$ is an Orr--Sommerfeld eigenvalue at $(\alpha,R)$ with eigenfunction $f+v_1\neq0$ ($f\notin\cD_1$). Conversely let $(L_1(R)-\sigma M_1)p=0$, $p\in\cD\setminus\{0\}$, and write $p=af+v$, $a\in\C$, $v\in\cD_1$ (possible because $\ip{f^*}{M_1f}\neq0$). Then $S(R,c)(v,0)=-a\cL_1(R,c)f$, so $(v,0)=a(v_1,\gamma_0)$ by injectivity of $S(R,c)$; $a=0$ would give $p=v=0$, hence $a\neq0$ and $\gamma_0(R,c)=0$. Since $\partial_c\gamma_0(R_*,c_*)=i\alpha\neq0$, the holomorphic implicit function theorem gives: the zero set of $\gamma_0$ near $(R_*,c_*)$ is a graph $c=c(R)$, $c$ holomorphic, $c(R_*)=c_*$, $c'(R_*)=-\sR/(i\alpha)$. So $\sigma(R):=-i\alpha c(R)$ is the unique eigenvalue near $i\omega_*$ for $R$ near $R_*$, it is analytic, and $\sigma'(R_*)=\sR$. (Complex $c$ is needed here and only here: $c(R)$ is not real for real $R\neq R_*$ when $\Re\sR\neq0$.)
+\end{proof}
+
+The same construction works at any point $(R_1,\sigma_1)$, $\sigma_1$ not necessarily imaginary, where the analogue of S1 holds (one-dimensional kernel spanned by $f$, adjoint kernel spanned by $f^*$, $\ip{f^*}{M_1f}\neq0$): along the branch, $\mathrm d\sigma/\mathrm dR=-R_1^{-2}\ip{f^*}{M_1^2f}/\ip{f^*}{M_1f}$ at $R_1$. This is the formula whose real part the certificates enclose on a whole interval of Reynolds numbers to prove a single transversal crossing.
+
+\subsection{Solving the reduced equation; end of the proof of Theorem A}
+Write $\Gamma(t,R,c)=(\Re\gamma,\Im\gamma)$. By Lemma~\ref{lem:gamma1}, $\Gamma(0,R_*,c_*)=0$ and
+\[
+\frac{\partial\Gamma}{\partial(R,c)}(0,R_*,c_*)=\begin{pmatrix}\Re\sR&0\\ \Im\sR&\alpha\end{pmatrix},\qquad\text{determinant }\alpha\Re\sR\neq0\text{ by S3}.
+\]
+By the analytic implicit function theorem there are $t_0>0$ and real-analytic $\cR,\cC$ on $(-t_0,t_0)$ with $\cR(0)=R_*$, $\cC(0)=c_*$, such that near $(0,R_*,c_*)$: $\gamma(t,R,c)=0$ if and only if $(R,c)=(\cR(t),\cC(t))$. With
+\begin{equation}\label{eq:Lambdadef}
+\Lambda:=\partial_t\gamma(0,R_*,c_*),
+\end{equation}
+differentiating $\gamma(t,\cR(t),\cC(t))=0$ at $t=0$ gives $\Lambda+\sR\cR'(0)+i\alpha\cC'(0)=0$, that is,
+\begin{equation}\label{eq:R2c2}
+\cR'(0)=-\Re\Lambda/\Re\sR,\qquad \cC'(0)=-(\Im\Lambda+\Im\sR\,\cR'(0))/\alpha .
+\end{equation}
+Set $s_0=\min(\rho_0,t_0^{1/2})$ (reduced if necessary so that $(\cR,\cC)(s^2)$ stays in the domain of $V$), and for $|s|<s_0$
+\[
+R(s):=\cR(s^2),\qquad c(s):=\cC(s^2),\qquad w(s):=\zeta_s+V(s,R(s),c(s)).
+\]
+Items 1 and 2: $F(w(s),R(s),c(s))=0$ by \eqref{eq:reduced}, \eqref{eq:gamma0}; analyticity is clear; $\ell(\fM w(s))=s\neq0$ for $s\neq0$; $w(-s)=T_{\pi/\alpha}w(s)$ by \eqref{eq:Vequiv} with $e^{i\alpha\theta}=-1$; the expansions of $R$ and $c$ are \eqref{eq:R2c2}. For $w(s)$: by \eqref{eq:V0} and analyticity $\|V(A,R,c)-V(A,R_*,c_*)\|_X\le C|A|(|R-R_*|+|c-c_*|)=O(s^3)$ on the branch, and $V(A,R_*,c_*)=V_2(A)+O(|A|^3)$ with $V_2$ computed in Section~\ref{sec:lambda} (equation \eqref{eq:V2}). Item 3: choose $\varepsilon$ so small that for a solution in the $\varepsilon$-ball, $A:=\ell(\fM w)$ has $|A|<s_0$ and $v:=w-\zeta_A$ has $\|v\|_X<\rho_1$, and $(|A|^2,R,c)$ lies in the uniqueness neighbourhood of the second implicit-function step. Then $v=V(A,R,c)$ and $\Phi(A,R,c)=0$. If $A=0$, $w=V(0,R,c)=0$. Otherwise $\gamma(|A|^2,R,c)=0$, so $R=\cR(|A|^2)=R(s)$ and $c=c(s)$ with $s=|A|$, and writing $A=se^{i\alpha\theta}$: $w=\zeta_A+V(A,R,c)=T_\theta(\zeta_s+V(s,R,c))=T_\theta w(s)$ by \eqref{eq:Vequiv}. Item 4 is \eqref{eq:R2c2}. It remains to compute $\Lambda$, which is done in Section~\ref{sec:lambda}. \qed

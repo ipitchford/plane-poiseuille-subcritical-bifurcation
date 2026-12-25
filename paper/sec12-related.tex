@@ -1,0 +1,53 @@
+\section{Related work and comparison with printed values}\label{sec:related}
+
+\subsection{The bifurcation theorem}
+The theorem of Sections~\ref{sec:thmA}--\ref{sec:flux} is of classical type. Joseph and Sattinger \cite{JS72} state, under their functional-analytic, spectral and transversality hypotheses for the Navier--Stokes equations in a bounded domain or a period cell, the existence and local uniqueness of a one-sided family of time-periodic solutions and linearised (Floquet) instability on the subcritical side; after their formula (4.16) they state that the sign of the coefficient that decides the direction ``is unknown theoretically even for particular flows'', and they report that the numerical calculations of Reynolds and Potter \cite{RP67} for plane Poiseuille flow give the subcritical sign. (We read their Sections 1, 2 (start), 4 (end), 5 (Theorem 5.1), 6 (start), 8, 9 and 12 (start).) Iooss \cite{Ioo72} is cited in \cite{LWZ26} as giving a framework of the same kind; we have not read it. Chen and Joseph \cite{CJ73} apply the Joseph--Sattinger theory to plane Poiseuille flow; according to their abstract, given the numerical results of their calculation the theory guarantees that the bifurcating solution is a two-dimensional travelling wave and that the wave at the lowest Reynolds number is unstable at small amplitude. We have read only that abstract. Bridges \cite{Bri89} treats the Hopf bifurcation with symmetry for the Navier--Stokes equations with application to plane Poiseuille flow, and Afendikov and Mielke \cite{AM95} prove the existence of three-dimensional solutions with large spanwise wavelength near the neutral curve; we have read neither, and we make no statement about how their hypotheses were checked. We make no novelty claim for the abstract theorem; the proofs in Sections~\ref{sec:setting}--\ref{sec:flux} are given in full so that the paper can be checked without these sources.
+
+In asymptotic regimes there are rigorous results. Li, Wang and Zhang \cite{LWZ26} prove the existence of both branches of the neutral curve at large Reynolds number, verify the spectral conditions there and obtain travelling waves bifurcating from points of the neutral curve, with an expansion whose second-order coefficient is real and whose sign is not stated; their results are stated for small wavenumber and do not reach the nose. Bian, Grenier and Haragus \cite{BGH25} prove a Hopf bifurcation at the upper marginal curve for small viscosity under a spectral assumption, and state that there is no theoretical result on the sign of the real part of the cubic coefficient, which can be evaluated numerically. Bian, Dai and Grenier \cite{BDG26} report numerical evidence that the bifurcation from plane Poiseuille flow is subcritical on the upper marginal curve and, on the lower curve, for Reynolds numbers from the critical one up to about $5830$, with a change of sign above.
+
+\subsection{Numerical values of the Landau constant}
+The Landau constant of plane Poiseuille flow has been computed many times since \cite{RP67}. The only source of printed values that we opened is Hagan and Priede \cite{HP13}, Section IV, which gives its own values at the critical point and quotes those of Reynolds and Potter \cite{RP67}, Sen and Venkateswarlu \cite{SV83}, Fujimura \cite{Fuj89,Fuj97} and Stewartson and Stuart \cite{SS71}; we have not opened those five papers, and their values appear in Table~\ref{tab:classical} only as \cite{HP13} quotes them. We compare with the quantities printed in \cite{HP13} using
+\[
+\mu_1=\sigma+R\sR,\qquad\mu_2=\Lpg/(\alpha^2R),\qquad\mu_2^q=\Lfl/(\alpha^2R)
+\]
+(at a neutral point, in our notation, applied to the certified enclosures). We have not derived these identities from the definitions and normalisations in \cite{HP13}. The comparisons below are therefore conditional on this conversion. The fact that it reproduces every printed digit of their $\mu_1$, $\mu_2$ and $\mu_2^q$ (Table~\ref{tab:classical}) is a numerical consistency check, not a proof that the conventions have been identified.
+
+\begin{table}[ht]
+\caption{Certified enclosures compared with printed values, conditional where applicable on the conversion stated in the text. ``Ours'' is obtained from the enclosure of Theorem E (at $(\alpha_c,R_c)$) unless marked $\alpha_0$ (Theorem D), converted where needed as stated in the text, and rounded to the digits shown. ``Agrees'' means agreement in every printed digit; ``differs in the $n$-th digit'' counts significant digits. Values marked \emph{q.} are quoted in \cite{HP13} and were not read in the original.}\label{tab:classical}
+\scriptsize
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{2.4cm}>{\raggedright\arraybackslash}p{4.0cm}>{\raggedright\arraybackslash}p{4.3cm}>{\raggedright\arraybackslash}p{3.7cm}@{}}
+\toprule
+quantity & printed & ours & comparison \\
+\midrule
+$R_c$ & $5772.22$ \cite{HP13} & $5772.2218162\ldots$ & agrees \\
+ & $5772.2218162096982371337$ \cite{WB26} & $5772.22181620969823713375\ldots$ & agrees (23 digits) \\
+$\alpha_c$ & $1.02055$ \cite{HP13} & $1.020547449\ldots$ & agrees \\
+$\omega_cR_c$ & $-1555.18$ \cite{HP13} & $-1555.1796648$ & agrees \\
+$\mu_1$ & $0.0097118-0.222596\,i$ \cite{HP13} & $0.0097117992-0.2225960436\,i$ & agrees \\
+$\sR$ & $(0.17+0.8\,i)\cdot10^{-5}$ \cite{SS71} q. & $(0.16825+0.81128\,i)\cdot10^{-5}$ & agrees \\
+$\mu_2$ (PG) & $0.0049382-0.0239131\,i$ \cite{HP13} & $0.0049382026-0.0239130938\,i$ & agrees \\
+$\Lpg=\mu_2\alpha_c^2R_c$ & $29.659-143.622\,i$ \cite{HP13} & $29.687821-143.762357\,i$ & differs in the 4th digit (re and im) \\
+$\Lpg$, $\alpha=1.02$, $R=5774$ & $29.46-143.41\,i$ \cite{SV83} q. & --- & different point; not compared \\
+$\mu_2^q$ (FL) & $0.0051492-0.0287487\,i$ \cite{HP13} & $0.0051491797-0.0287487237\,i$ & agrees \\
+$\Lfl=\mu_2^q\alpha_c^2R_c$ & $30.957-172.83\,i$ \cite{HP13} & $30.95619-172.83352\,i$ & re differs in the 5th digit; im agrees \\
+$\Lfl$ & $30.96126-172.8268\,i$ \cite{Fuj89} q. & $30.95619-172.83352\,i$ & re differs in the 4th digit, im in the 5th \\
+$\Lfl$ & $30.95616-172.8335\,i$ \cite{Fuj97} q. & $30.95619-172.83352\,i$; \newline $\alpha_0$: $30.95616-172.83348\,i$ & re differs in the 7th digit; im agrees. At $\alpha_0$: agrees \\
+$\Lfl$ in the scaling of \cite{RP67} & $19.7-111\,i$ \cite{RP67} q. & $20.6437-115.257\,i$ & re differs in the 2nd digit, im in the 3rd \\
+ & $20.64-115.26\,i$ \cite{HP13} & $20.6437-115.257\,i$ & agrees \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Notes on Table~\ref{tab:classical}. (a) The product of the factors that \cite{HP13} prints, $0.0049382\times1.02055^2\times5772.22=29.687944$ (imaginary part $-143.76307$), agrees with $\Re\Lpg$ to the five digits of $\mu_2$; the printed $\tilde\mu_2=29.659-143.622\,i$ differs from this product in the 4th digit. (b) The real part of $\Lfl$ changes by about $5\cdot10^2$ per unit change of $\alpha$ (from the certified values at $\alpha_0$ and $\alpha_c$: $(30.9561870-30.9561625)/(\alpha_c-\alpha_0)\approx497$), so its seventh digit depends on the wavenumber at the level of $10^{-8}$; we do not know the wavenumber used in \cite{Fuj97}. (c) For the row in the scaling of \cite{RP67} we multiplied our $\mu_2^q$ by the factor $1.02071^2\times3848.08$ that \cite{HP13} uses; this conversion is computed, not certified. (d) Stewartson and Stuart's $d_1$ as quoted is compared with $\sR$; \cite{HP13} compares it with $\mu_1/R_c=(0.168251-3.85633\,i)\cdot10^{-5}$, and we did not check which convention the original uses.
+
+\subsection{Computer-assisted results on the linear problem}
+Computer-assisted proofs for the Orr--Sommerfeld problem with plane Poiseuille flow began with single parameter points: an unstable eigenvalue at $(R,\alpha)=(5775,1.02)$ \cite{WPN09} (we read the abstract and the descriptions in \cite{Brown10,WB26}) and stability at $(2500,1.019)$ \cite{WNPN11}. Brown, Langer, Marletta, Tretter and Wagenhofer \cite{Brown10} show with interval ODE solvers and an argument-principle count that at $\alpha=1.020551$ there is no unstable eigenvalue at $R=5772.221817$ and one at $R=5772.221818$. Theorem E does not cover $\alpha=1.020551$ (it lies outside $[a,b]$), but the quadratic approximation $R_c+\frac12R_*''(1.020551-\alpha_c)^2\approx5772.2218176$ (computed) lies between their two Reynolds numbers.
+
+Two manuscripts posted in December 2026 enclose the critical point itself. Walters and Bassom \cite{WB26} state that the critical Reynolds number exists and enclose it,
+\[
+Re_c=5772.2218162096982371337\ldots
+\]
+(width about $10^{-20}$, and $\alpha_c$ to within $5.6\cdot10^{-18}$); they also state that the neutral mode there is a simple even mode and that no wavenumber is unstable below $Re_c$; their discussion says that the theorem says nothing about nonlinear or subcritical transition. Our $R_c$ lies inside their enclosure (Theorem 1 there), and $|R_c-Re_N|=5.6\cdot10^{-31}$, $|\alpha_c-\alpha_N|=2.1\cdot10^{-34}$ for their centre values $Re_N$, $\alpha_N$. Yang \cite{Yan26} states $5772.22181620969823<R^*<5772.22181620969825$, $1.02054744928533350<\alpha^*<1.02054744928533352$, an enclosure of $c^*$, global linear stability below $R^*$, algebraic simplicity of the neutral mode, $221947.99<N''(\alpha^*)<221948.01$ for the curvature of the neutral curve, and $1.54\cdot10^{-6}<\Im c/(R-R^*)<1.80\cdot10^{-6}$ for $R^*<R\le5900$ at $\alpha^*$; its scope section places finite-amplitude subcritical transition outside the paper. All our values lie inside these enclosures ($c=0.264000260478798443\ldots$; $\Re\sR/\alpha_c=1.6486\cdot10^{-6}$). Yang evaluates the boundary determinants by Taylor series in $y$ with a proved remainder majorant for the linear problem. We have not checked the proofs of \cite{WB26,Yan26}, and Theorem E does not use them. Their stated results, if combined with Theorem E, would identify the number denoted here by $R_c$ with the critical Reynolds number of the flow (Section~\ref{sec:nose}).
+
+\subsection{Computer-assisted bifurcation results for other flows}
+Certified bifurcation results with a certified direction have also been stated for other flows: a Hopf bifurcation in the wake of a circular cylinder near diameter Reynolds number $46.928$ \cite{Cha26}, and a supercritical oscillatory bifurcation for an annular throughflow with a torsional rotor \cite{Yan26b}. These concern different flows and use different methods. Joseph and Sattinger \cite{JS72} and Bian, Grenier and Haragus \cite{BGH25} state the absence, in the settings they discuss, of a theoretical determination of the relevant sign; Bian, Dai and Grenier \cite{BDG26} report numerical values for plane Poiseuille flow.

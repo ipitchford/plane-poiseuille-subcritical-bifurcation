@@ -1,0 +1,189 @@
+{
+ "title": "Subcritical bifurcation of travelling waves from plane Poiseuille flow: a computer-assisted proof at a fixed wavenumber and at a local minimum of the neutral curve",
+ "upload_type": "publication",
+ "publication_type": "preprint",
+ "description": "<p>Unrefereed research candidate. The classical two-dimensional Tollmien–Schlichting eigenvalue branch of plane Poiseuille flow has a neutral point near Reynolds number 5772. Numerical calculations since the 1960s indicate that the small-amplitude travelling waves that bifurcate there form a subcritical branch. Whether the branch bends to lower or to higher Reynolds numbers is decided by the sign of the real part of a complex Landau constant Λ. Joseph and Sattinger (1972) and Bian, Grenier and Haragus (2025) state that this sign is not known theoretically. This release proves it by computer-assisted means. First, it gives a self-contained proof of a bifurcation theorem of Joseph–Sattinger type in the form needed here: at a neutral point where the critical Orr–Sommerfeld eigenvalue is algebraically simple, no harmonic is resonant and the eigenvalue crosses the imaginary axis transversally, a real-analytic branch of travelling waves of the same period bifurcates; near the neutral point it is unique up to translation among solutions other than the laminar flow. Its direction is given by R₂ = −Re Λ / Re σ_R. If Re Λ &gt; 0, every non-zero small wave on the branch has a positive real eigenvalue 2 Re Λ s² + O(s⁴); if also Re σ_R &gt; 0, the branch is subcritical. The proof covers fixed mean pressure gradient and fixed flux, and gives an exact relation between the two Landau constants. Second, it certifies the hypotheses and the required constants with ball arithmetic and power series with proved tail bounds. At the rational wavenumber α₀ = 1.0205474, two separately written implementations (sharing one ball-arithmetic library) independently certify the hypotheses and agree on the neutral point, σ_R, the Landau constants and the bifurcation-direction coefficients. A single certificate implementation proves the same conclusions at every point of an explicit wavenumber interval of width 3.5·10⁻⁵¹², on which the neutral Reynolds number of the identified branch has a unique minimum; this is a local minimum of the neutral curve. Its position and value are α_c = 1.02054744928533350624946… and R_c = 5772.22181620969823713375856640…, enclosed to within 1.8·10⁻⁵¹² and 4.2·10⁻⁸⁶². Walters and Bassom (2026) and Yang (2026) state that the critical Reynolds number of the flow, the minimum over all wavenumbers, lies in enclosures of width about 10⁻²⁰ and 2·10⁻¹⁴ respectively; α_c and R_c lie inside their enclosures. Their proofs are not checked here. At both certified points and in both closures, Re σ_R &gt; 0 and Re Λ &gt; 0. At the local minimum, for fixed mean pressure gradient, Λ = 29.68782061320760… − 143.76235656209801… i and R(s) = R_c − 17 644 998.91322718… s² + O(s⁴), where s is the Lyapunov–Schmidt amplitude, normalised so that the centre-line amplitude of the fundamental is s + O(s³). Under the conversion stated in Section 12 of the paper, the certified enclosures reproduce every printed digit of the coefficients μ₁, μ₂ and μ₂^q of Hagan and Priede; of the values of the Landau constant printed or quoted there, some differ from the converted certified values between the second and the seventh significant digit, and others agree at the printed precision. Not claimed: nonlinear instability; the rest of the spectrum; the identification of R_c with the critical Reynolds number of the flow; priority. The bundle reruns every computation (quick mode 179 s, full mode 432 s on one thread of the reference machine) and compares every output line with reference outputs. The work is AI-assisted and internally checked through AI-model passes, which are not independent human checks; it is not peer reviewed and not formalised in a proof assistant.</p><p><strong>Author and licence.</strong> Author: Anonymous. Everything except the licence text, programs included: CC0-1.0. The fonts embedded in the PDF keep their own licences (licences/FONTS.txt). Cited works keep their own rights; none is included.</p>",
+ "creators": [
+  {
+   "name": "Anonymous"
+  }
+ ],
+ "access_right": "open",
+ "license": "cc-zero",
+ "version": "0.1.0-candidate",
+ "keywords": [
+  "plane Poiseuille flow",
+  "Orr–Sommerfeld equation",
+  "Tollmien–Schlichting waves",
+  "subcritical bifurcation",
+  "Landau constant",
+  "travelling waves",
+  "hydrodynamic stability",
+  "computer-assisted proof",
+  "ball arithmetic",
+  "interval arithmetic"
+ ],
+ "notes": "Everything except the licence text, programs included: CC0-1.0. Embedded fonts keep their own licences (see LICENSE and licences/). Cited works keep their own rights.",
+ "related_identifiers": [
+  {
+   "identifier": "10.1007/BF00379917",
+   "relation": "references",
+   "scheme": "doi"
+  },
+  {
+   "identifier": "10.1016/j.aml.2026.109965",
+   "relation": "references",
+   "scheme": "doi"
+  },
+  {
+   "identifier": "10.1090/proc/17518",
+   "relation": "references",
+   "scheme": "doi"
+  },
+  {
+   "identifier": "10.1007/BF00281352",
+   "relation": "references",
+   "scheme": "doi"
+  },
+  {
+   "identifier": "10.1112/S1461157008000466",
+   "relation": "references",
+   "scheme": "doi"
+  },
+  {
+   "identifier": "10.5281/zenodo.25445417",
+   "relation": "references",
+   "scheme": "doi"
+  },
+  {
+   "identifier": "10.1017/S0022112073002624",
+   "relation": "references",
+   "scheme": "doi"
+  },
+  {
+   "identifier": "10.1007/s00220-006-1526-7",
+   "relation": "references",
+   "scheme": "doi"
+  },
+  {
+   "identifier": "10.1098/rspa.1989.0090",
+   "relation": "references",
+   "scheme": "doi"
+  },
+  {
+   "identifier": "10.1098/rspa.1997.0011",
+   "relation": "references",
+   "scheme": "doi"
+  },
+  {
+   "identifier": "10.1063/1.4851275",
+   "relation": "references",
+   "scheme": "doi"
+  },
+  {
+   "identifier": "10.1007/BF00281637",
+   "relation": "references",
+   "scheme": "doi"
+  },
+  {
+   "identifier": "10.1109/TC.2017.2690633",
+   "relation": "references",
+   "scheme": "doi"
+  },
+  {
+   "identifier": "10.1007/BF00253039",
+   "relation": "references",
+   "scheme": "doi"
+  },
+  {
+   "identifier": "10.1007/BF02234767",
+   "relation": "references",
+   "scheme": "doi"
+  },
+  {
+   "identifier": "10.1137/0714040",
+   "relation": "references",
+   "scheme": "doi"
+  },
+  {
+   "identifier": "10.1017/CBO9780511526473",
+   "relation": "references",
+   "scheme": "doi"
+  },
+  {
+   "identifier": "10.1017/S0022112071002842",
+   "relation": "references",
+   "scheme": "doi"
+  },
+  {
+   "identifier": "10.1017/S0022112067000485",
+   "relation": "references",
+   "scheme": "doi"
+  },
+  {
+   "identifier": "10.1017/S0022112083001858",
+   "relation": "references",
+   "scheme": "doi"
+  },
+  {
+   "identifier": "10.1017/S0022112071001733",
+   "relation": "references",
+   "scheme": "doi"
+  },
+  {
+   "identifier": "10.5281/zenodo.24615985",
+   "relation": "references",
+   "scheme": "doi"
+  },
+  {
+   "identifier": "10.1587/nolta.2.123",
+   "relation": "references",
+   "scheme": "doi"
+  },
+  {
+   "identifier": "10.1002/zamm.200700158",
+   "relation": "references",
+   "scheme": "doi"
+  },
+  {
+   "identifier": "10.5281/zenodo.24857260",
+   "relation": "references",
+   "scheme": "doi"
+  },
+  {
+   "identifier": "10.5281/zenodo.24891797",
+   "relation": "references",
+   "scheme": "doi"
+  },
+  {
+   "identifier": "https://arxiv.org/abs/2603.06322",
+   "relation": "references",
+   "scheme": "url"
+  },
+  {
+   "identifier": "https://arxiv.org/abs/2501.02202",
+   "relation": "references",
+   "scheme": "url"
+  },
+  {
+   "identifier": "https://arxiv.org/abs/math/0508173",
+   "relation": "references",
+   "scheme": "url"
+  },
+  {
+   "identifier": "https://arxiv.org/abs/1209.2409",
+   "relation": "references",
+   "scheme": "url"
+  },
+  {
+   "identifier": "https://arxiv.org/abs/2607.21265",
+   "relation": "references",
+   "scheme": "url"
+  },
+  {
+   "identifier": "https://arxiv.org/abs/2612.03003",
+   "relation": "references",
+   "scheme": "url"
+  }
+ ]
+}

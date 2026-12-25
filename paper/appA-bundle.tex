@@ -1,0 +1,56 @@
+\section{The verification bundle}\label{app:bundle}
+
+\subsection{Contents}
+\begin{itemize}[leftmargin=1.6em]
+\item \tsc{certificate/\allowbreak{}}: the primary certificate at $\alpha_0$. \tsc{osseries.py} (power series, Lemma T, remainder calculus), \tsc{landau\_cert.py} (Krawczyk test, simplicity, adjoint, $\sR$ two ways, $h$, $u_0$, $\Lambda$ in both closures, and the constants of the branch), \tsc{neutral.py} and \tsc{nonres\_cert.py} (non-resonance for $k=2,\dots,62$ and the energy bound).
+\item \tsc{second\_implementation/\allowbreak{}}: \tsc{ppf\_neutral\_hardened.py} (the second implementation at $\alpha_0$, $\alpha=1$, $\alpha=21/20$; majorant lemma; interval Newton with the Reynolds number as a ball), \tsc{ppf\_nose\_cert.py} and \tsc{ppf\_jets.py} (Theorem E), \tsc{compare\_nose\_runs.py}.
+\item \tsc{symbolic/\allowbreak{}landau\_formula\_check.py}: exact check (SymPy) of the coefficients of the nonlinearity that enter $\Lambda$ and of the closure identity.
+\item \tsc{nonrigorous/\allowbreak{}}: the floating-point illustrations of Section~\ref{sec:float}; not part of any proof.
+\item \tsc{verify.sh}, \tsc{verify\_runs.txt}, \tsc{verify\_compare.py}: the verification script, its list of runs, and the comparator.
+\item \tsc{replay/\allowbreak{}quick.txt}, \tsc{replay/\allowbreak{}full.txt}: the logs of the two packaged verification runs.
+\end{itemize}
+
+\subsection{How to run}
+With Python 3.13 and python-flint 0.9.0, SymPy, mpmath, NumPy and SciPy (versions in \tsc{ENVIRONMENT.md}):
+\begin{center}
+\tsc{PYTHON=/\allowbreak{}path/\allowbreak{}to/\allowbreak{}python ./\allowbreak{}verify.sh quick}\qquad or\qquad \tsc{PYTHON=/\allowbreak{}path/\allowbreak{}to/\allowbreak{}python ./\allowbreak{}verify.sh full}
+\end{center}
+Each script runs single-threaded, one at a time, as \tsc{python -E -s -O} in a copy of its folder; no script uses \tsc{assert}, so \tsc{-O} changes nothing. The comparator checks every run's exit status and compares its output with the recorded output in \tsc{<folder>/\allowbreak{}expected/\allowbreak{}}: for certificates and controls every number textually (only timing lines are ignored), for the floating-point illustrations labels and integers exactly and decimals within a declared tolerance. Before the runs it tests itself on altered copies of the recorded outputs (a threshold or parameter moved by one unit in its last digit, a flipped verdict), each of which must be reported as a mismatch. A negative control passes only if it fails with the recorded exit status, at the recorded line, with the recorded message.
+
+\begin{table}[ht]
+\caption{The runs of \tsc{verify.sh}, with required exit status and wall-clock time measured in the packaged full run (Apple silicon Mac, one thread). Per-run times are rounded to whole seconds; the separately measured total times were $179$ s in the packaged quick run and $432$ s in the packaged full run. Quick mode runs the rows marked q; full mode runs all rows.}\label{tab:runs}
+\footnotesize
+\begin{tabular}{@{}lllcrc@{}}
+\toprule
+run & program and arguments & purpose & exit & s & mode \\
+\midrule
+landau\_p3000\_N1400 & landau\_cert.py 3000 1400 & Theorem D (C1--C3, C5, C6) & 0 & 7 & q \\
+nonres\_p4000 & nonres\_cert.py 4000 & Theorem D (C4) & 0 & 7 & q \\
+landau\_p3600\_N1700 & landau\_cert.py 3600 1700 & second setting & 0 & 10 & \\
+nc\_landau\_N600 & landau\_cert.py 3000 600 & control: truncation too small & 1 & 0 & q \\
+nc\_landau\_N100 & landau\_cert.py 3000 100 & control: truncation too small & 1 & 1 & \\
+nc\_landau\_shiftR & landau\_cert.py 3000 1400 1e-30 & control: displaced Reynolds box & 1 & 1 & q \\
+hardened\_alpha0 & ppf\_neutral\_hardened.py 2000 4000 & second implementation at $\alpha_0$ & 0 & 31 & q \\
+nc1\_hardened\_N100 & \ldots\ 100 4000 & control: truncation too small & 2 & 0 & q \\
+nc2\_hardened\_alpha & \ldots\ --control-alpha=10205475/10\textsuperscript{7} & control: displaced wavenumber & 2 & 13 & \\
+nose\_main & ppf\_nose\_cert.py 2000 4000 \ldots & Theorem E & 0 & 74 & q \\
+nc3\_nose\_offset & \ldots\ --offset-alpha=3 & control: interval off the minimum & 2 & 59 & q \\
+nose\_wide & \ldots\ --delta-exp=1150 --rho-exp=1000 & Theorem E, wider boxes & 0 & 65 & \\
+nose\_alt & ppf\_nose\_cert.py 2400 4800 \ldots & Theorem E, other truncation & 0 & 92 & \\
+compare\_nose\_runs & compare\_nose\_runs.py alt main wide & nesting and agreement & 0 & 0 & \\
+hardened\_alpha\_1 & \ldots\ --alpha=1/1 \ldots & $\alpha=1$ & 0 & 22 & \\
+hardened\_alpha\_21\_20 & \ldots\ --alpha=21/20 \ldots & $\alpha=21/20$ & 0 & 30 & \\
+landau\_formula & landau\_formula\_check.py & exact coefficients & 0 & 1 & q \\
+closure\_identity & closure\_identity\_check.py & illustration & 0 & 0 & q \\
+float\_wave\_N72\_K3 & float\_wave\_check.py 72 3 & illustration (Section~\ref{sec:float}) & 0 & 6 & q \\
+collocation\_96\_128 & collocation\_crosscheck.py 96 128 & illustration (Section~\ref{sec:float}) & 0 & 11 & \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{How to read the outputs}
+\emph{Primary certificate.} \tsc{landau\_cert.py} prints $\omega_*>0$ with $\sigma_*=-i\omega_*$ and works with the bilinear pairing $\int\varphi v$, $\varphi=\cj{f^*}$; its \tsc{I0}$=\int_0^1\varphi M_1f=\frac12\ip{f^*}{M_1f}$ and its \tsc{q}$=\int_0^1u_0^\pg$, so $\kappa=-\frac32q$. Its lines ``Krawczyk box: \ldots: PASS'' are the existence and uniqueness step (Section~\ref{sec:existence}); ``dD/ds'' and ``odd determinant'' are S1 (Lemma~\ref{lem:parity}); the two lines with ``divisor'' print the balls for $z_2(1)$ and $\psi_2^*(1)$, which must exclude $0$ for the normalisations $f(0)=1$ and $f^*(0)=1$ (Section~\ref{sec:simple}); ``f''(1)'' and the adjoint lines are Lemma~\ref{lem:adjoint}(i) (``DERIVATION.md section 2'' in one printed line refers to the derivation notes from which that lemma is taken); ``d sigma/dR'' appears twice (implicit and adjoint) and must overlap; the ``LANDAU'' lines are $\Lpg$, $\Lfl$, the latter also by \eqref{eq:closure}; Section I gives $\kappa$, $R_2$, $c_2$, $2\Re\Lambda$; ``ALL CHECKS PASSED'' and exit status $0$ mean every check passed. The ``substitution into the vorticity equation'' and ``adjoint-free'' lines are computed, not certified.
+
+\emph{Second implementation and Theorem E.} Each step prints its enclosures with a ``certified: True'' or ``nonzero: True''; any failed check prints ``CERTIFICATE FAILURE'' and exits with status $2$. In \tsc{ppf\_nose\_cert.py} steps 0 and the finite-difference comparisons are marked ``NOT rigorous''; steps 1--5 are the proof of Section~\ref{sec:nose}. The heading of steps 1 and 1b says ``for all $(\alpha,R)$''; for $k\ge75$ this holds on the neutral graph only (remark in Section~\ref{sec:nose}).
+
+\emph{Symbolic check.} \tsc{landau\_formula\_check.py} uses equation labels from the derivation notes: ``(6.5)'' in its output is \eqref{eq:J1}, and ``(8.3)'' in its header comment is \eqref{eq:closure}; its last line is the step $J_1^\fl-J_1^\pg=i\alpha\kappa(Ug+2f)$ in the proof of Proposition~\ref{prop:closure}.

@@ -1,0 +1,17 @@
+Fonts embedded in the PDF of the paper
+
+The PDF embeds subsets of the following fonts. They are not covered by LICENSE and keep their own licences.
+Everything else in the archive, except the licence text OFL-1.1.txt in this folder, is under CC0-1.0
+(see ../LICENSE).
+
+1. Computer Modern in its Type 1 versions, the text and mathematics fonts: CMBX9, CMBX10, CMCSC10, CMEX9,
+   CMEX10, CMITT10, CMMI6 to CMMI10, CMR6 to CMR10, CMSS10, CMSY6 to CMSY10, CMTI9, CMTI10, CMTT9 and
+   CMTT10. Copyright (c) 1997, 2009 American Mathematical Society, with Reserved Font Names as in each font
+   file. Licensed under the SIL Open Font License, Version 1.1: see OFL-1.1.txt.
+
+2. The AMS symbol fonts MSAM10, MSBM7 and MSBM10, and the Euler Fraktur font EUFM10. Copyright (c) 1997, 2009
+   (EUFM10: 1997, 2009, 2011) American Mathematical Society, with Reserved Font Names MSAM10, MSBM7, MSBM10 and
+   EUFM10. Licensed under the SIL Open Font License, Version 1.1: see OFL-1.1.txt.
+
+The copyright and licence statements above are those in the headers of the font files (amsfonts package of
+TeX Live 2026) from which the subsets were embedded.

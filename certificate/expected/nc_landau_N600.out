@@ -1,0 +1,2 @@
+prec bits 3000  N 600  rho_f 5/2  rho_h 3/2  alpha0 = 5102737/5000000
+FAIL: tail lemma (ii) fails at N=600: theta=[0.914432 +/- 3.68e-7]

@@ -1,0 +1,18 @@
+alpha0 = 10205474/10^7; truncation index N = 2000 (even) / 2001 (odd); precision 4000 bits
+=== A. Newton iteration in R for Re sigma(alpha0, R) = 0 (not rigorous; it only produces the centre R_hat) ===
+  R-Newton 0: |step| <= 1.6210e-5
+  R-Newton 1: |step| <= 5.6325e-14
+  R-Newton 2: |step| <= 6.8004e-31
+  R-Newton 3: |step| <= 9.9129e-65
+  R-Newton 4: |step| <= 2.1064e-132
+  R-Newton 5: |step| <= 9.5105e-268
+  R-Newton 6: |step| <= 1.9388e-538
+  R-Newton 7: |step| <= 9.9584e-938
+  R-Newton 8: |step| <= 9.9584e-938
+R_hat = 5772.221816209967797800146577069484811027594173281734930757311613326616
+half-width of the R-interval: 2^-2600 = 2.0990e-783
+NEGATIVE CONTROL: steps B-D are now run at the wavenumber 10205475/10000000 with the R-interval found above for 10205474/10^7; this must fail
+=== B. endpoints: sign of Re sigma at R_hat -+ 2^-2600 (rigorous) ===
+  Re sigma(R_hat - 2^-2600) in [-2.6687954918849628837e-17 +/- 4.04e-37]  < 0 certified: True
+  Re sigma(R_hat + 2^-2600) in [-2.6687954918849628837e-17 +/- 4.04e-37]  > 0 certified: False
+CERTIFICATE FAILURE: Re sigma > 0 at the right end of the R-interval not certified: the branch is not shown to be neutral in the interval

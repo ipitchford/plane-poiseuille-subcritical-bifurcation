@@ -1,0 +1,12 @@
+alt   N = 2400, prec = 4800: b - a = 2^-1899, |J| = 2^-1699, S half-width 2^-128, K = 75, length of the R_c enclosure 3.2165e-982
+main  N = 2000, prec = 4000: b - a = 2^-1699, |J| = 2^-1499, S half-width 2^-128, K = 75, length of the R_c enclosure 8.3058e-862
+wide  N = 2000, prec = 4000: b - a = 2^-1149, |J| = 2^-999, S half-width 2^-128, K = 75, length of the R_c enclosure 1.0020e-545
+alt inside main:  [a,b] nested: True;  J nested: True;  B(alt) inside S(main): True;  R_c enclosures intersect: True;  R_c(alt) inside J(main): True
+    (information, not a requirement) R_c enclosure of alt inside that of main: True;  |alpha_hat difference| = 2.6119e-532;  distance of the midpoints of the R_c enclosures = 4.1529e-862
+main inside wide:  [a,b] nested: True;  J nested: True;  B(main) inside S(wide): True;  R_c enclosures intersect: True;  R_c(main) inside J(wide): True
+    (information, not a requirement) R_c enclosure of main inside that of wide: True;  |alpha_hat difference| = 1.7257e-366;  distance of the midpoints of the R_c enclosures = 5.0101e-546
+Lambda_pressure : identical to the 30 digits printed in all runs: True ['29.68782061320760019876488201799', '-143.762356562098015730803497046']
+Lambda_flux : identical to the 30 digits printed in all runs: True ['30.95618697165163715558252551370', '-172.833523320701279991518935814']
+dsigma_dR : identical to the 30 digits printed in all runs: True ['1.682506230757133962574852512272', '8.112777077949572498490444738156']
+d2R_dalpha2 : identical to the 30 digits printed in all runs: True ['221947.9980334060553417642885061']
+RESULT: consistent

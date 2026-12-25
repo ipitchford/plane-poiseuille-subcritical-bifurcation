@@ -1,0 +1,60 @@
+alpha0 = 10205474/10^7; truncation index N = 2000 (even) / 2001 (odd); precision 4000 bits
+=== A. Newton iteration in R for Re sigma(alpha0, R) = 0 (not rigorous; it only produces the centre R_hat) ===
+  R-Newton 0: |step| <= 1.6210e-5
+  R-Newton 1: |step| <= 5.6325e-14
+  R-Newton 2: |step| <= 6.8004e-31
+  R-Newton 3: |step| <= 9.9129e-65
+  R-Newton 4: |step| <= 2.1064e-132
+  R-Newton 5: |step| <= 9.5105e-268
+  R-Newton 6: |step| <= 1.9388e-538
+  R-Newton 7: |step| <= 9.9584e-938
+  R-Newton 8: |step| <= 9.9584e-938
+R_hat = 5772.221816209967797800146577069484811027594173281734930757311613326616
+half-width of the R-interval: 2^-2600 = 2.0990e-783
+=== B. endpoints: sign of Re sigma at R_hat -+ 2^-2600 (rigorous) ===
+  Re sigma(R_hat - 2^-2600) in [-3.5315719254112655233e-789 +/- 1.45e-809]  < 0 certified: True
+  Re sigma(R_hat + 2^-2600) in [3.5315719254112655233e-789 +/- 1.45e-809]  > 0 certified: True
+=== C. everything on the whole interval R in [R_hat - 2^-2600, R_hat + 2^-2600] (rigorous, R is a ball) ===
+interval Newton: box half-width 4.2279e-752 ; D'(box) = [-7.64424382493e+13 +/- 48.0] + [-4.68263975409e+13 +/- 49.6]j ; image radius 4.2279e-755 ; N(box) in interior of box: True
+sigma in [+/- 2.99e-755] + [-0.2694247735611468619755157078712055004673 +/- 4.81e-41]j
+f = phi1 + b phi2, b = [-0.8379368065687906739935272 +/- 1.74e-26] + [-9.734287948123359280751744e-9 +/- 2.19e-34]j ; check f'(1) contains 0: True ; tail bounds W: 1.0666e-943 1.2729e-943
+f* = psi1 + b* psi2, b* = [0.5207429664733908853922997 +/- 2.16e-26] + [0.001305168966274641636224233 +/- 4.71e-28]j ; check f*'(1) contains 0: True ; tail bounds: 2.3688e-942 4.5488e-942
+<f*, M f> = [-10.17255991699431719581701 +/- 3.07e-24] + [-0.5538005208107377672269172 +/- 2.42e-26]j ; nonzero (simple eigenvalue): True
+d sigma/dR in [1.682506621422605193128391e-6 +/- 4.04e-31] + [8.112776445730832102000851e-6 +/- 8.25e-32]j ; Re > 0 certified: True
+odd determinant at (2 alpha, 2 sigma) = [-4.327836835e+17 +/- 3.64e+7] + [-2.040180309e+17 +/- 4.90e+7]j ; nonzero: True
+tail bounds: eps_f, eps_f*, eps_h = 2.1332e-943 4.7376e-942 1.3062e-659
+check h(1), h'(1) contain 0: True True ; l1 norms of the f, g, h, m2 polynomials: 1.63e+15 1.43e+19 3.11e+29 1.07e+34
+Landau constant, fixed pressure gradient:
+    mean-flow part       in [39.4725689873495476086125399808 +/- 3.98e-29] + [-86.9910270198151528324001728995 +/- 8.31e-30]j
+    second-harmonic part in [-9.78477297416181848673635312595 +/- 8.39e-31] + [-56.7712946444355601241403716468 +/- 1.19e-30]j
+    Lambda               in [29.6877960131877291218761868549 +/- 9.43e-30] + [-143.762321664250712956540544546 +/- 2.91e-28]j
+    Re Lambda > 0 certified: True ; radius of the ball: 1.4809e-581
+    R_2 = -Re Lambda / Re(d sigma/dR) in [-17644980.19513640229458801 +/- 4.07e-18]
+Landau constant, fixed flux:
+    mean-flow part       in [40.7409354606223695454125784347 +/- 2.87e-31] + [-116.062187670915635928180767831 +/- 2.18e-28]j
+    second-harmonic part in [-9.78477297416181848673635312595 +/- 8.39e-31] + [-56.7712946444355601241403716468 +/- 1.19e-30]j
+    Lambda               in [30.9561624864605510586762253088 +/- 4.89e-29] + [-172.833482315351196052321139478 +/- 1.67e-29]j
+    Re Lambda > 0 certified: True ; radius of the ball: 1.4809e-581
+    R_2 = -Re Lambda / Re(d sigma/dR) in [-18398835.45913553207118747 +/- 2.24e-18]
+endpoint enclosures lie inside the box of step C (same eigenvalue branch): True
+Re(d sigma/dR) > 0 on the whole interval: True  => Re sigma strictly increasing there: exactly one neutral R* in the interval
+omega* = Im sigma(R*) in [-0.2694247735611468619755157078712055004673 +/- 4.81e-41]
+c* = -omega*/alpha0 in [0.2640002547271658934955061449092962271692 +/- 1.15e-41]
+=== D. other modes at the neutral point: is k sigma an Orr-Sommerfeld eigenvalue at wavenumber k alpha0 ? (rigorous, R ball, sigma ball) ===
+  k = 1, odd sector: determinant at sigma = [-1.7247564e+11 +/- 3.06e+2] + [-5.7703884e+11 +/- 3.25e+3]j ; nonzero: True
+  k = 2: even det = [-6.68343e+18 +/- 1.66e+12] + [-1.67165e+19 +/- 3.13e+12]j, odd det = [-4.32784e+17 +/- 3.17e+11] + [-2.04018e+17 +/- 3.09e+10]j; both nonzero: True
+  k = 3: even det = [2.40407e+24 +/- 1.79e+18] + [2.44528e+24 +/- 1.00e+18]j, odd det = [3.55485e+22 +/- 4.77e+16] + [5.79327e+20 +/- 3.56e+14]j; both nonzero: True
+  k = 4: even det = [-5.88011e+28 +/- 2.05e+22] + [7.87110e+28 +/- 4.30e+22]j, odd det = [8.53897e+25 +/- 1.07e+19] + [5.96607e+26 +/- 4.58e+20]j; both nonzero: True
+  k = 5: even det = [-8.07843e+32 +/- 2.07e+26] + [3.47267e+32 +/- 2.12e+26]j, odd det = [-1.37977e+30 +/- 4.43e+24] + [3.45229e+30 +/- 3.05e+24]j; both nonzero: True
+  k = 6: even det = [-3.03147e+36 +/- 4.08e+30] + [1.80467e+36 +/- 3.61e+30]j, odd det = [-2.74702e+33 +/- 4.74e+26] + [1.07933e+34 +/- 3.45e+28]j; both nonzero: True
+  k = 10: even det = [-3.24333e+48 +/- 1.56e+40] + [-6.44712e+48 +/- 1.33e+41]j, odd det = [-9.79929e+45 +/- 1.03e+39] + [-3.25310e+45 +/- 1.37e+39]j; both nonzero: True
+  k = 20: even det = [-3.69736e+72 +/- 1.67e+66] + [-4.25827e+72 +/- 3.58e+66]j, odd det = [-2.81658e+69 +/- 3.79e+63] + [-2.05418e+68 +/- 2.60e+62]j; both nonzero: True
+  k = 30: even det = [7.53469e+91 +/- 4.90e+84] + [1.65485e+92 +/- 5.15e+85]j, odd det = [4.62715e+88 +/- 2.17e+82] + [1.75092e+88 +/- 3.47e+82]j; both nonzero: True
+  k = 40: even det = [3.32762e+109 +/- 4.27e+103] + [-1.35111e+108 +/- 7.65e+101]j, odd det = [4.00763e+105 +/- 4.17e+99] + [-4.30510e+105 +/- 2.81e+99]j; both nonzero: True
+  k = 50: even det = [-1.16279e+125 +/- 1.01e+119] + [1.99281e+125 +/- 3.46e+119]j, odd det = [7.24514e+120 +/- 2.95e+114] + [2.82334e+121 +/- 3.09e+115]j; both nonzero: True
+  k = 60: even det = [-8.41927e+139 +/- 2.25e+133] + [1.35281e+140 +/- 4.76e+134]j, odd det = [3.36360e+135 +/- 4.67e+129] + [1.49367e+136 +/- 3.48e+129]j; both nonzero: True
+  k = 70: even det = [1.66089e+154 +/- 9.47e+147] + [1.01693e+154 +/- 4.42e+148]j, odd det = [1.44653e+150 +/- 2.25e+144] + [-3.35014e+149 +/- 1.19e+143]j; both nonzero: True
+  k = 74: even det = [3.92519e+159 +/- 1.23e+153] + [4.06235e+159 +/- 3.26e+153]j, odd det = [3.96093e+155 +/- 2.39e+149] + [1.03249e+154 +/- 4.88e+148]j; both nonzero: True
+  all k = 2..74, both sectors, nonzero: True
+  k >= 75: energy bound Re sigma <= 1 - (k alpha0)^2/R, and (75 alpha0)^2 = [5858.53310051 +/- 3.03e-9] > R on the interval: True
+CPU seconds: 29.2

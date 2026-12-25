@@ -1,0 +1,142 @@
+\section{The certificate: method}\label{sec:certificate}
+
+\subsection{What has to be certified}\label{sec:whatcert}
+All statements concern an exact point $(\alpha,R_*,\omega_*)$ that is not known explicitly. The first item is an existence statement; the others are statements about that point, and each is certified by enclosing a quantity that depends continuously on $(R,\omega)$ and equals the required one at $(R_*,\omega_*)$, over a whole ball known to contain $(R_*,\omega_*)$. Evaluating at a floating-point approximation of $(R_*,\omega_*)$ would prove nothing.
+\begin{itemize}[leftmargin=3em]
+\item[(C1)] \emph{Neutral eigenpair.} There are $R_*>0$, $\omega_*\in\R$ and $f\in\cD\setminus\{0\}$ with $L_1(R_*)f=i\omega_*M_1f$ (two real equations in two real unknowns; an existence argument also produces balls containing $R_*$ and $\omega_*$).
+\item[(C2)] \emph{One-dimensional kernel}: by Lemma~\ref{lem:parity}(b), a simple zero of $D_{\mathrm e}$ and $D_{\mathrm o}\neq0$.
+\item[(C3)] \emph{No Jordan chain}: $\ip{f^*}{M_1f}\neq0$, with $f^*$ from Lemma~\ref{lem:adjoint}.
+\item[(C4)] \emph{Non-resonance}: for $k\ge2$ with $(k\alpha)^2\le R_*/\sqrt2$ (or $\le R_*$), $D_{\mathrm e}\neq0$ and $D_{\mathrm o}\neq0$ at wavenumber $k\alpha$, Reynolds number $R_*$ and eigenvalue parameter $ik\omega_*$; larger $k$ by Lemma~\ref{lem:energy}.
+\item[(C5)] \emph{Transversality}: $\Re\sR\neq0$ and its sign.
+\item[(C6)] \emph{Direction and instability}: $\Re\Lambda\neq0$ and its sign, for $\Lpg$ and for $\Lfl$, with $h$, $u_0$ the exact solutions of \eqref{eq:h}, \eqref{eq:u0}, \eqref{eq:u0fl}.
+\end{itemize}
+(C1)--(C3) are S1, (C4) is S2, (C5) is S3, (C6) is N. The branch, its uniqueness and the formulas (Theorem A, items 1--3), and the eigenvalue pair $\{0,\mu(s)\}$ (Theorem B), need (C1)--(C5) only; (C6) gives the side on which the waves exist and the sign of $\mu$. Not needed: the absence of other eigenvalues on the imaginary axis, any information on the rest of the spectrum, that $(\alpha,R_*)$ be the minimum of the neutral curve.
+
+\subsection{Arithmetic}
+All certified computations use midpoint--radius (``ball'') arithmetic in the Arb library \cite{Arb} through python-flint \cite{flint}: every real or complex number is a ball, and every operation returns a ball that contains all possible exact results. The correctness of this arithmetic is trusted, not re-proved. A ball is ``nonzero'' when it does not contain $0$; a sign is ``certified'' when the whole ball lies on one side of $0$. The programs use no floating-point step in a certified chain: Newton iterations that only produce centres are run separately, and their output is rounded to exact dyadic or decimal rationals before the certified part starts.
+
+\subsection{Power series}\label{sec:series}
+For $a=k\alpha$, an eigenvalue parameter $s$ (equal to $k\sigma$ in the non-resonance checks), and a forcing $\Phi$, the equation $(L_k-sM_k)u=\Phi$ for $u=\sum c_ny^n$ with $M_ku=\sum d_ny^n$ is equivalent, coefficient by coefficient, to
+\begin{equation}\label{eq:rec}
+c_{n+2}=\frac{d_n+a^2c_n}{(n+2)(n+1)},\qquad
+d_{n+2}=\pi_n\bigl[\beta d_n+\delta d_{n-2}+(e_0+e_1n)c_n+\Phi_n\bigr],\qquad\pi_n=\frac R{(n+2)(n+1)},
+\end{equation}
+with $\beta=a^2/R+ia+s$, $\delta=-ia$, $e_0=2ia$, $e_1=0$ for the direct operator, and $\beta=a^2/R-ia+\cj s$, $\delta=ia$, $e_0=0$, $e_1=4ia$ for the adjoint $L_k^*-\cj sM_k$ (the term $-4iayu'$ contributes $4ian\,c_n$). (Coefficient of $y^n$ in $\frac1R(g''-a^2g)=ia(1-y^2)g+2iau+sg+\Phi$, $g=M_ku$.) The primary certificate writes the same recurrence for $(c_n,g_n)$, $g_n=d_n$, multiplied by $R$: $g_{n+2}=(\mathsf Ag_n-iaRg_{n-2}+m_nc_n-RF_n)/((n+2)(n+1))$ with $\mathsf A=a^2+R(s+ia)$, $m_n=2iaR$ (direct) or $m_n=-4iaRn$ (adjoint, after replacing $s$ by $\cj s$ and $a$ by $-a$ in the relevant terms) and $F=-\Phi$. Solutions of one parity are fixed by two Cauchy data at $y=0$ ($c_0$ and $d_0$, or $c_1$ and $d_1$); the coefficients are polynomials in $(s,a,R)$ and the data. Every solution is entire, and the problem is to bound the remainder after the index $N$. Two independent bounds are used.
+
+\subsection{Tail bound of the primary certificate}\label{sec:lemmaT}
+\begin{lemma}[Lemma T]\label{lem:T}
+Fix a parity, an index $N\ge2$ of that parity, real $a$, $R>0$, complex $s$, $\mathsf A=a^2+R(s+ia)$. Let $(c_n),(g_n)$ ($n$ of the parity, $n\ge N-2$) satisfy, for all $n\ge N$,
+\[
+c_{n+2}=\frac{g_n+a^2c_n}{d_n},\qquad g_{n+2}=\frac{\mathsf Ag_n-iaRg_{n-2}+m_nc_n-RF_n}{d_n},\qquad d_n=(n+2)(n+1),
+\]
+with $|m_n|\le\mu_n$. Let $\rho\ge1$, $\nu>0$, $0<\theta<1$, $\Psi\ge0$ be such that, for all $n\ge N$,
+\[
+\text{(i) }\rho^2(\nu+a^2)\le d_n,\qquad\text{(ii) }\rho^2(|\mathsf A|+|a|R\rho^2)+\rho^2\mu_n/\nu\le\theta d_n,\qquad\text{(iii) }R|F_n|\rho^n\le\Psi .
+\]
+If $M\ge\max\{|c_N|\rho^N,\ |g_N|\rho^N/\nu,\ |g_{N-2}|\rho^{N-2}/\nu,\ \rho^2\Psi/(\nu(1-\theta)d_N)\}$, then $|c_n|\rho^n\le M$ and $|g_n|\rho^n\le\nu M$ for all $n\ge N$.
+\end{lemma}
+\begin{proof}
+Put $C_n=|c_n|\rho^n$, $G_n=|g_n|\rho^n$, and let $P(n)$ be the statement $C_n\le M$, $G_n\le\nu M$, $G_{n-2}\le\nu M$. $P(N)$ holds by the choice of $M$. Assume $P(n)$. Then $C_{n+2}\le\rho^2(G_n+a^2C_n)/d_n\le\rho^2(\nu+a^2)M/d_n\le M$ by (i), and
+\[
+\begin{aligned}
+G_{n+2}&\le\frac{\rho^2|\mathsf A|G_n+\rho^4|a|RG_{n-2}+\rho^2\mu_nC_n+\rho^2R|F_n|\rho^n}{d_n}\\
+&\le\frac{\rho^2(|\mathsf A|+|a|R\rho^2)\nu M+\rho^2\mu_nM}{d_n}+\frac{\rho^2\Psi}{d_N}\le\theta\nu M+(1-\theta)\nu M
+\end{aligned}
+\]
+by (ii), (iii) and the choice of $M$. So $P(n+2)$ holds.
+\end{proof}
+
+\emph{Checking (i), (ii) for all $n\ge N$.} In (i) the left side is constant and the right side increases, so it suffices to check $n=N$; the same holds for (ii) in the direct case, where $\mu_n=2|a|R$. In the adjoint case $\mu_n=4|a|Rn$: with $\theta$ defined as the left side of (ii) at $n=N$ divided by $d_N$, the function $\psi(n)=\theta d_n-\rho^2(|\mathsf A|+|a|R\rho^2)-4\rho^2|a|Rn/\nu$ has $\psi(N)\ge0$ and $\psi(n+2)-\psi(n)=\theta(4n+10)-8\rho^2|a|R/\nu\ge0$ as soon as $\nu\theta(4N+10)\ge8\rho^2|a|R$, which is checked. The program uses the sum of the four quantities in place of their maximum for $M$, requires $\theta<9/10$, and evaluates everything with upper bounds over the parameter balls.
+
+\emph{Consequences.} For $|y|\le r<\rho$: $\sum_{n>N}n^j|c_n|r^n\le MS_j$, $S_j:=\sum_{n\ge N+2,\text{ step }2}n^jt^n$, $t=r/\rho$; the ratio of consecutive terms is at most $q=(1+2/(N+2))^jt^2$, so $S_j\le(N+2)^jt^{N+2}/(1-q)$ (and $q<0.99$ is checked). This bounds the tails of $f(1)$, $f'(1)$ and of the derivatives up to order four.
+
+\emph{Parameter derivatives.} The proof of Lemma~\ref{lem:T} remains valid for complex $R$ and $s$, on replacing every unsigned occurrence of $R$ in the hypotheses and estimates by $|R|$; hence it may be applied uniformly on complex neighbourhoods of $(R,s)$. The functions $z_j(1;R,s)=\sum c_n(R,s)$ are locally uniform limits of polynomials and are therefore analytic, with parameter derivatives obtained by differentiating the coefficients. These derivatives satisfy the same recurrence with zero Cauchy data and with forcing $F=-g$ for $\partial_s$, and
+\[
+F_n=-\frac1R\bigl[(s+ia)g_n-iag_{n-2}+2iac_n\bigr]
+\]
+for $\partial_R$ in the direct problem. If $M$ is the tail constant of the base solution, condition \textup{(iii)} holds with
+\[
+\Psi=|R|\nu M\qquad\text{and}\qquad\Psi=\bigl[\nu(|s+ia|+|a|\rho^2)+2|a|\bigr]M,
+\]
+respectively. The programs apply Lemma~\ref{lem:T} to the base solution with $\nu=1$ (the function \tsc{det\_and\_jac} in \tsc{certificate/\allowbreak{}osseries.py} calls \tsc{tail\_M} with $\nu=1$), for which these are the values of $\Psi$ used. Thus Lemma~\ref{lem:T} also bounds the differentiated series.
+
+\subsection{Tail bound of the second implementation}\label{sec:majorant}
+Write \eqref{eq:rec} for one parity and put
+\[
+m_n=\max\bigl(|d_n|,|d_{n-2}|,\tfrac{n^2}2|c_n|\bigr),\qquad\kappa_n=\pi_n\Bigl(|\beta|+|\delta|+(|e_0|+|e_1|n)\frac2{n^2}\Bigr),
+\]
+which decreases in $n$.
+
+\begin{lemma}[majorant lemma]\label{lem:majorant}
+Let $N\ge20$, $\theta:=\kappa_N\le\frac14$ and $2.45a^2\le R(|\beta|+|\delta|)$. Then for all $n\ge N$ of the parity of $N$:
+\begin{enumerate}[label=(\roman*)]
+\item $m_{n+2}\le m_n+\pi_n|\Phi_n|$;
+\item $m_{n+4}\le\theta m_n+\pi_n|\Phi_n|+\pi_{n+2}|\Phi_{n+2}|$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+By the recurrence and $|c_n|\le2m_n/n^2$, $|d_{n+2}|\le\kappa_nm_n+\pi_n|\Phi_n|$. The second hypothesis gives $a^2/((n+2)(n+1))\le\kappa_n/2.45$, so for $n\ge20$
+\[
+\frac{2a^2}{n^2}\le2\,\frac\theta{2.45}\,\frac{22\cdot21}{400}\le0.943\,\theta\le0.236 .
+\]
+Hence $\frac{(n+2)^2}2|c_{n+2}|\le\frac{n+2}{2(n+1)}\bigl(1+\frac{2a^2}{n^2}\bigr)m_n\le0.524\cdot1.236\,m_n<m_n$, using $\frac{n+2}{2(n+1)}\le\frac{22}{42}<0.524$; with $|d_n|\le m_n$ and the bound for $|d_{n+2}|$ (note $\kappa_n\le\theta\le1$) this gives (i). For (ii): $|d_{n+4}|\le\kappa_{n+2}m_{n+2}+\pi_{n+2}|\Phi_{n+2}|\le\theta m_n+\pi_n|\Phi_n|+\pi_{n+2}|\Phi_{n+2}|$ by (i); $|d_{n+2}|\le\theta m_n+\pi_n|\Phi_n|$; and $a^2|c_{n+2}|\le(\kappa_n/2.45)\cdot1.236\,m_n\le0.505\,\theta m_n$, so
+\[
+\tfrac{(n+4)^2}2|c_{n+4}|\le\tfrac{n+4}{2(n+3)}\bigl(|d_{n+2}|+a^2|c_{n+2}|\bigr)\le0.522\,(1.505\,\theta m_n+\pi_n|\Phi_n|)\le\theta m_n+\pi_n|\Phi_n| ,
+\]
+using $\frac{n+4}{2(n+3)}\le\frac{24}{46}<0.522$ and $0.522\cdot1.505<1$.
+\end{proof}
+
+\begin{corollary}[the constants $W_3$ and $W_1$]\label{cor:W}
+Under the hypotheses of Lemma~\ref{lem:majorant}, sums being over $n>N$ of the parity of $N$:
+\begin{enumerate}[label=(\alph*)]
+\item if $\Phi=0$, then $m_{N+4j+2},m_{N+4j+4}\le\theta^jm_N$ for $j\ge0$, and
+\[
+\sum_{n>N}(n+13)^3m_n\le W_3:=2m_N(N+17)^3\frac{1+4\theta+\theta^2}{(1-\theta)^4};
+\]
+\item in general, with $\tau\ge\sum_{n\ge N}(n+13)|\Phi_n|$,
+\[
+\begin{aligned}
+\sum_{n>N}(n+9)m_n&\le\frac{2(N+12)m_N}{(1-\theta)^2}+\pi_N\tau\Bigl[\frac2{1-\theta}+\frac{8\theta}{33(1-\theta)^2}\Bigr]\\
+&\le W_1:=2\Bigl[\frac{m_N(N+13)}{(1-\theta)^2}+\pi_N\tau\Bigl(\frac{2-\theta}{(1-\theta)^2}+1\Bigr)\Bigr].
+\end{aligned}
+\]
+\end{enumerate}
+\end{corollary}
+\begin{proof}
+Put $x_j=m_{N+2j}$ and $P_k=\pi_{N+2k}|\Phi_{N+2k}|$, so that $x_1\le x_0+P_0$ and $x_{j+2}\le\theta x_j+P_j+P_{j+1}$ for $j\ge0$. Define $X_0=x_0$, $X_1=x_0+P_0$, $X_{j+2}=\theta X_j+P_j+P_{j+1}$; by induction ($\theta\ge0$) $x_j\le X_j$ for all $j$. $X$ depends linearly on $(x_0,P)$: the part from $x_0$ is $\theta^{\lfloor j/2\rfloor}x_0$, and each $P_k$ contributes $\theta^mP_k$ to $X_{k+1+2m}$ and to $X_{k+2+2m}$ ($m\ge0$), and nothing else.
+
+(a) Here $P=0$ and $x_j\le\theta^{\lfloor j/2\rfloor}x_0$, which gives the first claim (for $n=N+4j+4$ even the better factor $\theta^{j+1}$). Then $\sum_{n>N}(n+13)^3m_n\le\sum_{j\ge0}\theta^j[(N+4j+15)^3+(N+4j+17)^3]\le2\sum_j\theta^j(N+17+4j)^3\le2(N+17)^3\sum_j(j+1)^3\theta^j$, since $N+17+4j\le(N+17)(j+1)$, and $\sum_{j\ge0}(j+1)^3\theta^j=(1+4\theta+\theta^2)/(1-\theta)^4$.
+
+(b) The part from $x_0$: $\sum_{i\ge0}\theta^i[(N+4i+11)+(N+4i+13)]=2\sum_i\theta^i(N+12+4i)\le2(N+12)\sum_i(i+1)\theta^i=2(N+12)/(1-\theta)^2$, times $m_N$. The part from $P_k$, with $n_k=N+2k$: $\sum_{m\ge0}\theta^m[(N+2(k+1+2m)+9)+(N+2(k+2+2m)+9)]=\sum_m\theta^m(2(n_k+12)+8m)=\frac{2(n_k+12)}{1-\theta}+\frac{8\theta}{(1-\theta)^2}$. Since $\pi_n$ decreases, $P_k\le\pi_N|\Phi_{n_k}|$; and $1\le(n_k+13)/33$ because $N\ge20$. Summing over $k$ gives the first inequality. The second follows from $2/(1-\theta)\le2(2-\theta)/(1-\theta)^2$ and $8\theta/(33(1-\theta)^2)\le2$ for $\theta\le\frac14$.
+\end{proof}
+
+Since $|c_n|\le2m_n/n^2$ and $|d_n|\le m_n$, $W_3$ bounds the coefficient tails of $u$, $M_ku$ and their first derivatives in the homogeneous case, including the extra weight $n+13$ used for products below. In the forced case, $W_1$ bounds $\sum_{n>N}(n+9)m_n$ and hence the ordinary coefficient tails and their first derivatives; no $(n+13)$-weighted bound is claimed for $W_1$. The program takes $m_N:=|d_N|+|d_{N-2}|+\frac{N^2}2|c_N|$, an upper bound for the maximum, and checks both hypotheses in ball arithmetic at every call; a failed hypothesis stops the program with a non-zero exit status.
+
+\emph{Complex parameters.} The proof uses only the triangle inequality on the two recurrence relations, so Lemma~\ref{lem:majorant} and Corollary~\ref{cor:W} hold verbatim for complex $a$, $R$, $s$ with $|\pi_n|$ in place of $\pi_n$ and the hypothesis $2.45|a|^2\le|R|(|\beta|+|\delta|)$. The program for the local minimum of the neutral curve uses this version on complex polydiscs around the parameter boxes and then bounds Taylor coefficients of the remainders by Cauchy's inequality (Section~\ref{sec:nose}).
+
+\emph{Forcing bookkeeping.} For the $s$-derivative of a homogeneous solution the forcing is $\Phi=M_ku$ (differentiate $(L_k-sM_k)u=0$), so $\tau=(N+13)|d_N|+W_3$. For the second harmonic $\Phi=-F_2$ with $F_2=-i\alpha(f'g-fg')$; the remainders of $f,f',g,g'$ start at degree $\ge N+1$, so the low-order Taylor coefficients of $F_2$ are those of the product of the stored polynomials, and the cross terms are bounded with $(i+j+13)\le(i+1)(j+13)$ and $(i+j+13)\le(i+13)(j+13)$: $\tau=\sum_{n\ge N'}(n+13)|(F_2^{\mathrm{poly}})_n|+\alpha\bigl[e_f(S(g)+S(f')+S(f)+S(g'))+2e_f^2\bigr]$, where $N'$ is the first index of the tail recurrence for $h$, $S(p)=\sum_i(i+1)|p_i|$ for a stored polynomial $p$, and $e_f$ bounds the $(n+13)$-weighted $\ell^1$ norms of the remainders of $f,f',g,g'$.
+
+\subsection{Remainder calculus}\label{sec:remainder}
+A function on $[-1,1]$ is stored as a polynomial $P$ with ball coefficients and a number $\varepsilon\ge0$, meaning $u=P+r$ where the power series $r$ has $\ell^1$ norm of coefficients at most $\varepsilon$ (with weight $\rho^n$ where stated); in particular $\sup_{|y|\le1}|r|\le\varepsilon$. For products, $\varepsilon=\|P_1\|\varepsilon_2+\varepsilon_1\|P_2\|+\varepsilon_1\varepsilon_2$ with $\|P\|$ the $\ell^1$ norm of the coefficients ($\ell^1$ is a Banach algebra); products are never truncated. Integration over $[0,1]$ or $[-1,1]$ and antiderivatives add at most $2\varepsilon$; complex conjugation on real $y$ and taking imaginary parts of coefficients do not increase $\varepsilon$. In the primary certificate the forcing $F=i\alpha(ff'''-f'f'')$ of the second harmonic is split as $F=P_F+r_F$ with $P_F$ computed from the stored polynomial of $f$, and $|F_n-(P_F)_n|\le\varepsilon_F\rho_h^{-n}$ with $\rho_h=\frac32<\rho_f=\frac52$; the recurrence for a particular solution is run with these balls up to $2N+1$, Lemma~\ref{lem:T} is applied with $\rho=\rho_h$, $\Psi=R\varepsilon_F$, and $h=h_p+b_1h_1+b_2h_2$ with $(b_1,b_2)$ from the $2\times2$ system $h(1)=h'(1)=0$, whose determinant is the odd determinant at $(2\alpha,2\sigma_*)$, enclosed away from zero.
+
+\subsection{Existence and isolation}\label{sec:existence}
+\emph{Krawczyk's test (primary certificate).} The unknown is $x=(R,\omega)$ and the map is $x\mapsto(\Re D_{\mathrm e},\Im D_{\mathrm e})$ at $s=-i\omega$, $a=\alpha$; $\partial D/\partial\omega=-i\partial D/\partial s$. A centre $x_0$ is obtained by Newton's method and rounded to exact rationals. For a box $\mathbf X$ centred at $x_0$, with $Y$ an exact rational approximation of the inverse of the Jacobian at $x_0$ and $[J]$ a ball enclosure of the Jacobian over $\mathbf X$, the program forms $K=x_0-YF(x_0)+(I-Y[J])(\mathbf X-x_0)$ and checks that $K$ lies in the interior of $\mathbf X$. By Krawczyk's theorem \cite{Moo77,Neu90} there is then exactly one zero in $\mathbf X$, and it lies in $K$. This theorem is used as a black box.
+
+\begin{lemma}[interval Newton with parameters; second implementation]\label{lem:inewton}
+Let $\Pi$ be a set of parameters, $D(\cdot;p)$ holomorphic near a closed rectangle $B\subset\C$ for each $p\in\Pi$, $s_0\in B$, and $Q\subset\C$ a closed rectangle with $0\notin Q$ that contains $D'(s;p)$ for all $s\in B$, $p\in\Pi$. If $s_0-D(s_0;p)/Q\subset\operatorname{int}B$ for all $p\in\Pi$, then for every $p\in\Pi$ the function $D(\cdot;p)$ has exactly one zero in $B$; it is simple and lies in $s_0-D(s_0;p)/Q$.
+\end{lemma}
+\begin{proof}
+Fix $p$. For $s\in B$ let $q(s)=\int_0^1D'(s_0+t(s-s_0))\dd t$; it lies in the convex set $Q$, and $D(s)=D(s_0)+(s-s_0)q(s)$. Uniqueness: if $D(s_1)=D(s_2)=0$ then $0=(s_1-s_2)\int_0^1D'(s_2+t(s_1-s_2))\dd t$ and the integral lies in $Q\not\ni0$. Existence: $s\mapsto s_0-D(s_0)/q(s)$ is a continuous map of $B$ into $s_0-D(s_0)/Q\subset B$; by Brouwer's fixed point theorem it has a fixed point, which is a zero of $D$. It is simple because $D'\in Q\not\ni0$.
+\end{proof}
+In the programs the parameters ($R$, and for the local minimum also $\alpha$) are balls, so the enclosures of $D(s_0;p)$ and $D'(B;p)$ are uniform over the parameter box $\Pi$. Holomorphy in $s$ for each fixed $p$ does not by itself give analytic dependence on $p$; here $D(s;\alpha,R)$ is jointly holomorphic in $(s,\alpha,R)$ for $R\neq0$, because its series converge locally uniformly in complex parameters (the paragraph on parameter derivatives in Section~\ref{sec:lemmaT}, and the paragraph on complex parameters in Section~\ref{sec:majorant}). If the zero $\sigma(p)$ lies in the interior of $B$ for every $p\in\Pi$, the holomorphic implicit function theorem gives near each $p_1\in\Pi$ a holomorphic zero $\tilde\sigma(p)$ with $\tilde\sigma(p_1)=\sigma(p_1)$; for real $p\in\Pi$ near $p_1$ it lies in $B$, so it equals $\sigma(p)$ by uniqueness in $B$. Thus $\sigma$ is real-analytic on $\Pi$ (at boundary points of $\Pi$, in the sense that it agrees near them with an analytic function).
+
+\emph{The neutral Reynolds number (second implementation).} With $R$ ranging over an interval $J$, Lemma~\ref{lem:inewton} gives a unique simple even eigenvalue $\sigma(R)$ in $B$ for every $R\in J$; the adjoint formula \eqref{eq:sigmaR2}, evaluated with $R$ and $\sigma$ as balls, gives $\Re\sigma'(R)>0$ on $J$ (Remark~\ref{rem:sigmaR} and the remark after it); and Lemma~\ref{lem:inewton} at the two end points, with enclosures inside $B$, gives $\Re\sigma<0$ at the left end and $>0$ at the right end. Hence there is exactly one $R_*\in J$ with $\Re\sigma(R_*)=0$.
+
+\subsection{Simplicity, adjoint, transversality, non-resonance}\label{sec:simple}
+At the neutral point the programs enclose, over the balls containing $(R_*,\omega_*)$: $\partial_sD_{\mathrm e}\neq0$ (simple zero); $D_{\mathrm o}\neq0$; the coefficients of $f^*=\psi_1^*+b^*\psi_2^*$ with $\psi_2^*(1)\neq0$ (Lemma~\ref{lem:adjoint}; the primary certificate also encloses $f''(1)\neq0$, route (i)); $\ip{f^*}{M_1f}\neq0$; and $\sR$ by \eqref{eq:sigmaR2}. Both programs write the eigenfunction as $f=z_1+bz_2$, where $z_1,z_2$ are even solutions as in \eqref{eq:bdet} with $z_1(0)=1$ and $z_2(0)=0$, and $b=-z_1(1)/z_2(1)$; before forming $b$ they certify that the ball containing $z_2(1)$ excludes $0$, and they stop with a non-zero exit status otherwise (the primary certificate prints this ball). Since $z_2(1)\neq0$, an even solution $z$ with $z(0)=0$ and $z(1)=0$ is zero, so every non-zero element of the kernel has $f(0)\neq0$: the normalisation $f(0)=1$ is legitimate and gives this $f$. The adjoint eigenfunction is normalised in the same way, $f^*(0)=1$, using $\psi_2^*(1)\neq0$. The primary certificate encloses $\mathrm d\sigma/\mathrm dR$ in a second, independent way, as $-\partial_RD_{\mathrm e}/\partial_sD_{\mathrm e}$, and requires the two enclosures to overlap. For non-resonance the programs enclose $D_{\mathrm e}$ and $D_{\mathrm o}$ at $(k\alpha,R_*,k\sigma_*)$ away from $0$ for $k=2,\dots,K$, with truncation index and precision increased with $k$, and check $(K+1)^2\alpha^2>R_*/\sqrt2$ (primary, Lemma~\ref{lem:energy}(b)) or $(K+1)^2\alpha^2>R_*$ (second implementation, Lemma~\ref{lem:energy}(a)). The values of the determinants depend on the normalisation of the basis and differ between the two implementations; only their non-vanishing matters.
+
+\subsection{The Landau constant}\label{sec:landaucert}
+With $f$, $f^*$, $h$ stored as in Section~\ref{sec:remainder}, the mean flow $u_0^\pg$ is obtained by exact integration of polynomials plus remainder bounds, $u_0^\fl=u_0^\pg+\kappa U$ (Proposition~\ref{prop:closure}), $J_1$ by \eqref{eq:J1}, and $\Lambda$ by \eqref{eq:Lambda}, all in ball arithmetic. The primary certificate also forms $\Lfl$ a second way, from $\Lpg$ and \eqref{eq:closure}, and requires overlap. It then forms $R_2$, $c_2$ and $2\Re\Lambda$ for both closures by the formulas of Theorem A.
+
+\subsection{Negative controls}\label{sec:controls}
+A certificate that cannot fail proves nothing, so the bundle contains runs that must fail, and the verification script requires that they do: the primary certificate with too small a truncation index ($N=600$ and $N=100$; the tail-lemma hypotheses fail) and with the Reynolds-number box displaced from the neutral point (the Krawczyk test fails); the second implementation with too small a truncation ($N=100$) and at a wavenumber displaced from the one whose centre was computed (the end-point signs fail); and the program for the local minimum of the neutral curve with the wavenumber interval offset from the minimiser (the required sign change of $\mathrm dR_*/\mathrm d\alpha$ fails). Each control exits with a non-zero status (Table~\ref{tab:runs}).

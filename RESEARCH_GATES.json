@@ -1,0 +1,378 @@
+{
+ "schemaVersion": "1.0",
+ "provenance": "Compiled 25 December 2026 for 0.1.0-candidate from the paper, README.md, STATUS.md, CLAIM_BINDING.md, the prior-work searches of the same day (a claim sweep at 03:04-03:33 UTC, a screen at 03:52-04:05 UTC and a reading of Joseph-Sattinger at 09:05 UTC; private records, not in this package) and the publisher's re-screen before release (10:46-10:55 UTC). It records scrutiny performed; it is not a proof of novelty and not scientific validation.",
+ "contributionMap": [
+  {
+   "claim": "Theorems A-C: at a neutral point with S1 (algebraically simple eigenvalue), S2 (no resonant harmonic) and S3 (transversal crossing), a real-analytic branch of travelling waves bifurcates, unique up to translation among nearby solutions other than the laminar flow, with R2 = -Re Lambda / Re sigma_R; if Re Lambda > 0 each small wave has a positive real eigenvalue 2 Re Lambda s^2 + O(s^4); fixed pressure gradient and fixed flux, with an exact relation between the two Landau constants",
+   "unit": "statement",
+   "paperLocation": "Sections 2-7 (Theorems A, B, C); Section 12.1",
+   "searches": [
+    {
+     "date": "2026-12-25",
+     "corpus": "claim sweep, 03:04-03:33 UTC: OpenAlex, the arXiv API (22 queries), Crossref, Zenodo, GitHub, claim trackers and open full texts; 330 logged queries with counts and positive controls",
+     "query": "rigorous (analytic or computer-assisted) results for plane Poiseuille flow at or near its critical point: the sign of the Landau constant; existence and instability of the bifurcating travelling waves; enclosures of the neutral point; power series of Orr-Sommerfeld solutions with proved tail bounds, for any of these"
+    },
+    {
+     "date": "2026-12-25",
+     "corpus": "screen, 03:52-04:05 UTC: the OpenAlex citing sets of Chen-Joseph 1973, Joseph-Sattinger 1972, Reynolds-Potter 1967, Iooss 1972, Bridges 1989, Afendikov-Mielke 1995 and six recent items, searched over title, abstract and indexed full text; OpenAlex global full-text searches from 2000; GitHub issues and pull requests (12 global queries and 6 in each of 8 claim trackers); Zenodo; the Left to Solve and Hexagon registries; the Evidence Press feed; each with a positive control",
+     "query": "(S) a rigorous sign of the Landau constant of plane Poiseuille flow; (B) a rigorous sub- or supercritical bifurcation statement for plane Poiseuille flow at or near Re = 5772 outside asymptotic regimes; terms \"computer-assisted\", \"validated\", \"rigorous\", \"interval\", \"Landau\", \"subcritical\""
+    }
+   ],
+   "closestPriorWork": "Joseph and Sattinger 1972 (existence, local uniqueness and one-sidedness of the bifurcating family; linearised (Floquet) instability on the subcritical side); Iooss 1972 (not read); Chen and Joseph 1973 (abstract only); Bridges 1989 and Afendikov-Mielke 1995 (not read)",
+   "verdict": "known-cited",
+   "notes": "a theorem of classical type; the paper claims no novelty for it and gives the proofs in full so that it can be checked without the classical sources"
+  },
+  {
+   "claim": "Theorem D: at alpha0 = 10205474/10^7, S1-S3 hold, Re sigma_R > 0 and Re Lambda > 0 in both closures, so the bifurcation is subcritical and each small wave is spectrally unstable; R2 = -17644980.195... (fixed pressure gradient), -18398835.459... (fixed flux)",
+   "unit": "statement",
+   "paperLocation": "Section 9 (Theorem D, Table 2); Table 1",
+   "searches": [
+    {
+     "date": "2026-12-25",
+     "corpus": "claim sweep, 03:04-03:33 UTC: OpenAlex, the arXiv API (22 queries), Crossref, Zenodo, GitHub, claim trackers and open full texts; 330 logged queries with counts and positive controls",
+     "query": "rigorous (analytic or computer-assisted) results for plane Poiseuille flow at or near its critical point: the sign of the Landau constant; existence and instability of the bifurcating travelling waves; enclosures of the neutral point; power series of Orr-Sommerfeld solutions with proved tail bounds, for any of these"
+    },
+    {
+     "date": "2026-12-25",
+     "corpus": "screen, 03:52-04:05 UTC: the OpenAlex citing sets of Chen-Joseph 1973, Joseph-Sattinger 1972, Reynolds-Potter 1967, Iooss 1972, Bridges 1989, Afendikov-Mielke 1995 and six recent items, searched over title, abstract and indexed full text; OpenAlex global full-text searches from 2000; GitHub issues and pull requests (12 global queries and 6 in each of 8 claim trackers); Zenodo; the Left to Solve and Hexagon registries; the Evidence Press feed; each with a positive control",
+     "query": "(S) a rigorous sign of the Landau constant of plane Poiseuille flow; (B) a rigorous sub- or supercritical bifurcation statement for plane Poiseuille flow at or near Re = 5772 outside asymptotic regimes; terms \"computer-assisted\", \"validated\", \"rigorous\", \"interval\", \"Landau\", \"subcritical\""
+    },
+    {
+     "date": "2026-12-25",
+     "corpus": "re-screen before release, 10:46-10:55 UTC: the OpenAlex citing lists of Hagan-Priede, Walters-Bassom, Yang, Bian-Grenier-Haragus, Li-Wang-Zhang and Orszag 1971; the arXiv listings of physics.flu-dyn (30 full texts), math.AP, math.DS, math-ph and math.NA (415 titles and abstracts with two arXiv API searches); Zenodo records on Poiseuille created since 4 December 2026 (27)",
+     "query": "the same questions (S) and (B), for works that appeared after the screen of 03:52-04:05 UTC"
+    }
+   ],
+   "closestPriorWork": "numerical values of the Landau constant (Reynolds-Potter 1967, Chen-Joseph 1973, Sen-Venkateswarlu 1983, Fujimura 1989 and 1997, Hagan-Priede 2013, Bian-Dai-Grenier 2026); rigorous bifurcation results in asymptotic regimes only (Li-Wang-Zhang 2026 for small wavenumber, Bian-Grenier-Haragus 2025 at the upper marginal curve for small viscosity); Joseph-Sattinger 1972 and Bian-Grenier-Haragus 2025 state that the sign is not known theoretically",
+   "verdict": "new-in-bounded-search"
+  },
+  {
+   "claim": "Theorem E: on an explicit wavenumber interval of width 3.5e-512 the neutral Reynolds number of the identified branch has a unique non-degenerate minimum (a local minimum of the neutral curve), at alpha_c = 1.02054744928533350624946..., R_c = 5772.22181620969823713375856640...; S1-S3, Re sigma_R > 0 and Re Lambda > 0 hold at every neutral point over the interval",
+   "unit": "statement",
+   "paperLocation": "Section 10 (Theorem E, Table 3); Section 12.3",
+   "searches": [
+    {
+     "date": "2026-12-25",
+     "corpus": "claim sweep, 03:04-03:33 UTC: OpenAlex, the arXiv API (22 queries), Crossref, Zenodo, GitHub, claim trackers and open full texts; 330 logged queries with counts and positive controls",
+     "query": "rigorous (analytic or computer-assisted) results for plane Poiseuille flow at or near its critical point: the sign of the Landau constant; existence and instability of the bifurcating travelling waves; enclosures of the neutral point; power series of Orr-Sommerfeld solutions with proved tail bounds, for any of these"
+    },
+    {
+     "date": "2026-12-25",
+     "corpus": "screen, 03:52-04:05 UTC: the OpenAlex citing sets of Chen-Joseph 1973, Joseph-Sattinger 1972, Reynolds-Potter 1967, Iooss 1972, Bridges 1989, Afendikov-Mielke 1995 and six recent items, searched over title, abstract and indexed full text; OpenAlex global full-text searches from 2000; GitHub issues and pull requests (12 global queries and 6 in each of 8 claim trackers); Zenodo; the Left to Solve and Hexagon registries; the Evidence Press feed; each with a positive control",
+     "query": "(S) a rigorous sign of the Landau constant of plane Poiseuille flow; (B) a rigorous sub- or supercritical bifurcation statement for plane Poiseuille flow at or near Re = 5772 outside asymptotic regimes; terms \"computer-assisted\", \"validated\", \"rigorous\", \"interval\", \"Landau\", \"subcritical\""
+    },
+    {
+     "date": "2026-12-25",
+     "corpus": "re-screen before release, 10:46-10:55 UTC: the OpenAlex citing lists of Hagan-Priede, Walters-Bassom, Yang, Bian-Grenier-Haragus, Li-Wang-Zhang and Orszag 1971; the arXiv listings of physics.flu-dyn (30 full texts), math.AP, math.DS, math-ph and math.NA (415 titles and abstracts with two arXiv API searches); Zenodo records on Poiseuille created since 4 December 2026 (27)",
+     "query": "the same questions (S) and (B), for works that appeared after the screen of 03:52-04:05 UTC"
+    }
+   ],
+   "closestPriorWork": "Walters-Bassom (arXiv 2612.03003, December 2026) and Yang (Zenodo 24891797, December 2026) state enclosures of the critical Reynolds number of width about 1e-20 and 2e-14, which contain alpha_c and R_c (their proofs were not checked); Brown et al. 2010 bracket the neutral curve at alpha = 1.020551; Watanabe et al. 2009 and 2011 treat single parameter points. None treats the Landau constant",
+   "verdict": "partially-known-cited",
+   "notes": "the enclosure of the minimum is partly known from the two December 2026 manuscripts, which the paper cites and compares; the signs of Re Lambda and the bifurcation statement at the minimum were not found in any searched work; R_c is not claimed to be the critical Reynolds number of the flow"
+  },
+  {
+   "claim": "Section 10.4: the conclusions of Theorem D at alpha = 1 and alpha = 21/20",
+   "unit": "statement",
+   "paperLocation": "Section 10.4 (Table 4)",
+   "searches": [
+    {
+     "date": "2026-12-25",
+     "corpus": "claim sweep, 03:04-03:33 UTC: OpenAlex, the arXiv API (22 queries), Crossref, Zenodo, GitHub, claim trackers and open full texts; 330 logged queries with counts and positive controls",
+     "query": "rigorous (analytic or computer-assisted) results for plane Poiseuille flow at or near its critical point: the sign of the Landau constant; existence and instability of the bifurcating travelling waves; enclosures of the neutral point; power series of Orr-Sommerfeld solutions with proved tail bounds, for any of these"
+    },
+    {
+     "date": "2026-12-25",
+     "corpus": "screen, 03:52-04:05 UTC: the OpenAlex citing sets of Chen-Joseph 1973, Joseph-Sattinger 1972, Reynolds-Potter 1967, Iooss 1972, Bridges 1989, Afendikov-Mielke 1995 and six recent items, searched over title, abstract and indexed full text; OpenAlex global full-text searches from 2000; GitHub issues and pull requests (12 global queries and 6 in each of 8 claim trackers); Zenodo; the Left to Solve and Hexagon registries; the Evidence Press feed; each with a positive control",
+     "query": "(S) a rigorous sign of the Landau constant of plane Poiseuille flow; (B) a rigorous sub- or supercritical bifurcation statement for plane Poiseuille flow at or near Re = 5772 outside asymptotic regimes; terms \"computer-assisted\", \"validated\", \"rigorous\", \"interval\", \"Landau\", \"subcritical\""
+    },
+    {
+     "date": "2026-12-25",
+     "corpus": "re-screen before release, 10:46-10:55 UTC: the OpenAlex citing lists of Hagan-Priede, Walters-Bassom, Yang, Bian-Grenier-Haragus, Li-Wang-Zhang and Orszag 1971; the arXiv listings of physics.flu-dyn (30 full texts), math.AP, math.DS, math-ph and math.NA (415 titles and abstracts with two arXiv API searches); Zenodo records on Poiseuille created since 4 December 2026 (27)",
+     "query": "the same questions (S) and (B), for works that appeared after the screen of 03:52-04:05 UTC"
+    }
+   ],
+   "closestPriorWork": "none found beyond the numerical literature named for Theorem D",
+   "verdict": "new-in-bounded-search"
+  },
+  {
+   "claim": "the method: power series of Orr-Sommerfeld solutions with a proved tail bound (Lemma T) and a majorant lemma, interval Newton and Krawczyk tests with parameters, the adjoint via the Lagrange identity, and ball arithmetic, applied to the hypotheses of the bifurcation theorem and to the Landau constant",
+   "unit": "method",
+   "paperLocation": "Section 8 (Lemmas 8.1-8.4, Corollary 8.3); Sections 9-10",
+   "searches": [
+    {
+     "date": "2026-12-25",
+     "corpus": "claim sweep, 03:04-03:33 UTC: OpenAlex, the arXiv API (22 queries), Crossref, Zenodo, GitHub, claim trackers and open full texts; 330 logged queries with counts and positive controls",
+     "query": "rigorous (analytic or computer-assisted) results for plane Poiseuille flow at or near its critical point: the sign of the Landau constant; existence and instability of the bifurcating travelling waves; enclosures of the neutral point; power series of Orr-Sommerfeld solutions with proved tail bounds, for any of these"
+    },
+    {
+     "date": "2026-12-25",
+     "corpus": "screen, 03:52-04:05 UTC: the OpenAlex citing sets of Chen-Joseph 1973, Joseph-Sattinger 1972, Reynolds-Potter 1967, Iooss 1972, Bridges 1989, Afendikov-Mielke 1995 and six recent items, searched over title, abstract and indexed full text; OpenAlex global full-text searches from 2000; GitHub issues and pull requests (12 global queries and 6 in each of 8 claim trackers); Zenodo; the Left to Solve and Hexagon registries; the Evidence Press feed; each with a positive control",
+     "query": "(S) a rigorous sign of the Landau constant of plane Poiseuille flow; (B) a rigorous sub- or supercritical bifurcation statement for plane Poiseuille flow at or near Re = 5772 outside asymptotic regimes; terms \"computer-assisted\", \"validated\", \"rigorous\", \"interval\", \"Landau\", \"subcritical\""
+    },
+    {
+     "date": "2026-12-25",
+     "corpus": "the claim sweep and the screen above, with the term \"Taylor\" and \"power series\" searched in the full texts of Walters-Bassom and Yang",
+     "query": "power series (Taylor series in y) of Orr-Sommerfeld solutions with proved remainder or tail bounds, and their use for a Landau constant or the nonlinear problem"
+    }
+   ],
+   "closestPriorWork": "Yang 2026 evaluates boundary determinants of the linear problem by Taylor series in y with a proved remainder majorant, in an exterior-product form (linear problem only); Brown et al. 2010 use interval ODE solvers and an argument-principle count; computer-assisted Hopf bifurcations with a certified direction are stated for other flows (Chandler 2026, cylinder wake; Yan 2026, annular throughflow)",
+   "verdict": "partially-known-cited",
+   "notes": "no use of the method for a Landau constant or the nonlinear problem of plane Poiseuille flow was found"
+  },
+  {
+   "claim": "Table 5: the certified constants, converted to the notation of Hagan-Priede, reproduce every printed digit of their mu1, mu2 and mu2^q; of the Landau-constant values printed or quoted there, some differ between the 2nd and the 7th significant digit and others agree at the printed precision",
+   "unit": "identification",
+   "paperLocation": "Section 12.2 (Table 5 and its notes)",
+   "searches": [
+    {
+     "date": "2026-12-25",
+     "corpus": "claim sweep, 03:04-03:33 UTC: OpenAlex, the arXiv API (22 queries), Crossref, Zenodo, GitHub, claim trackers and open full texts; 330 logged queries with counts and positive controls",
+     "query": "rigorous (analytic or computer-assisted) results for plane Poiseuille flow at or near its critical point: the sign of the Landau constant; existence and instability of the bifurcating travelling waves; enclosures of the neutral point; power series of Orr-Sommerfeld solutions with proved tail bounds, for any of these"
+    }
+   ],
+   "closestPriorWork": "Hagan-Priede 2013, Section IV (read in full), and the values it quotes from Reynolds-Potter 1967, Sen-Venkateswarlu 1983, Fujimura 1989 and 1997 and Stewartson-Stuart 1971 (originals not read)",
+   "verdict": "known-cited",
+   "notes": "the conversion to their notation is stated, not derived from their definitions; the comparison is conditional on it"
+  }
+ ],
+ "sourcesReadInFull": [
+  {
+   "citation": "D. D. Joseph, D. H. Sattinger, Bifurcating time periodic solutions and their stability, Arch. Rational Mech. Anal. 45 (1972) 79-109, doi:10.1007/BF00253039",
+   "usedFor": "the classical bifurcation theorem (attribution, Section 12.1) and its statement that the sign of the deciding coefficient \"is unknown theoretically even for particular flows\"",
+   "readWhat": "Section 1, start of Section 2, end of Section 4 (from (4.14) to the start of Section 5), Theorem 5.1 and the remark after it, start of Section 6, Sections 8 and 9, start of Section 12 (scanned journal pages, text layer); Sections 3, 5 (body), 7, 10 and 11 not read",
+   "evidenceLocator": "https://doi.org/10.1007/BF00253039",
+   "date": "2026-12-25"
+  },
+  {
+   "citation": "J. Hagan, J. Priede, Weakly nonlinear stability analysis of magnetohydrodynamic channel flow using an efficient numerical approach, Phys. Fluids 25 (2013) 124108, doi:10.1063/1.4851275; arXiv:1209.2409",
+   "usedFor": "the printed values of mu1, mu2, mu2^q and the Landau constant compared in Table 5",
+   "readWhat": "Section IV, in full (arXiv version)",
+   "evidenceLocator": "https://arxiv.org/abs/1209.2409",
+   "date": "2026-12-25"
+  },
+  {
+   "citation": "D. Bian, E. Grenier, M. Haragus, Bifurcations of viscous shear flows in a strip, Proc. Amer. Math. Soc. 154 (2026) 1675-1684, doi:10.1090/proc/17518; arXiv:2501.02202v2",
+   "usedFor": "the asymptotic Hopf bifurcation at the upper marginal curve and its statement that there is no theoretical result on the sign of the real part of the cubic coefficient",
+   "readWhat": "the paper, read in full (arXiv v2, 14 pages)",
+   "evidenceLocator": "https://arxiv.org/abs/2501.02202",
+   "date": "2026-12-25"
+  },
+  {
+   "citation": "D. Bian, S. Dai, E. Grenier, Subcritical bifurcations of shear flows, Appl. Math. Lett. 179 (2026) 109965, doi:10.1016/j.aml.2026.109965; arXiv:2603.06322",
+   "usedFor": "numerical evidence on the sign along the marginal curves, cited in Section 12.1",
+   "readWhat": "the paper, read in full (arXiv version, 11 pages)",
+   "evidenceLocator": "https://arxiv.org/abs/2603.06322",
+   "date": "2026-12-25"
+  },
+  {
+   "citation": "S. J. Walters, A. P. Bassom, The critical Reynolds number of plane Poiseuille flow: existence, rigorous enclosure, and spectral stability below it, arXiv:2612.03003v1 (2026)",
+   "usedFor": "the stated enclosure of the critical point compared with alpha_c and R_c in Section 12.3",
+   "readWhat": "abstract, introduction, Sections 2 and 3 (Theorem 1 and its scope), Section 13 and the start of Section 14; Sections 4-12 screened by terms only; proofs not checked",
+   "evidenceLocator": "https://arxiv.org/abs/2612.03003",
+   "date": "2026-12-25"
+  },
+  {
+   "citation": "X. Yang, Computer-assisted proof of the first modal instability of plane Poiseuille flow, Zenodo (6 December 2026), doi:10.5281/zenodo.24891797",
+   "usedFor": "the stated enclosures compared in Section 12.3, and the nearest use of the power-series method",
+   "readWhat": "abstract, start of the introduction, Theorem 8.4 with its proof, Remark 8.3, the scope limitations of Section 9, and the statements of Lemmas 4.2 and 4.4; the rest screened by terms; proofs and code not checked",
+   "evidenceLocator": "https://doi.org/10.5281/zenodo.24891797",
+   "date": "2026-12-25"
+  },
+  {
+   "citation": "H. Li, Y. Wang, Z. Zhang, Neutral curves and traveling waves in plane Poiseuille flow, arXiv:2607.21265v1 (2026)",
+   "usedFor": "the rigorous bifurcation results in the small-wavenumber regime, cited in Section 12.1",
+   "readWhat": "abstract, introduction to the end of Section 1.2 (Theorems 1.1-1.3, Remark 1.5, Theorem 1.6, Remark 1.7), the opening of Section 9 and its subsection headings; Sections 2-8 screened by terms",
+   "evidenceLocator": "https://arxiv.org/abs/2607.21265",
+   "date": "2026-12-25"
+  },
+  {
+   "citation": "Y. Watanabe, K. Nagatou, M. Plum, M. T. Nakao, A computer-assisted stability proof for the Orr-Sommerfeld problem with Poiseuille flow, Nonlinear Theory Appl. IEICE 2 (2011) 123-127, doi:10.1587/nolta.2.123",
+   "usedFor": "the computer-assisted results on the linear problem, Section 12.3",
+   "readWhat": "the paper, all five pages",
+   "evidenceLocator": "https://doi.org/10.1587/nolta.2.123",
+   "date": "2026-12-25"
+  },
+  {
+   "citation": "B. M. Brown, M. Langer, M. Marletta, C. Tretter, M. Wagenhofer, Eigenvalue enclosures and exclosures for non-self-adjoint problems in hydrodynamics, LMS J. Comput. Math. 13 (2010) 65-81, doi:10.1112/S1461157008000466",
+   "usedFor": "the bracket of the neutral curve at alpha = 1.020551, Section 12.3",
+   "readWhat": "Section 3.1 in full and the method outline of Section 2; the rest in part",
+   "evidenceLocator": "https://doi.org/10.1112/S1461157008000466",
+   "date": "2026-12-25"
+  },
+  {
+   "citation": "J. Chandler, A Hopf bifurcation in the wake of a circular cylinder, Zenodo (19 December 2026), doi:10.5281/zenodo.25445417",
+   "usedFor": "a computer-assisted bifurcation result with certified direction for another flow, Section 12.4",
+   "readWhat": "abstract, introduction, Theorem A and the list of what is not proved (the opening two pages); the rest screened by terms",
+   "evidenceLocator": "https://doi.org/10.5281/zenodo.25445417",
+   "date": "2026-12-25"
+  },
+  {
+   "citation": "Z. Yan, Certified supercritical oscillatory bifurcation in annular flow with a torsional rotor, Zenodo (5 December 2026), doi:10.5281/zenodo.24857260",
+   "usedFor": "a computer-assisted bifurcation result with certified direction for another flow, Section 12.4",
+   "readWhat": "abstract and introduction; the rest screened by terms",
+   "evidenceLocator": "https://doi.org/10.5281/zenodo.24857260",
+   "date": "2026-12-25"
+  },
+  {
+   "citation": "D. Goel, Plane Couette, plane Poiseuille and pipe flow stay globally stable beyond the energy limit, version 4, Zenodo (25 December 2026), doi:10.5281/zenodo.25626908",
+   "usedFor": "the re-screen before release (a record created after the pre-freeze screen); not cited in the paper",
+   "readWhat": "title, abstract, introduction and the statements of Theorems 1-7; the rest screened by terms (5772 occurs once, in a table of known values)",
+   "evidenceLocator": "https://doi.org/10.5281/zenodo.25626908",
+   "date": "2026-12-25"
+  }
+ ],
+ "limitationTriage": [
+  {
+   "limitation": "nonlinear instability of the waves is not proved; the instability proved is spectral",
+   "closingQuestion": "Does the positive real eigenvalue of Theorem B give nonlinear (Lyapunov) instability of each small wave?",
+   "triedOrSearched": "Section 6 compares the theorem of Friedlander-Pavlovic-Shvydkoy (nonlinear instability of steady solutions with spectrum in the right half-plane) and lists three of its hypotheses not verified here (the domain class with its semigroup estimates, smoothness of the wave, the flux constraint); it is not applied",
+   "estimatedCost": "research (a nonlinear instability theorem for the travelling waves, with the needed semigroup bounds)",
+   "cheap": false,
+   "decision": "OPEN",
+   "reasonOpen": "stated as not proved in the abstract and Section 13.1, item 1"
+  },
+  {
+   "limitation": "no stability statement, for the waves or for the basic flow; nothing about the other eigenvalues of the linearisation about a wave",
+   "closingQuestion": "Can the rest of the spectrum of the linearisation about a wave be located?",
+   "triedOrSearched": "not attempted; the theorems need only the eigenvalues near 0",
+   "estimatedCost": "research",
+   "cheap": false,
+   "decision": "OPEN",
+   "reasonOpen": "stated in Section 13.1, items 2 and 3"
+  },
+  {
+   "limitation": "the rest of the Orr-Sommerfeld spectrum at the certified points is not certified beyond what S1-S3 require",
+   "closingQuestion": "Can every other eigenvalue of the mode k = 1 be excluded from the imaginary axis?",
+   "triedOrSearched": "Walters-Bassom and Yang state global linear results of this kind at the critical point; their proofs were not checked and are not used",
+   "estimatedCost": "a global eigenvalue exclusion at each certified point (days)",
+   "cheap": false,
+   "decision": "OPEN",
+   "reasonOpen": "stated in Section 13.1, item 3; not needed by any theorem"
+  },
+  {
+   "limitation": "other periods and three-dimensional disturbances are not treated, beyond the remark that the unstable eigenfunction stays admissible",
+   "closingQuestion": "Do the conclusions persist for perturbations of other periods or in three dimensions?",
+   "triedOrSearched": "not attempted",
+   "estimatedCost": "research",
+   "cheap": false,
+   "decision": "OPEN",
+   "reasonOpen": "stated in Section 13.1, item 4"
+  },
+  {
+   "limitation": "everything is local: global continuation of the branch and the size of the O(s^4) terms are not bounded",
+   "closingQuestion": "Can an explicit amplitude range be given on which the expansions hold?",
+   "triedOrSearched": "not attempted; the expansions are asymptotic statements with certified leading coefficients",
+   "estimatedCost": "a quantitative implicit-function argument with certified constants (weeks)",
+   "cheap": false,
+   "decision": "OPEN",
+   "reasonOpen": "stated in Section 13.1, items 5 and 9"
+  },
+  {
+   "limitation": "nothing is claimed at wavenumbers away from alpha0, 1, 21/20 and the interval of Theorem E; that R_c is the critical Reynolds number of the flow is not claimed",
+   "closingQuestion": "Would a certified global linear stability result below R_c identify R_c with the critical Reynolds number?",
+   "triedOrSearched": "Walters-Bassom and Yang state such results; combined with Theorem E they would give the identification (Section 12.3); their proofs were not checked",
+   "estimatedCost": "checking a long computer-assisted proof by another group (days to weeks)",
+   "cheap": false,
+   "decision": "OPEN",
+   "reasonOpen": "stated in the abstract and Section 13.1, items 6 and 7"
+  },
+  {
+   "limitation": "implementation status: two separately written implementations at alpha0 (sharing one arithmetic library); one implementation for Theorem E and for alpha = 1, 21/20; the library osseries.py of the primary certificate was not read line by line",
+   "closingQuestion": "Would a second implementation of the Theorem E certificate agree?",
+   "triedOrSearched": "Theorem E is rerun with three parameter choices whose enclosures overlap (compare_nose_runs), with a negative control and a floating-point collocation cross-check",
+   "estimatedCost": "a separately written certificate for the interval (one to two days)",
+   "cheap": false,
+   "decision": "OPEN",
+   "reasonOpen": "disclosed in Section 13.3, the README and STATUS.md"
+  },
+  {
+   "limitation": "the conversion to the notation of Hagan-Priede used in Table 5 is stated, not derived from their definitions",
+   "closingQuestion": "Do their definitions and normalisations give exactly the stated conversion?",
+   "triedOrSearched": "the conversion reproduces every printed digit of their mu1, mu2 and mu2^q, a numerical consistency check; their Section IV was read in full",
+   "estimatedCost": "a derivation from their Sections II-III (a few hours)",
+   "cheap": false,
+   "decision": "OPEN",
+   "reasonOpen": "the comparison is stated as conditional on the conversion (Section 12.2); no theorem depends on it"
+  },
+  {
+   "limitation": "Iooss 1972, Bridges 1989 and Afendikov-Mielke 1995 were not read; Chen-Joseph 1973 was read in abstract only; the originals of the quoted Landau-constant values were not opened",
+   "closingQuestion": "Do these sources contain a rigorous sign of the Landau constant at the nose?",
+   "triedOrSearched": "open copies were sought (publisher pages, author archives); none found; their citing sets were screened (OpenAlex, 03:52-04:05 UTC) and the works that describe them were read",
+   "estimatedCost": "library access to four journal articles",
+   "cheap": false,
+   "decision": "OPEN",
+   "reasonOpen": "the references mark them \"not read\" or \"abstract only\", and the paper states their content only as other sources describe it"
+  },
+  {
+   "limitation": "the changes made in answer to the final adversarial review were not reviewed again",
+   "closingQuestion": "Would a further review of the changed passages find anything?",
+   "triedOrSearched": "all 22 points were applied, several in a modified form after they were checked against the programs; the packaged quick and full replays were rerun on the frozen bytes",
+   "estimatedCost": "about one hour",
+   "cheap": true,
+   "decision": "OPEN",
+   "reasonOpen": "disclosed in the review record",
+   "whyNotClosedNow": "the candidate was frozen and approved for publication as it stands; the publisher changes no wording of the paper apart from the DOI and the availability paragraph"
+  },
+  {
+   "limitation": "a replay shows that the shipped programs reproduce the shipped outputs under the stated comparison rules; it trusts the package's own run list, reference outputs and comparator, and the arithmetic library and interpreter",
+   "closingQuestion": "Can the checks be made independent of the package's own files?",
+   "triedOrSearched": "negative controls and a comparator self-test (28 cases) are shipped; SHA256SUMS fixes the published bytes; CLAIM_BINDING.md says which output line checks which claim",
+   "estimatedCost": "an independent reimplementation of the checks",
+   "cheap": false,
+   "decision": "OPEN",
+   "reasonOpen": "stated in STATUS.md; the trusted library and interpreter in Section 13.2"
+  },
+  {
+   "limitation": "the re-screen before release used OpenAlex alone for citing lists (Semantic Scholar answered HTTP 429) and cannot see arXiv submissions not yet announced",
+   "closingQuestion": "Has a relevant work appeared that these lists do not yet show?",
+   "triedOrSearched": "the arXiv listings and Zenodo were read on the day of release",
+   "estimatedCost": "a later search",
+   "cheap": false,
+   "decision": "OPEN",
+   "reasonOpen": "inherent in a dated search; no priority is claimed"
+  }
+ ],
+ "review": {
+  "kind": "AI-assisted internal review (not peer reviewed)",
+  "date": "2026-12-25",
+  "record": "Internal AI-model passes during the work, including line-by-line readings and adversarial reviews, and a final adversarial review of the whole paper on 25 December 2026 that raised 22 points; all 22 were applied, several in a modified form after they were checked against the programs. The changes made in answer to that review were not reviewed again.",
+  "status": "AI-assisted; checked internally through AI-model passes, which are not independent human checks; not peer reviewed; not formalised in a proof assistant."
+ },
+ "rescreen": {
+  "by": "publisher (Stage A)",
+  "date": "2026-12-25",
+  "window": "after the pre-freeze screen of 03:52-04:05 UTC",
+  "ran": "10:46:53-10:55:11 UTC",
+  "outcome": "no overlap: no work found that states a rigorous sign of the Landau constant, or a rigorous sub- or supercritical bifurcation statement, for plane Poiseuille flow near Re = 5772",
+  "citers": "OpenAlex (HTTP 200): 7 works cite Hagan-Priede, 2 Walters-Bassom, 0 Yang, 1 Bian-Grenier-Haragus, 2 Li-Wang-Zhang and 1681 Orszag 1971; the two created on 25 December 2026 (a release on plane Couette flow, Zenodo 25602375, and Acta Physica Sinica 76, doi:10.7498/aps.76.20261402) were read and are unrelated to the question; the December 2026 citers of Orszag were read by title and three by text",
+  "listingDaysSinceScreen": "none: the newest arXiv announcement read is dated Friday 25 December 2026, which arXiv issues at about 01:00 UTC on that day, before the screen (an inference from arXiv's published schedule)",
+  "titlesAndAbstracts": "the newest listing days of math.AP, math.DS, math-ph and math.NA and two arXiv API searches (Poiseuille; Orr-Sommerfeld): 415 titles and abstracts, 117 matching the terms, each title read; nothing new on the question",
+  "fullTexts": "the 30 physics.flu-dyn papers of the two newest announcements, all downloaded complete and screened by terms; Zenodo 25626908 (created 10:50 UTC on 25 December, global stability beyond the energy limit) read in its theorems: no overlap",
+  "refusals": "Semantic Scholar: HTTP 429 at 10:48:23 UTC on the opening request; not retried"
+ },
+ "extensionScout": {
+  "by": "publisher, compiled from the frozen paper (Sections 10.4, 12 and 13) and STATUS.md: the extensions the package records as done or left open; no new work at release",
+  "date": "2026-12-25",
+  "proposals": [
+   "certify the same conclusions at a local minimum of the neutral curve, not only at one rational wavenumber",
+   "a second, separately written implementation at the fixed wavenumber alpha0",
+   "further wavenumbers on both sides of the minimum (alpha = 1, alpha = 21/20)",
+   "a second implementation of the Theorem E certificate",
+   "nonlinear instability of the small waves from the certified spectral instability",
+   "an explicit amplitude range for the expansions (bounds on the O(s^4) terms)",
+   "identify R_c with the critical Reynolds number of the flow by a checked global linear stability result",
+   "certify the sign along the whole neutral curve, including the large-Reynolds branches treated asymptotically by Li-Wang-Zhang and Bian-Grenier-Haragus"
+  ],
+  "actions": [
+   "done before freezing: Theorem E (Section 10)",
+   "done before freezing: two separately written implementations at alpha0 (sharing one arithmetic library)",
+   "done before freezing: Section 10.4",
+   "not done: Theorem E rests on one implementation, rerun with three parameter choices (Section 13.3)",
+   "not done: stated as not proved (Section 13.1, item 1)",
+   "not done: stated as not computed (Section 13.1, item 9)",
+   "not done: the two published enclosures are compared, not checked (Section 12.3)",
+   "not done: nothing is claimed away from the certified wavenumbers (Section 13.1, item 6)"
+  ]
+ }
+}

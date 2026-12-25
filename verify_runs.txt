@@ -1,0 +1,37 @@
+# Runs executed by verify.sh, one at a time, in the order listed.  Whitespace-separated columns:
+#   name     reference output <folder>/expected/<name>.out (standard output; timing lines ignored)
+#   folder   folder that holds the script and its expected/ subfolder
+#   kind     cert     a certificate or exact check: exit status 0, every number compared textually
+#            control  a negative control: it must stop with the expected nonzero exit status, at the same
+#                     line, with the same failure message; every number compared textually
+#            float    a floating-point illustration (NOT part of any proof): labels, integers and the line
+#                     structure compared exactly, decimals within a declared tolerance (verify_compare.py)
+#   expect   the exit status the run must return (0, 1 or 2)
+#   modes    comma list of quick, full
+#   command  script and arguments; run as  $PYTHON -E -s -O <command>  inside a copy of the folder
+#
+# name                 folder                 kind     expect  modes       command
+# --- primary certificate at alpha0 = 10205474/10^7 (Sections 8-9 of the paper) ---
+landau_p3000_N1400     certificate            cert     0       quick,full  landau_cert.py 3000 1400
+nonres_p4000           certificate            cert     0       quick,full  nonres_cert.py 4000
+landau_p3600_N1700     certificate            cert     0       full        landau_cert.py 3600 1700
+nc_landau_N600         certificate            control  1       quick,full  landau_cert.py 3000 600
+nc_landau_N100         certificate            control  1       full        landau_cert.py 3000 100
+nc_landau_shiftR       certificate            control  1       quick,full  landau_cert.py 3000 1400 1e-30
+# --- second implementation at alpha0, and the minimum of the neutral curve (Sections 9-10) ---
+hardened_alpha0        second_implementation  cert     0       quick,full  ppf_neutral_hardened.py 2000 4000
+nc1_hardened_N100      second_implementation  control  2       quick,full  ppf_neutral_hardened.py 100 4000
+nc2_hardened_alpha     second_implementation  control  2       full        ppf_neutral_hardened.py 2000 4000 --control-alpha=10205475/10000000
+nose_main              second_implementation  cert     0       quick,full  ppf_nose_cert.py 2000 4000 --alpha-start=1.0205474 --R-start=5772.2218 --tag=main
+nc3_nose_offset        second_implementation  control  2       quick,full  ppf_nose_cert.py 2000 4000 --alpha-start=1.0205474 --R-start=5772.2218 --offset-alpha=3 --tag=NC3
+nose_wide              second_implementation  cert     0       full        ppf_nose_cert.py 2000 4000 --alpha-start=1.0205474 --R-start=5772.2218 --delta-exp=1150 --rho-exp=1000 --tag=wide
+nose_alt               second_implementation  cert     0       full        ppf_nose_cert.py 2400 4800 --alpha-start=1.0205474 --R-start=5772.2218 --delta-exp=1900 --rho-exp=1700 --rhoa-exp=3400 --tag=alt
+compare_nose_runs      second_implementation  cert     0       full        compare_nose_runs.py alt main wide
+hardened_alpha_1       second_implementation  cert     0       full        ppf_neutral_hardened.py 2000 4000 --alpha=1/1 --R0=5814.82875711311044080637360720 --sig0=0,-0.261232741455707088491579953079 --radii
+hardened_alpha_21_20   second_implementation  cert     0       full        ppf_neutral_hardened.py 2000 4000 --alpha=21/20 --R0=5889.97500868185479930808595027 --sig0=0,-0.279738599084338716087514948604 --radii
+# --- exact symbolic check of the coefficients of the nonlinearity (Section 5) ---
+landau_formula         symbolic               cert     0       quick,full  landau_formula_check.py
+# --- floating-point illustrations, not part of any proof (Section 11) ---
+closure_identity       nonrigorous            float    0       quick,full  closure_identity_check.py
+float_wave_N72_K3      nonrigorous            float    0       quick,full  float_wave_check.py 72 3
+collocation_96_128     nonrigorous            float    0       full        collocation_crosscheck.py 96 128

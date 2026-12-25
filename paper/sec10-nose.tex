@@ -1,0 +1,139 @@
+\section{A certified local minimum of the Tollmien--Schlichting neutral branch}\label{sec:nose}
+
+\subsection{Objects}
+All objects are produced and printed by the program \tsc{ppf\_nose\_cert.py} in the folder \tsc{second\_implementation}, run with arguments \tsc{2000 4000} (truncation $N=2000/2001$, 4000-bit balls); it uses the routines of the second implementation and, for second derivatives, \tsc{ppf\_jets.py}.
+\begin{itemize}[leftmargin=1.6em]
+\item $\hat\alpha=n_\alpha/2^{1764}$ and $\hat R=n_R/2^{1564}$, with the integers $n_\alpha$, $n_R$ printed by the program.
+\item $a=\hat\alpha-2^{-1700}$ and $b=\hat\alpha+2^{-1700}$, so that $b-a=2^{-1699}\approx3.5484\cdot10^{-512}$.
+\item $J=[\hat R-2^{-1500},\hat R+2^{-1500}]$, where $2^{-1500}\approx2.8511\cdot10^{-452}$.
+\item $D(s;\alpha,R)$: the even boundary determinant at wavenumber $\alpha$, an entire function of $(s,\alpha,R)$ (Section~\ref{sec:parity}).
+\item The square $S=\{s:|\Re s|\le2^{-128},\ |\Im s-\hat\omega|\le2^{-128}\}$, with $\hat\omega=n_\omega/2^{200}$ ($n_\omega$ printed by the program),
+\[\hat\omega=-0.26942479244230138990832211009050472241453\ldots,\]
+an explicit square that identifies the eigenvalue branch (the Tollmien--Schlichting eigenvalue).
+\end{itemize}
+
+\begin{theoremE}
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item For every $(\alpha,R)\in[a,b]\times J$ the function $D(\cdot;\alpha,R)$ has exactly one zero $\sigma(\alpha,R)$ in $S$, and it is simple. $\sigma$ is real-analytic on $[a,b]\times J$ and $\Re\partial_R\sigma>0$ there.
+\item For every $\alpha\in[a,b]$ there is exactly one $R_*(\alpha)\in J$ with $\Re\sigma(\alpha,R_*(\alpha))=0$; it lies in the interior of $J$.
+\item $R_*$ is real-analytic on $[a,b]$, with
+\[
+R_*'(a)=-3.93784487019\ldots\cdot10^{-507}<0<R_*'(b)=3.93784487019\ldots\cdot10^{-507},
+\]
+and $R_*''(\alpha)=221947.998033406055341764288506\ldots$ for every $\alpha\in[a,b]$ (to the digits shown).
+\item Consequently $R_*|_{[a,b]}$ has exactly one minimiser $\alpha_c$, $a<\alpha_c<b$, it is the only zero of $R_*'$ in $[a,b]$, and
+\begin{align*}
+\alpha_c&=1.020547449285333506249464006641347787301991416\ldots,\\
+R_c:=R_*(\alpha_c)&=5772.221816209698237133758566401708443008955637\ldots
+\end{align*}
+($\alpha_c$ is enclosed to within $1.8\cdot10^{-512}$ and $R_c$ to within $4.2\cdot10^{-862}$; more digits in Table~\ref{tab:nose}).
+\item At every $\alpha\in[a,b]$, with $R=R_*(\alpha)$ and $\omega=\Im\sigma(\alpha,R_*(\alpha))$, hypotheses \textup{S1, S2, S3} hold, and \textup{N} holds for both closures, with $\Re\Lpg>0$ and $\Re\Lfl>0$. Hence Theorems A, B, C apply at every point $(\alpha,R_*(\alpha))$ of the neutral curve over $[a,b]$, in particular at the local minimum $(\alpha_c,R_c)$, with the constants of Table~\ref{tab:nose}: in both closures the branch of travelling waves of period $2\pi/\alpha_c$ is subcritical and every non-zero sufficiently small wave on it is spectrally unstable,
+\begin{align*}
+\text{PG:}\quad R(s)&=R_c-17\,644\,998.91322718742739170\ldots\,s^2+O(s^4),\\
+\text{FL:}\quad R(s)&=R_c-18\,398\,854.28401726613796089\ldots\,s^2+O(s^4).
+\end{align*}
+\end{enumerate}
+\end{theoremE}
+
+\subsection{Proof}
+Step numbers are those printed by the program.
+
+\emph{Step 0 (not rigorous).} Newton's method with a finite-difference Jacobian for $(\Re\sigma,\Re\sigma_\alpha)=0$ produces centres, which are rounded to the dyadic rationals $\hat\alpha$, $\hat R$. Nothing below depends on how they were found.
+
+\emph{Step 1 ($\alpha=[a,b]$, $R=J$ as balls).} Lemma~\ref{lem:inewton} with $\Pi=[a,b]\times J$ passes on a square $B$ of half-width $5.7427\cdot10^{-421}$, with $D'(B)$ enclosed in a rectangle of half-widths $18.7$ and $31.1$ around $-7.64424640773\cdot10^{13}-4.68264614451\cdot10^{13}i$. So for every $(\alpha,R)$ there is exactly one zero $\sigma(\alpha,R)$ of $D$ in $B$, it is simple and lies in the interior of $B$, and $\sigma$ is real-analytic (remark after Lemma~\ref{lem:inewton}). Over the same balls the program encloses $\sR$ by \eqref{eq:sigmaR2} with $\Re\sR>0$; the odd determinant at $\sigma$ ($\neq0$); $f^*$ by Lemma~\ref{lem:adjoint}(ii); $\ip{f^*}{M_1f}\neq0$; $z_2(1)\neq0$, the non-vanishing needed to normalise $f(0)=1$ (Section~\ref{sec:simple}); the odd determinant at $(2\alpha,2\sigma)$ ($\neq0$); and $\Lpg$, $\Lfl$ with positive real parts. In step 1b it encloses the even and odd determinants at $(k\alpha,k\sigma)$, $k=2,\dots,74$, away from $0$ (largest ratio radius/modulus $1.3\cdot10^{-160}$, at $k=74$). The check $(75\alpha)^2>R$ is made on the whole box; its use to exclude resonances for $k\ge75$ is made only after restriction to the neutral graph, as explained in (v) below and in the remark after the proof.
+
+\emph{Step 1c (isolation in $S$).} Lemma~\ref{lem:inewton} is run on squares centred at $i\hat\omega$ of half-width $2^{-48},2^{-64},\dots$; for half-widths $2^{-48}$ to $2^{-112}$ the enclosure of $D'$ contains $0$ (wrapping), and at $2^{-128}$ the test passes. So for every $(\alpha,R)\in[a,b]\times J$ the even determinant has exactly one zero in $S$; since $B\subset S$ (checked), it is $\sigma(\alpha,R)$. This proves (i). It says nothing about zeros of $D$ outside $S$, and nothing about zeros of the \emph{odd} determinant in $S$ other than at $\sigma(\alpha,R)$ itself, where the odd determinant is non-zero.
+
+\emph{Step 2 (ends of $J$).} With $\alpha=[a,b]$ as a ball and $R=\hat R\mp2^{-1500}$ exactly, Lemma~\ref{lem:inewton} gives enclosures inside $B$ with $\Re\sigma=\mp4.7969278377\ldots\cdot10^{-458}$. For fixed $\alpha$, $R\mapsto\Re\sigma(\alpha,R)$ is $C^1$ on $J$ with positive derivative, negative at the left end and positive at the right end: it has exactly one zero $R_*(\alpha)$, in the open interval. This is (ii).
+
+\emph{Analyticity of $R_*$.} Fix $\alpha_1\in[a,b]$ and $R_1=R_*(\alpha_1)$. Near $(\alpha_1,R_1)$, $h:=\Re\sigma$ is real-analytic with $h(\alpha_1,R_1)=0$ and $h_R>0$; the implicit function theorem gives a real-analytic $r$ near $\alpha_1$ with $h(\alpha,r(\alpha))=0$, $r(\alpha_1)=R_1$. As $R_1$ is interior to $J$, $r(\alpha)\in J$ for $\alpha$ near $\alpha_1$, and $r(\alpha)=R_*(\alpha)$ by the uniqueness in (ii). So $R_*$ coincides near every point of $[a,b]$ with a real-analytic function, and $R_*'=-\Re\sigma_\alpha/\Re\sigma_R$. The wavenumber is a ball in steps 1 and 2, so no sampling in $\alpha$ is involved.
+
+\emph{Adjoint formula for $\sigma_\alpha$.} Differentiating $\sigma M_1f=L_1f$ in $\alpha$ (with $M_1=D^2-\alpha^2$, $\partial_\alpha M_1=-2\alpha$, $\partial_\alpha L_1f=-\frac{4\alpha}RM_1f-iUM_1f+2i\alpha^2Uf-2if$) and pairing with $f^*$ removes the term with $\partial_\alpha f$:
+\[
+\sigma_\alpha\ip{f^*}{M_1f}=\ip{f^*}{-\tfrac{4\alpha}Rg-iUg+2i\alpha^2Uf-2if+2\alpha\sigma f},\qquad g=M_1f .
+\]
+
+\emph{Step 3 (the end points; $R_*'(a)$, $R_*'(b)$).} At $\alpha=a$ exactly, the one-parameter procedure of Section~\ref{sec:existence} with an $R$-interval of half-width $2^{-2900}$ gives a neutral point; the program checks that this interval lies in $J$ and its box in $B$, so the point is $R_*(a)$. The adjoint formula with $R$ as that ball gives $\Re\sigma_\alpha(a,R_*(a))=6.6254485298515062323\ldots\cdot10^{-513}>0$ and $R_*'(a)=-3.9378448701910780691\ldots\cdot10^{-507}<0$. At $b$: $\Re\sigma_\alpha=-6.6254485298515062321\ldots\cdot10^{-513}$ and $R_*'(b)=3.9378448701910780690\ldots\cdot10^{-507}>0$. $R_*$ is continuous on $[a,b]$, so it attains its minimum, which is at neither end; at an interior minimiser $R_*'=0$.
+
+\emph{Step 4 (second derivatives).} The second derivatives $\sigma_{\alpha\alpha}$, $\sigma_{\alpha R}$, $\sigma_{RR}$ are obtained by implicit differentiation from the Taylor coefficients of $D$ of total order at most $2$ in $(s,\alpha,R)$:
+\begin{gather*}
+\sigma_{\alpha\alpha}=-\frac{D_{\alpha\alpha}+2D_{s\alpha}\sigma_\alpha+D_{ss}\sigma_\alpha^2}{D_s},\qquad
+\sigma_{RR}=-\frac{D_{RR}+2D_{sR}\sigma_R+D_{ss}\sigma_R^2}{D_s},\\
+\sigma_{\alpha R}=-\frac{D_{\alpha R}+D_{s\alpha}\sigma_R+D_{sR}\sigma_\alpha+D_{ss}\sigma_\alpha\sigma_R}{D_s}.
+\end{gather*}
+After multiplication by $R$ the coefficients of the recurrence \eqref{eq:rec} are polynomials in $(s,\alpha,R)$, so the recurrence is run in truncated Taylor arithmetic (all monomials of total degree $\le2$), with $s,\alpha,R$ the balls $B,[a,b],J$; this encloses the Taylor coefficients of the partial sums at every point. For the remainders, the complex-parameter form of Lemma~\ref{lem:majorant} and Corollary~\ref{cor:W} is applied on complex squares of half-width $2r$, $r=2^{-30}$, around the midpoints, giving $W\ge\sum_{n>N}(n+13)^3m_n$ ($W=3.59\cdot10^{-943}$ and $4.16\cdot10^{-943}$ for the two solutions) for every parameter value there; every point of $B\times[a,b]\times J$ has its closed polydisc of polyradius $r$ inside these squares, so Cauchy's inequality bounds each Taylor coefficient of a remainder of multi-index $\gamma$ by $W/r^{|\gamma|}\le W2^{60}$, and these balls are added. This gives, for each of the four boundary values $z_j(1)$, $z_j'(1)$ ($j=1,2$) of the two even solutions (partial sum plus remainder; the remainder of $z_j'(1)=\sum nc_n$ is bounded by the same $W$), a jet of ten ball coefficients that encloses its Taylor coefficients of total order at most $2$ at every point of $B\times[a,b]\times J$ (functions \tsc{jet\_partial\_sums}, \tsc{tail\_on\_polydisc} and \tsc{det\_jet} in \tsc{ppf\_jets.py}). The program then forms $D=z_1(1)z_2'(1)-z_1'(1)z_2(1)$ by multiplying these jets in the same truncated Taylor arithmetic. At each point, the Taylor coefficients of order at most $2$ of a product are given exactly by the Leibniz rule in terms of those of the factors, and evaluating that rule in ball arithmetic on enclosures valid at every point gives enclosures valid at every point; no separate product bound for the remainders is needed, because they enter only through the coefficient balls. So the resulting balls enclose, simultaneously on $B\times[a,b]\times J$, the partial derivatives $D_s,D_\alpha,D_R,D_{ss},D_{s\alpha},D_{sR},D_{\alpha\alpha},D_{\alpha R},D_{RR}$ used in the formulas above (a second derivative such as $D_{ss}$ is twice the coefficient of $s^2$; function \tsc{implicit\_second\_order}, which also requires $D_s\neq0$). The program requires that $D_s$, $-D_\alpha/D_s$, $-D_R/D_s$ from the jets overlap the enclosures of step 1. On $[a,b]\times J$, to the digits shown (the enclosures have radii below $10^{-383}$):
+\begin{align*}
+\sigma_{\alpha\alpha}&=-0.37342888959527780347\ldots-0.054962988874645676016\ldots\,i,\\
+\sigma_{\alpha R}&=(-7.9266114589763166365\ldots+12.827717492757219353\ldots\,i)\cdot10^{-6},\\
+\sigma_{RR}&=(-7.2130909763783314855\ldots-15.762367708084419905\ldots\,i)\cdot10^{-10}.
+\end{align*} With $h=\Re\sigma$, differentiating $h(\alpha,R_*(\alpha))=0$ twice gives $h_{\alpha\alpha}+2h_{\alpha R}R_*'+h_{RR}R_*'^2+h_RR_*''=0$. On $[a,b]$, $|R_*'|\le L$, where $L$ is the upper bound of $|\Re\sigma_\alpha|/\Re\sigma_R$ over $[a,b]\times J$ computed by the program ($L\approx2.34\cdot10^{-350}$). Substituting the ball $[-L,L]$ for $R_*'$ gives an enclosure of $R_*''$ of radius $1.1\cdot10^{-348}$ valid on all of $[a,b]$, which is positive; its value to 30 digits is in Table~\ref{tab:nose}. So $R_*'$ is strictly increasing on $[a,b]$, has exactly one zero, and the minimiser is unique. This proves (iii) and the first part of (iv).
+
+\emph{Step 5 ($R_c$).} By the mean value theorem $R_*(a)-L(b-a)\le R_c\le R_*(a)$, and likewise with $b$; $R_*(a)$ and $R_*(b)$ are known to within $2^{-2900}$, and $L(b-a)\le8.31\cdot10^{-862}$. The program prints the resulting ball, of radius $4.15\cdot10^{-862}$; $\alpha_c$ is known to lie in $[a,b]$. This completes (iv).
+
+\emph{(v).} Since $R_*(\alpha)\in J$ for every $\alpha\in[a,b]$, every enclosure of step 1 holds at $(\alpha,R_*(\alpha))$. S1: simple zero of $D_{\mathrm e}$, odd determinant non-zero, $\ip{f^*}{M_1f}\neq0$ (Lemmas~\ref{lem:parity}, \ref{lem:adjoint}(ii)). S2: $k=2,\dots,74$ by step 1b; for $k\ge75$, at the neutral point $\Re(k\sigma)=0$, while Lemma~\ref{lem:energy}(a) and $(75\alpha)^2>R$ give $\Re\lambda<0$ for every eigenvalue $\lambda$ at $(k\alpha,R)$. S3 and N: step 1. \qed
+
+\begin{remark}[the scope of the non-resonance argument for $k\ge75$]
+The program's heading for steps 1 and 1b speaks of all $(\alpha,R)$ in the box. For $k=1$ (odd sector) and $k=2,\dots,74$ the statements do hold on the whole box. For $k\ge75$ the energy bound shows that no eigenvalue at $(k\alpha,R)$ has non-negative real part; this excludes $k\sigma$ only where $\Re\sigma=0$, i.e.\ on the neutral graph $R=R_*(\alpha)$, which is all that S2 requires.
+\end{remark}
+
+\begin{table}[ht]
+\caption{Certified constants at the local minimum of the neutral curve (Theorem E). $\alpha_c$ and $R_c$ are the enclosures of Theorem E(iv), and $R_*''$ is enclosed for every $\alpha\in[a,b]$; the other quantities are enclosed for every $(\alpha,R)\in[a,b]\times J$, in particular on the neutral curve. The real part of $\sigma_\alpha$ is not shown: it is smaller than $10^{-355}$ in absolute value on $[a,b]\times J$ and vanishes at the minimum. Each decimal differs from every value in the enclosure by less than one unit in its last digit. $f(0)=1$.}\label{tab:nose}
+\footnotesize
+\begin{tabular}{@{}lll@{}}
+\toprule
+quantity & real part & imaginary part \\
+\midrule
+$\alpha_c$ & \multicolumn{2}{l}{$1.02054744928533350624946400664134778730199141606950221301537$} \\
+$R_c$ & \multicolumn{2}{l}{$5772.22181620969823713375856640170844300895563704872510582673$} \\
+$R_*''$ on $[a,b]$ & $221947.998033406055341764288506$ & \\
+$\omega=\Im\sigma$ & $-0.269424792442301389908322110091$ & \\
+$c=-\omega/\alpha$ & $0.264000260478798443339340265062$ & \\
+$10^6\,\sR$ & $1.68250623075713396257485251227$ & $8.11277707794957249849044473816$ \\
+$\sigma_\alpha$ & & $-0.38309880576149492059$ \\
+$\ip{f^*}{M_1f}$ & $-10.172560962103226300$ & $-0.55380155005399413540$ \\
+$\Lpg$ & $29.6878206132076001987648820180$ & $-143.762356562098015730803497047$ \\
+\quad mean-flow part & $39.4725786956072405289804688674$ & $-86.9910506183383829512044657527$ \\
+\quad second-harmonic part & $-9.78475808239964033021558684939$ & $-56.7713059437596327795990312939$ \\
+$\Lfl$ & $30.9561869716516371555825255137$ & $-172.833523320701279991518935814$ \\
+$R_2^\pg$ & $-17644998.91322718742739170$ & \\
+$R_2^\fl$ & $-18398854.28401726613796089$ & \\
+$2\Re\Lpg$ & $59.3756412264152003975297640360$ & \\
+$2\Re\Lfl$ & $61.9123739433032743111650510274$ & \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{What Theorem E does not say}
+\begin{itemize}[leftmargin=1.6em]
+\item It does not say that $R_c$ is the critical Reynolds number of plane Poiseuille flow, i.e.\ that no eigenvalue at any wavenumber has positive real part for $R<R_c$. $R_*$ is the neutral Reynolds number of one eigenvalue branch (the unique zero of the even determinant in $S$), and $R_c$ is its minimum over $[a,b]$ within $J$. That $R_c$ is also the critical Reynolds number is the content of the theorems of Walters and Bassom \cite{WB26} and of Yang \cite{Yan26}; our $R_c$ and $\alpha_c$ lie inside their enclosures (Table~\ref{tab:classical}), but we have not checked their proofs and do not use them.
+\item It says nothing about wavenumbers outside $[a,b]$, except at the three individually certified wavenumbers $\alpha_0$, $1$ and $21/20$ below.
+\item It says nothing about the mean mode $k=0$ beyond what Theorems A--C use (Lemma~\ref{lem:mode0} and the invertibility of $u_0\mapsto u_0''/R_*$).
+\item It does not exclude other zeros of the odd determinant in $S$, other than at $\sigma(\alpha,R)$ itself, nor zeros of the even determinant outside $S$.
+\end{itemize}
+The program for the local minimum has had no line-by-line review; it has had one adversarial reading by a second model (Section~\ref{sec:limits}). It is one implementation, and the statement that a second implementation agrees refers to $\alpha_0$ only. Two further runs with different exponents and truncation (\tsc{nose\_wide}, \tsc{nose\_alt} in Table~\ref{tab:runs}) give overlapping enclosures, which a short script checks; and an independent floating-point Chebyshev collocation code reproduces $\sigma$, $\sigma_\alpha$, $\Re\sigma_{\alpha\alpha}$, $\sR$ and $R_*''\approx221947.998033$ at the certified point (computed, not certified).
+
+\subsection{Other wavenumbers, and a consistency check}\label{sec:otheralpha}
+The second implementation was also run at $\alpha=1$ and $\alpha=21/20$, with the same proof as at $\alpha_0$ (Section~\ref{sec:second}). At both, S1--S3 and N hold in both closures, so Theorems A--C apply there too (Table~\ref{tab:other}); non-resonance is by determinants for $k=2,\dots,76$ ($\alpha=1$) and $k=2,\dots,73$ ($\alpha=21/20$) and by Lemma~\ref{lem:energy}(a) beyond. Both neutral Reynolds numbers are larger than $R_c$; no relation between them and $R_c$ is proved here, because those wavenumbers lie outside $[a,b]$.
+
+\begin{table}[ht]
+\caption{Certified constants at $\alpha=1$ and $\alpha=21/20$ (second implementation). Conventions as in Table~\ref{tab:nose}.}\label{tab:other}
+\footnotesize
+\begin{tabular}{@{}lll@{}}
+\toprule
+quantity & $\alpha=1$ & $\alpha=21/20$ \\
+\midrule
+$R_*$ & $5814.82875711311044080637360720$ & $5889.97500868185479930808595027$ \\
+$\omega_*$ & $-0.26123274145570708849$ & $-0.27973859908433871609$ \\
+$10^6\,\Re\sR$ & $1.8100487185276471530$ & $1.3613660372573761250$ \\
+$10^6\,\Im\sR$ & $7.7878382841643433501$ & $8.3080131203858605135$ \\
+$\Re\Lpg$ & $20.692103676446637766$ & $48.122869762250319556$ \\
+$\Im\Lpg$ & $-130.57344221181157566$ & $-168.77196784992451503$ \\
+$\Re\Lfl$ & $21.995287493590326730$ & $49.281236834938109136$ \\
+$\Im\Lfl$ & $-157.31134002772595878$ & $-202.11478708758422562$ \\
+$R_2^\pg$ & $-11431793.776953292108$ & $-35348957.183623600222$ \\
+$R_2^\fl$ & $-12151765.457165160282$ & $-36199843.015197193299$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\emph{Consistency (arithmetic on the printed enclosures, not part of any proof).} $R_*(\alpha_0)-R_c=2.69560666\ldots\cdot10^{-10}$, while $\frac12R_*''(\alpha_0-\alpha_c)^2=2.69560737\ldots\cdot10^{-10}$ with $\alpha_0-\alpha_c=-4.9285333\ldots\cdot10^{-8}$; the two agree to six significant digits. This links the two independent certificates through the neutral curve, but it is not a proof that $R_*(\alpha_0)$ lies on the same branch, since $\alpha_0\notin[a,b]$.

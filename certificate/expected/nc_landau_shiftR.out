@@ -1,0 +1,19 @@
+prec bits 3000  N 1400  rho_f 5/2  rho_h 3/2  alpha0 = 5102737/5000000
+Newton iterations 9
+NEGATIVE CONTROL: centre of the Krawczyk boxes displaced in R by 1e-30
+x0: R0 = 5772.221816209967797800146577069485811027594173281734930757311613326616
+    w0 = 0.2694247735611468619755157078712055004673480628092078574162906188129269
+Krawczyk box: |R-R0| <= 2^-20*4096, |w-w0| <= 2^-20 : no decision
+Krawczyk box: |R-R0| <= 2^-30*4096, |w-w0| <= 2^-30 : no decision
+Krawczyk box: |R-R0| <= 2^-40*4096, |w-w0| <= 2^-40 : no decision
+Krawczyk box: |R-R0| <= 2^-50*4096, |w-w0| <= 2^-50 : no decision
+Krawczyk box: |R-R0| <= 2^-60*4096, |w-w0| <= 2^-60 : no decision
+Krawczyk box: |R-R0| <= 2^-80*4096, |w-w0| <= 2^-80 : no decision
+Krawczyk box: |R-R0| <= 2^-120*4096, |w-w0| <= 2^-120 : no decision
+Krawczyk box: |R-R0| <= 2^-160*4096, |w-w0| <= 2^-160 : no decision
+Krawczyk box: |R-R0| <= 2^-200*4096, |w-w0| <= 2^-200 : no decision
+Krawczyk box: |R-R0| <= 2^-400*4096, |w-w0| <= 2^-400 : no decision
+Krawczyk box: |R-R0| <= 2^-800*4096, |w-w0| <= 2^-800 : no decision
+Krawczyk box: |R-R0| <= 2^-1600*4096, |w-w0| <= 2^-1600 : no decision
+Krawczyk box: |R-R0| <= 2^-1800*4096, |w-w0| <= 2^-1800 : no decision
+FAIL: Krawczyk test did not pass for any box

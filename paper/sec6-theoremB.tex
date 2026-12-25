@@ -1,0 +1,78 @@
+\section{Theorem B: spectral instability of the waves}\label{sec:thmB}
+
+Let $w(s),R(s),c(s)$ be the branch of Theorem A and
+\[
+\cA_s:=D_wF(w(s),R(s),c(s))=L(R(s),c(s))+2B(w(s),\cdot)\in B(X,Y),
+\]
+also regarded as an operator $X_\C\to Y_\C$. By \eqref{eq:evol}, the linearisation of the Navier--Stokes equations about the wave, in the frame moving with it, for perturbations $z=(\varphi,u_0)(t)\in X$ (same period, mean pressure gradient unchanged) is $\partial_t\fM z=\cA_sz$. Call $\lambda\in\C$ an \emph{eigenvalue of the linearisation} if $\cA_sz=\lambda\fM z$ for some $z\in X_\C\setminus\{0\}$; then $e^{\lambda t}z$ solves the linearised equation, and by Section~\ref{sec:timedep} it gives a solution of the linearised Navier--Stokes equations with a periodic pressure. (Eigenfunctions are sought in $X_\C$, i.e.\ with an $H^4$ stream function; whether an eigenfunction in a weaker class automatically lies in $X_\C$ is a regularity question that is not discussed and is not needed for instability.)
+
+\begin{theoremB}[closure PG]
+Assume \textup{S1, S2, S3}. There are $s_1\in(0,s_0]$, $\lambda_1>0$ and a real-analytic even function $\mu:(-s_1,s_1)\to\R$, $|\mu|<\lambda_1$, with
+\[
+\mu(s)=2\Re\Lambda\,s^2+O(s^4)=-2R_2\Re\sR\,s^2+O(s^4),
+\]
+such that for $0<|s|<s_1$ the eigenvalues of the linearisation in the disc $|\lambda|<\lambda_1$ are exactly $0$ and $\mu(s)$. The eigenvalue $0$ has the eigenvector $\partial_\xi w(s)\in X$ (translation). If $\Re\Lambda>0$ then, for $0<|s|<s_1$ ($s_1$ reduced if necessary), $\mu(s)>0$ and there is a real $z_s\in X\setminus\{0\}$ with $\cA_sz_s=\mu(s)\fM z_s$: the linearised equation has the exponentially growing solution $e^{\mu(s)t}z_s$. In particular, if $\Re\sR>0$ and $R_2<0$ (subcritical branch), every wave $w(s)$, $0<|s|<s_1$, is spectrally unstable.
+\end{theoremB}
+
+\subsection{A second reduction}
+Extend $\ell$ to the pair $\ell_+:=\ell$, $\ell_-(r):=\cj{\ell(\cj r)}$ on $Y_\C$; then $\ell_+(\fM e)=\ell_-(\fM\cj e)=1$, $\ell_+(\fM\cj e)=\ell_-(\fM e)=0$, and $\ell_\pm\circ L_*=0$. Let $Q_\C r:=r-\ell_+(r)\fM e-\ell_-(r)\fM\cj e$ (the complexification of $Q$), $N_\C:=\operatorname{span}_\C\{e,\cj e\}$, $X_{1,\C}:=\{z\in X_\C:\ell_\pm(\fM z)=0\}$. Then $X_\C=N_\C\oplus X_{1,\C}$; $r=0$ if and only if $Q_\C r=0$ and $\ell_\pm(r)=0$; $Q_\C\fM\zeta=0$ for $\zeta\in N_\C$; and $L_*:X_{1,\C}\to Q_\C Y_\C$ is an isomorphism (Proposition~\ref{prop:kernel}, complexified).
+
+The operator $\cK(s,\lambda):=Q_\C(\cA_s-\lambda\fM)|_{X_{1,\C}}:X_{1,\C}\to Q_\C Y_\C$ depends analytically on $(s,\lambda)\in\R\times\C$ ($w(s)$, $R(s)$, $c(s)$ are analytic and $\fM$ is bounded), and $\cK(0,0)=L_*|_{X_{1,\C}}$. Fix $s_1,\lambda_1>0$ such that $\cK(s,\lambda)$ is invertible for $|s|<s_1$, $|\lambda|<\lambda_1$ (Neumann series), and define
+\begin{gather*}
+\cV(s,\lambda):=-\cK(s,\lambda)^{-1}Q_\C\cA_s|_{N_\C}:N_\C\to X_{1,\C},\\
+\sM(s,\lambda)(a,b):=(\ell_+,\ell_-)\bigl[(\cA_s-\lambda\fM)(\zeta+\cV(s,\lambda)\zeta)\bigr],\quad\zeta=ae+b\cj e,
+\end{gather*}
+an analytic $2\times2$ matrix function.
+
+\begin{lemma}\label{lem:detM}
+For $|s|<s_1$, $|\lambda|<\lambda_1$: $\lambda$ is an eigenvalue of the linearisation if and only if $\det\sM(s,\lambda)=0$.
+\end{lemma}
+\begin{proof}
+Write $z=\zeta+v$, $\zeta\in N_\C$, $v\in X_{1,\C}$. Then $(\cA_s-\lambda\fM)z=0$ if and only if its $Q_\C$-part and its $\ell_\pm$-parts vanish. The $Q_\C$-part is $Q_\C\cA_s\zeta+\cK(s,\lambda)v=0$, i.e.\ $v=\cV(s,\lambda)\zeta$; then $z\neq0$ if and only if $\zeta\neq0$, and the $\ell_\pm$-parts are $\sM(s,\lambda)(a,b)=0$.
+\end{proof}
+
+\subsection{The matrix \texorpdfstring{$\sM$}{M}}
+\begin{lemma}\label{lem:Mmatrix}
+\textup{(i)} $\sM(0,\lambda)=-\lambda I$. Consequently $\sM(s,\lambda)=\sM(s,0)-\lambda\sC(s,\lambda)$ with $\sC$ analytic and $\sC(0,\lambda)=I$.
+\textup{(ii)} With $\Lambda(s):=\partial_t\gamma(s^2,R(s),c(s))$, so that $\Lambda(0)=\Lambda$,
+\[
+\sM(s,0)=s^2\begin{pmatrix}\Lambda(s)&\Lambda(s)\\ \cj{\Lambda(s)}&\cj{\Lambda(s)}\end{pmatrix}.
+\]
+\end{lemma}
+\begin{proof}
+(i) $\cA_0=L_*$ and $Q_\C L_*\zeta=0$ for $\zeta\in N_\C$, so $\cV(0,\lambda)=0$ and $\sM(0,\lambda)(a,b)=(\ell_+,\ell_-)[(L_*-\lambda\fM)(ae+b\cj e)]=-\lambda(a,b)$. Then $\sC(s,\lambda):=-(\sM(s,\lambda)-\sM(s,0))/\lambda$ extends analytically to $\lambda=0$, and $\sC(0,\lambda)=I$.
+
+(ii) The point is that $\sM(s,0)$ is the derivative of the reduced function $\Phi$ along the branch. Fix $(R,c)$ and differentiate, with respect to $A$ in a direction $\delta\in\C$, the two identities $G(V(A,R,c),A,R,c)=0$ and \eqref{eq:reduced}:
+\begin{align*}
+&QD_wF(\zeta_A+V,R,c)\bigl[\zeta_\delta+D_AV[\delta]\bigr]=0,\\
+&D_wF(\zeta_A+V,R,c)\bigl[\zeta_\delta+D_AV[\delta]\bigr]=D\Phi[\delta]\,\fM e+\cj{D\Phi[\delta]}\,\fM\cj e .
+\end{align*}
+At $A=s$, $(R,c)=(R(s),c(s))$ the operator $D_wF(\zeta_A+V,R,c)$ is $\cA_s$. The first line, with $D_AV[\delta]\in X_1$, says $\cK(s,0)D_AV[\delta]=-Q\cA_s\zeta_\delta$, i.e.\ $D_AV[\delta]=\cV(s,0)\zeta_\delta$. The second line then gives $\sM(s,0)(\delta,\cj\delta)=(D\Phi[\delta],\cj{D\Phi[\delta]})$. From $\Phi=A\gamma(A\cj A,R,c)$: $D\Phi[\delta]=\gamma\delta+A\,\partial_t\gamma\,(\cj A\delta+A\cj\delta)$, and on the branch $\gamma=0$, $A=s$, so $D\Phi[\delta]=s^2\Lambda(s)(\delta+\cj\delta)$. Every $(a,b)\in\C^2$ is $(\delta_1,\cj{\delta_1})+i(\delta_2,\cj{\delta_2})$ with $\delta_1=(a+\cj b)/2$, $\delta_2=(a-\cj b)/(2i)$, and $(\delta_1+\cj{\delta_1})+i(\delta_2+\cj{\delta_2})=a+b$; by $\C$-linearity $\sM(s,0)(a,b)=s^2\bigl(\Lambda(s)(a+b),\cj{\Lambda(s)}(a+b)\bigr)$.
+\end{proof}
+
+\subsection{The determinant; end of the proof}
+For $2\times2$ matrices $\det(X-\lambda Y)=\det X-\lambda\operatorname{tr}(\operatorname{adj}(X)Y)+\lambda^2\det Y$. By Lemma~\ref{lem:Mmatrix}, $\det\sM(s,0)=0$ and $\operatorname{adj}\sM(s,0)=s^2\begin{pmatrix}\cj{\Lambda(s)}&-\Lambda(s)\\-\cj{\Lambda(s)}&\Lambda(s)\end{pmatrix}$, so
+\begin{align*}
+\det\sM(s,\lambda)&=\lambda\,\Theta(s,\lambda),\qquad\Theta(s,\lambda):=\lambda\det\sC(s,\lambda)-s^2\vartheta(s,\lambda),\\
+\vartheta(s,\lambda)&:=\cj{\Lambda(s)}(\sC_{11}-\sC_{12})(s,\lambda)+\Lambda(s)(\sC_{22}-\sC_{21})(s,\lambda),\qquad\vartheta(0,\lambda)=2\Re\Lambda .
+\end{align*}
+$\Theta$ is analytic, $\Theta(0,\lambda)=\lambda$ and $\partial_\lambda\Theta(0,0)=1$. By the implicit function theorem, after reducing $s_1$ and $\lambda_1$, the zero set of $\Theta$ in $\{|s|<s_1,|\lambda|<\lambda_1\}$ is the graph of an analytic function $\lambda=\mu(s)$, $\mu(0)=0$, and
+\[
+\mu(s)=s^2\vartheta(s,\mu(s))/\det\sC(s,\mu(s))=2\Re\Lambda\,s^2+O(s^3).
+\]
+With Lemma~\ref{lem:detM}: the set of eigenvalues in the disc is exactly $\{0,\mu(s)\}$. (On multiplicity only this is used or claimed: when $\mu(s)\neq0$ both are simple zeros of $\det\sM(s,\cdot)$, because $\Theta(s,0)=-s^2\vartheta(s,0)\neq0$ and $\partial_\lambda\Theta\neq0$; the order of a zero of the determinant of an analytic matrix function is at least the dimension of the kernel there, so each has a one-dimensional eigenspace.)
+
+\emph{$\mu$ is real.} $F$ is real, so if $\cA_sz=\lambda\fM z$ then $\cA_s\cj z=\cj\lambda\fM\cj z$: $\cj{\mu(s)}$ is an eigenvalue in the disc, hence $\cj{\mu(s)}\in\{0,\mu(s)\}$, hence $\mu(s)\in\R$. For real $\mu(s)$ the real or the imaginary part of an eigenvector is a non-zero real eigenvector.
+
+\emph{$\mu$ is even.} Differentiating \eqref{eq:equivariance} at $w(s)$ with $\theta=\pi/\alpha$, and using $w(-s)=T_{\pi/\alpha}w(s)$, $R(-s)=R(s)$, $c(-s)=c(s)$: $\cA_{-s}T_{\pi/\alpha}=T_{\pi/\alpha}\cA_s$, and $T_{\pi/\alpha}$ commutes with $\fM$. So the linearisations at $s$ and $-s$ have the same eigenvalues, $\{0,\mu(-s)\}=\{0,\mu(s)\}$, $\mu(-s)=\mu(s)$, and the remainder is $O(s^4)$.
+
+\emph{Translation eigenvector.} $\theta\mapsto T_\theta w(s)=\zeta_{se^{i\alpha\theta}}+V(se^{i\alpha\theta},R(s),c(s))$ is analytic into $X$ by \eqref{eq:Vequiv}; its derivative at $\theta=0$, $z_0=\zeta_{i\alpha s}+D_AV[i\alpha s]=\partial_\xi w(s)$, lies in $X$, satisfies $\cA_sz_0=0$ (differentiate $F(T_\theta w(s),R(s),c(s))=0$) and $\ell(\fM z_0)=i\alpha s\neq0$.
+
+Finally $2\Re\Lambda=-2R_2\Re\sR$ by Theorem A, and if $\Re\Lambda>0$ then $\mu(s)>0$ for small $s\neq0$. \qed
+
+\subsection{What kind of instability this is}\label{sec:kind}
+\begin{enumerate}[label=\arabic*.]
+\item \emph{Spectral (linear) instability, proved.} The linearised equations about the wave, in the co-moving frame, have a solution $e^{\mu t}z_s(x-ct,y)$, $\mu=\mu(s)>0$, $z_s\in X$ real and non-zero; its norm in $X$, and any other norm that is finite and non-zero on $z_s$, grows like $e^{\mu t}$. The perturbation has the period of the wave and leaves the mean pressure gradient unchanged (PG; for FL see Section~\ref{sec:flux}). The same $z_s$ is an admissible perturbation in any larger class that contains these (longer periods $2\pi n/\alpha$, three-dimensional perturbations), so the spectral instability persists there.
+\item \emph{No statement on stability} when $\Re\Lambda<0$: then $\mu(s)<0$, but stability needs the rest of the spectrum in the left half-plane, which S1--S3 do not give.
+\item \emph{Nonlinear (Lyapunov) instability is not proved.} Theorem~2.2 of Friedlander, Pavlovi\'c and Shvydkoy \cite{FPS05} states nonlinear instability for a steady smooth solution of the forced Navier--Stokes equations whose Leray-projected linearisation on $L^p$ has spectrum in the open right half-plane, for the system on the torus, in a bounded domain and in $\R^n$. In the co-moving frame the wave is steady, and Theorem B gives an eigenvalue $\mu(s)>0$ with an eigenfunction in $H^2\subset L^p$. We do not apply that theorem, because we have not verified all of its hypotheses in the present setting: (a) the periodic channel with no-slip walls is not one of the domain classes named in its statement, and we have not established here the analytic-semigroup, fractional-power and small-data estimates that its proof uses; (b) it assumes a smooth steady solution, whereas the present argument gives only an $H^4$ stream function and contains no regularity bootstrap; (c) in closure FL the flux constraint changes the projection. Thus the result proved here is spectral instability, through an explicit exponentially growing solution of the linearised equations, and no nonlinear-instability conclusion is drawn.
+\end{enumerate}

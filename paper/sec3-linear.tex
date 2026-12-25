@@ -1,0 +1,126 @@
+\section{Linear theory and the hypotheses}\label{sec:linear}
+
+\subsection{The Orr--Sommerfeld pencil}
+For $k\neq0$ and $a=k\alpha$ put
+\begin{equation}\label{eq:OS}
+\begin{aligned}
+L_k(R)f&=\tfrac1RM_k^2f-iaUM_kf-2iaf,\qquad f\in\cD,\\
+L_k^*(R)g&=\tfrac1RM_k^2g+iaM_k(Ug)+2iag=\tfrac1RM_k^2g+iaUM_kg-4iayg'.
+\end{aligned}
+\end{equation}
+$\sigma\in\C$ is an \emph{Orr--Sommerfeld eigenvalue} at $(k\alpha,R)$ if $(L_k(R)-\sigma M_k)f=0$ for some $f\in\cD\setminus\{0\}$; this is the problem for the normal mode $\psi=f(y)e^{ik\alpha x+\sigma t}$ of the linearised vorticity equation. The $k$-th Fourier coefficient of the first component of $L(R,c)w$ is
+\begin{equation}\label{eq:Lk}
+\cL_k(R,c)\varphi_k:=(L_k(R)+ik\alpha cM_k)\varphi_k=(L_k(R)-\sigma M_k)\varphi_k\qquad\text{with }\sigma=-ik\alpha c,
+\end{equation}
+and $\cL_{-k}(R,c)\cj f=\cj{\cL_k(R,c)f}$. For $f,g\in\cD$ all boundary terms in the integrations by parts vanish, so $\ip{g}{(L_k-\sigma M_k)f}=\ip{(L_k^*-\cj\sigma M_k)g}{f}$.
+
+\begin{lemma}[Fredholm alternative]\label{lem:fredholm}
+Let $Tf=\frac1Rf''''+a_2f''+a_1f'+a_0f$ with $a_j\in C^\infty[-1,1]$, and $T_\cD$ its restriction to $\cD$, a bounded operator $\cD\to L^2(-1,1)$. Then
+\begin{enumerate}[label=(\alph*)]
+\item $\operatorname{Range}T_\cD$ is closed and $\operatorname{codim}\operatorname{Range}T_\cD=\dim\ker T_\cD\le2$;
+\item if $\ker T_\cD=\{0\}$, $T_\cD$ is an isomorphism of $\cD$ onto $L^2$;
+\item with $T^*$ the formal adjoint on $\cD$, $\dim\ker T^*_\cD=\dim\ker T_\cD$ and $\operatorname{Range}T_\cD=(\ker T^*_\cD)^\perp$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+Let $Z_0=\{z\in H^4:Tz=0,\ z(-1)=z'(-1)=0\}$; by the existence and uniqueness theorem for linear ODEs, $\dim Z_0=2$. For $r\in L^2$ let $p=Pr\in H^4$ be the solution of $Tp=r$ with zero Cauchy data at $y=-1$; $P$ is bounded $L^2\to H^4$ (variation of constants). Let $E:Z_0\to\C^2$, $Ez=(z(1),z'(1))$, and $b:L^2\to\C^2$, $br=((Pr)(1),(Pr)'(1))$. Then $f\in\cD$ solves $Tf=r$ if and only if $f=Pr+z$ with $z\in Z_0$ and $Ez=-br$. Hence $\ker T_\cD=\ker E$ and $\operatorname{Range}T_\cD=b^{-1}(\operatorname{Range}E)$. The map $b$ is bounded and onto $\C^2$ (given $(b_1,b_2)$, take a smooth $p$ vanishing near $-1$ with $p(1)=b_1$, $p'(1)=b_2$, and $r=Tp$; then $Pr=p$). So $\operatorname{Range}T_\cD$ is closed and its codimension is $2-\operatorname{rank}E=\dim\ker E$. This is (a); (b) follows by the open mapping theorem. (c) $T^*$ has the same form (leading coefficient $1/R$, smooth coefficients), so (a) holds for it, and $\ip{g}{Tf}=\ip{T^*g}{f}$ for $f,g\in\cD$. Thus $\ker T^*_\cD\subset(\operatorname{Range}T_\cD)^\perp$ and $\ker T_\cD\subset(\operatorname{Range}T^*_\cD)^\perp$, whence $\dim\ker T^*_\cD\le\operatorname{codim}\operatorname{Range}T_\cD=\dim\ker T_\cD\le\operatorname{codim}\operatorname{Range}T^*_\cD=\dim\ker T^*_\cD$. Equality throughout gives $\ker T^*_\cD=(\operatorname{Range}T_\cD)^\perp$, and $\operatorname{Range}T_\cD$ is closed.
+\end{proof}
+
+\begin{lemma}\label{lem:elliptic}
+For $f\in\cD$ and real $a$ with $|a|\ge\alpha$: $|f|_{4,a}\le C_\alpha\|M_a^2f\|$, $C_\alpha=(19+(8+4/\alpha)^2)^{1/2}$.
+\end{lemma}
+\begin{proof}
+Let $m=\|M_a^2f\|$ and $g=M_af$. Since $f=f'=0$ at $\pm1$, $\|g\|^2=\|f''\|^2+2a^2\|f'\|^2+a^4\|f\|^2$ and $\ip{f}{M_a^2f}=\|g\|^2$. So $\|g\|^2\le m\|f\|\le ma^{-2}\|g\|$, that is $\|g\|\le m/a^2$, and therefore $a^4\|f\|\le m$, $|a|^3\|f'\|\le m/\sqrt2$, $a^2\|f''\|\le m$, and $\|f''''\|=\|M_a^2f+2a^2f''-a^4f\|\le4m$. For the third derivative use: for $v\in H^2(-1,1)$ and $0<\eta\le1$,
+\begin{equation}\label{eq:interp}
+\|v'\|\le\tfrac4\eta\|v\|+\eta\|v''\|
+\end{equation}
+(for $y\in(-1,0]$, $v'(y)=[v(y+\eta)-v(y)]/\eta-\frac1\eta\int_0^\eta(\eta-t)v''(y+t)\dd t$, so $\|v'\|_{L^2(-1,0)}\le\frac2\eta\|v\|+\frac\eta2\|v''\|$; the same on $(0,1)$ with $-\eta$; add). With $v=f''$ and $\eta=\min(1,1/|a|)$: $|a|\,\|f'''\|\le(8+4/|a|)m$.
+\end{proof}
+
+\begin{lemma}[large wavenumbers]\label{lem:large}
+Let $R>0$, $c\in\R$, $a=k\alpha$, $f\in\cD$, $r=\cL_k(R,c)f$, $g=M_kf$.
+\begin{enumerate}[label=(\alph*)]
+\item If $a^2>R$ then $\|g\|\le\|r\|/(a^2/R-1)$. In particular $\cL_k(R,c)$ is injective, hence (Lemma~\ref{lem:fredholm}) an isomorphism $\cD\to L^2$; equivalently no purely imaginary number is an Orr--Sommerfeld eigenvalue at $(k\alpha,R)$ when $(k\alpha)^2>R$.
+\item If $a^2\ge2R$ then $|f|_{4,a}\le C_\alpha R\bigl(1+(2R)^{1/2}(1+|c|)+(2/R)^{1/2}\bigr)\|r\|$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+Integrating by parts ($f=f'=0$ at $\pm1$),
+\[
+\ip{f}{r}=\tfrac1R\|g\|^2+ia\Bigl[\int(U-c)(|f'|^2+a^2|f|^2)+\int U'\cj ff'\Bigr]-2ia\|f\|^2,
+\]
+so $\Re\ip fr=\frac1R\|g\|^2-a\Im\int U'\cj ff'$. Since $|U'|\le2$ and $2|a|\,\|f'\|\,\|f\|\le a^{-2}(2a^2\|f'\|^2+a^4\|f\|^2)\le a^{-2}\|g\|^2$, we get $(\frac1R-\frac1{a^2})\|g\|^2\le|\ip fr|\le\|f\|\,\|r\|\le a^{-2}\|g\|\,\|r\|$, which is (a). For (b): $\frac1RM_kg=r+ia(U-c)g+2iaf$, $|U-c|\le1+|c|$, $\|f\|\le a^{-2}\|g\|$ and $\|g\|\le(2R/a^2)\|r\|$ give $\|M_k^2f\|\le R(1+2R(1+|c|)/|a|+4R/|a|^3)\|r\|$; use $|a|\ge(2R)^{1/2}$ and Lemma~\ref{lem:elliptic}.
+\end{proof}
+
+The certificates use two energy bounds for the eigenvalues themselves.
+
+\begin{lemma}[energy bounds]\label{lem:energy}
+Let $R>0$, $a=k\alpha\neq0$, $\sigma\in\C$, and $f\in\cD\setminus\{0\}$ with $(L_k(R)-\sigma M_k)f=0$. Then
+\begin{enumerate}[label=(\alph*)]
+\item $\Re\sigma\le1-a^2/R$;
+\item if $a^2>R/\sqrt2$ then $\Re\sigma<0$.
+\end{enumerate}
+In particular, for $(k\alpha)^2>R/\sqrt2$ no purely imaginary number, and for $(k\alpha)^2>R$ no number with non-negative real part, is an Orr--Sommerfeld eigenvalue at $(k\alpha,R)$.
+\end{lemma}
+\begin{proof}
+Let $g=M_kf$, $I_0=\|f\|$, $I_1=\|f'\|$, $E=I_1^2+a^2I_0^2>0$. Pairing the equation with $f$ and using the identity in the proof of Lemma~\ref{lem:large} with $c=0$, $\ip f{L_kf}=\sigma\ip f{M_kf}=-\sigma E$, and the real part gives
+\[
+\Re\sigma\,E=-\tfrac1R\|g\|^2+a\Im\int U'\cj ff'\le-\tfrac1R\|g\|^2+2|a|I_0I_1 .
+\]
+(a) $\|g\|^2\ge a^2E$ and $2|a|I_0I_1\le E$. (b) $\|g\|^2\ge2a^2I_1^2+a^4I_0^2\ge2\sqrt2|a|^3I_0I_1$, so $\Re\sigma\,E\le2|a|I_0I_1(1-\sqrt2a^2/R)$, and $I_0I_1>0$ because $f\neq0$ and $f\in H^1_0$.
+\end{proof}
+
+\subsection{Parity and boundary determinants}\label{sec:parity}
+$U$ is even, so $L_k$, $L_k^*$ and $M_k$ commute with the reflection $(\varrho u)(y)=u(-y)$, which maps $\cD$ onto itself. Fix $k$, $R$ and $\sigma$ and let $T=L_k(R)-\sigma M_k$. The solutions of the fourth-order equation $Tz=0$ that are even form a two-dimensional space (Cauchy data $z(0)$, $z''(0)$, with $z'(0)=z'''(0)=0$; such a solution is even because $\varrho z$ solves the same problem), and likewise the odd ones (data $z'(0)$, $z'''(0)$). For a parity $p\in\{\mathrm e,\mathrm o\}$ choose a basis $z_1,z_2$ of these solutions with Cauchy data at $y=0$ independent of $\sigma$, and put
+\begin{equation}\label{eq:bdet}
+\sD_p(\sigma)=\begin{pmatrix}z_1(1)&z_2(1)\\ z_1'(1)&z_2'(1)\end{pmatrix},\qquad D_p(\sigma)=\det\sD_p(\sigma).
+\end{equation}
+The coefficients of the equation are polynomials in $y$ and $\sigma$, so $z_j$ and $D_p$ are entire functions of $\sigma$ (and of $a$, $R$ after multiplication of the equation by $R$); another choice of basis multiplies $D_p$ by a non-zero constant.
+
+\begin{lemma}[kernel by parity; algebraic simplicity]\label{lem:parity}
+\begin{enumerate}[label=(\alph*)]
+\item $\ker T_\cD$ is the direct sum of its even and its odd elements, and the elements of parity $p$ correspond to $\ker\sD_p(\sigma)$ through $z=x_1z_1+x_2z_2$. In particular $T_\cD$ has a non-zero kernel element of parity $p$ if and only if $D_p(\sigma)=0$.
+\item If $D_{\mathrm e}$ has a simple zero at $\sigma_0$ and $D_{\mathrm o}(\sigma_0)\neq0$, then $\ker(L_k(R)-\sigma_0M_k)_\cD$ is one-dimensional and spanned by an even function $f$.
+\item If, in addition, $f^*$ spans $\ker(L_k^*(R)-\cj{\sigma_0}M_k)_\cD$ (one-dimensional by Lemma~\ref{lem:fredholm}(c)) and $\ip{f^*}{M_kf}\neq0$, then there is no $p\in\cD$ with $(L_k(R)-\sigma_0M_k)p=M_kf$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(a) If $Tu=0$ then $T\varrho u=0$, so the even and odd parts $\frac12(u\pm\varrho u)$ lie in the kernel. An even solution $z=x_1z_1+x_2z_2$ is in $\cD$ if and only if $z(1)=z'(1)=0$ (the conditions at $-1$ follow by parity), that is, $\sD_p(\sigma)x=0$; the same for odd solutions.
+(b) The odd kernel is trivial by (a). If $\sD_{\mathrm e}(\sigma_0)$ were the zero matrix, every entry would be $O(\sigma-\sigma_0)$ and $D_{\mathrm e}(\sigma)=O((\sigma-\sigma_0)^2)$, so the zero would not be simple. Hence $\sD_{\mathrm e}(\sigma_0)$ has rank one and, by (a), the kernel is one-dimensional and even.
+(c) By Lemma~\ref{lem:fredholm}(c), $\operatorname{Range}T_\cD=(\ker T^*_\cD)^\perp=\{r:\ip{f^*}r=0\}$, which does not contain $M_kf$.
+\end{proof}
+
+\begin{lemma}[the adjoint eigenfunction]\label{lem:adjoint}
+Let $k=1$, assume the conclusion of Lemma~\ref{lem:parity}(b) at $\sigma_0$, with eigenfunction $f$, and let $\psi_1^*,\psi_2^*$ be even solutions of $(L_1^*(R)-\cj{\sigma_0}M_1)\psi=0$ with independent Cauchy data at $0$, $\psi_1^*(0)\neq0=\psi_2^*(0)$. Assume $\psi_2^*(1)\neq0$ and put $f^*=\psi_1^*-(\psi_1^*(1)/\psi_2^*(1))\psi_2^*$. Then $f^*\neq0$, $f^*(\pm1)=0$, and each of the following conditions implies that $f^*\in\cD$ and that $f^*$ spans $\ker(L_1^*(R)-\cj{\sigma_0}M_1)_\cD$:
+\begin{enumerate}[label=(\roman*)]
+\item $f''(1)\neq0$ \emph{(Lagrange identity; used by the primary certificate)};
+\item no condition beyond those already assumed \emph{(parity argument; used by the second implementation)}.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+$f^*(0)=\psi_1^*(0)\neq0$, and $f^*(1)=0$, hence $f^*(-1)=0$ by evenness. Write $T=L_1(R)-\sigma_0M_1$ and $T^*=L_1^*(R)-\cj{\sigma_0}M_1$.
+(i) For $u\in H^4$ with $u(\pm1)=u'(\pm1)=0$ and $v\in H^4$ with $v(\pm1)=0$, integration by parts gives $\ip v{Tu}-\ip{T^*v}u=-\frac1R\bigl[\cj{v'}u''\bigr]_{-1}^{1}$: the only boundary term that survives comes from $\int\cj vu''''$, the second-order terms produce $[\cj vu'-\cj{v'}u]$, $[\cj vUu'-(\cj vU)'u]$, which vanish. With $u=f$, $v=f^*$ (both even, so $\cj{v'}u''$ is odd) the left side is $0$ and the identity reads $0=-\frac2R\cj{f^{*\prime}(1)}f''(1)$. Hence $f^{*\prime}(1)=0$ when $f''(1)\neq0$, so $f^*\in\cD$; it spans the kernel because that kernel is one-dimensional.
+(ii) Let $g$ span $\ker T^*_\cD$ (one-dimensional, Lemma~\ref{lem:fredholm}(c)); the kernel is $\varrho$-invariant, so $g$ is even or odd. Suppose $g$ is odd. For odd $r\in L^2$ let $p$ be the solution of $Tp=r$ with zero Cauchy data at $y=0$; $p$ is odd, because $-\varrho p$ solves the same problem. An odd solution $u=p+x_1z_1+x_2z_2$ of $Tu=r$ lies in $\cD$ if and only if $\sD_{\mathrm o}(\sigma_0)x=-(p(1),p'(1))$, which is solvable because $D_{\mathrm o}(\sigma_0)\neq0$. So $T$ maps the odd elements of $\cD$ onto the odd elements of $L^2$, and in particular $g=Tu$ for some $u\in\cD$; then $\|g\|^2=\ip g{Tu}=\ip{T^*g}u=0$, a contradiction. So $g$ is even, $g=x_1\psi_1^*+x_2\psi_2^*$ with $g(1)=0$. If $x_1=0$ then $x_2\psi_2^*(1)=0$ forces $g=0$; so $x_1\neq0$ and $g/x_1=f^*$.
+\end{proof}
+
+\subsection{Hypotheses}\label{sec:hyp}
+Fix $\alpha>0$. The hypotheses concern a point $R_*>0$ and a real number $\omega_*$; put $\sigma_*=i\omega_*$ and $c_*=-\omega_*/\alpha$.
+\begin{itemize}[leftmargin=2.6em]
+\item[\textbf{(S1)}] \emph{Simple neutral eigenvalue.} $\ker(L_1(R_*)-i\omega_*M_1)=\operatorname{span}\{f\}$ in $\cD$ with $f\neq0$, and $\ip{f^*}{M_1f}\neq0$, where $f^*$ spans $\ker(L_1^*(R_*)+i\omega_*M_1)$ in $\cD$ (one-dimensional by Lemma~\ref{lem:fredholm}(c)). By Lemma~\ref{lem:fredholm}(c) the second condition says that there is no $p\in\cD$ with $(L_1(R_*)-i\omega_*M_1)p=M_1f$ (no Jordan chain of length two). ``Algebraically simple'' means exactly this here.
+\item[\textbf{(S2)}] \emph{Non-resonance.} For every integer $k\ge2$: $\ker(L_k(R_*)-ik\omega_*M_k)=\{0\}$ in $\cD$. (For $(k\alpha)^2>R_*/\sqrt2$ this holds automatically, by Lemma~\ref{lem:energy}(b).)
+\item[\textbf{(S3)}] \emph{Transversality.} $\Re\sR\neq0$, where
+\begin{equation}\label{eq:sigmaR}
+\sR:=-\frac1{R_*^2}\,\frac{\ip{f^*}{M_1^2f}}{\ip{f^*}{M_1f}} .
+\end{equation}
+\item[\textbf{(N)}] \emph{Non-degeneracy.} $\Re\Lambda\neq0$, with $\Lambda$ defined in \eqref{eq:Lambda}.
+\end{itemize}
+$\sR$ and $\Lambda$ do not depend on the choice of $f^*$; under $f\mapsto\lambda f$, $\sR$ is unchanged and $\Lambda\mapsto|\lambda|^2\Lambda$. We always normalise $f(0)=1$. By the Orr--Sommerfeld equation, $\frac1{R_*}M_1^2f=\sigma_*g+i\alpha Ug+2i\alpha f$ with $g=M_1f$, so equivalently
+\begin{equation}\label{eq:sigmaR2}
+\sR=-\frac1{R_*}\,\frac{\ip{f^*}{i\alpha Ug+2i\alpha f+\sigma_*g}}{\ip{f^*}g}.
+\end{equation}
+
+\begin{remark}[$\sR$ is the derivative of the eigenvalue]\label{rem:sigmaR}
+Under (S1) there is a unique analytic branch $\sigma(R)$ of Orr--Sommerfeld eigenvalues at wavenumber $\alpha$ with $\sigma(R_*)=i\omega_*$, and $\sigma'(R_*)=\sR$. This is proved at the end of Section~\ref{sec:coeffs}; it is not needed for the theorems, but it is how the certificates establish that a crossing is transversal on a whole interval of Reynolds numbers.
+\end{remark}
+
+For the algebraic structure, S1 is what Lemmas~\ref{lem:parity} and~\ref{lem:adjoint} reduce to the following finitely many checks at $(\alpha,R_*,\sigma_*)$: $D_{\mathrm e}$ has a simple zero, $D_{\mathrm o}\neq0$, $\psi_2^*(1)\neq0$ (and, for route (i), $f''(1)\neq0$), and $\ip{f^*}{M_1f}\neq0$. By Lemma~\ref{lem:parity}(a), S2 reduces to $D_{\mathrm e}(k\sigma_*)\neq0$ and $D_{\mathrm o}(k\sigma_*)\neq0$ at wavenumber $k\alpha$ for the finitely many $k\ge2$ with $(k\alpha)^2\le R_*/\sqrt2$ (or $\le R_*$, if one uses part (a) of Lemma~\ref{lem:energy} instead of part (b)).

@@ -1,0 +1,133 @@
+Krawczyk q=200: PASS
+Krawczyk q=800: PASS
+Krawczyk q=1600: PASS
+Krawczyk q=2500: no decision
+enclosure from q=1600: rad R* <= [4.6051e-546 +/- 4.96e-551], rad omega* <= [3.5498e-551 +/- 2.37e-556]
+R*     = [5772.22181620996779780014657706948481102759417328173493075731 +/- 1.62e-57]
+omega* = [0.269424773561146861975515707871205500467348062809207857416291 +/- 3.82e-61]
+analytic bound: (k alpha0)^2 > R*/sqrt(2) certified for k = 63 (hence for all k >= 63); R*/sqrt2 = [4081.57718875 +/- 5.00e-9], (63 alpha0)^2 = [4133.78095572 +/- 2.00e-9]
+k= 2 even N=1520 |D| >= 9.0015234e+18  |D|/(sum of |products|) >= 3.2634e-19  rad/|D| <= 1.62e-502
+k= 2 odd  N=1520 |D| >= 7.9743525e+16  |D|/(sum of |products|) >= 2.5069e-17  rad/|D| <= 9.58e-505
+k= 3 even N=1580 |D| >= 1.7145651e+24  |D|/(sum of |products|) >= 9.5326e-23  rad/|D| <= 1.48e-461
+k= 3 odd  N=1580 |D| >= 5.9255447e+21  |D|/(sum of |products|) >= 4.2851e-21  rad/|D| <= 1.17e-463
+k= 4 even N=1640 |D| >= 4.9124829e+28  |D|/(sum of |products|) >= 9.7355e-26  rad/|D| <= 1.01e-437
+k= 4 odd  N=1640 |D| >= 1.0044772e+26  |D|/(sum of |products|) >= 3.4523e-24  rad/|D| <= 9.03e-440
+k= 5 even N=1700 |D| >= 4.3966024e+32  |D|/(sum of |products|) >= 1.7753e-28  rad/|D| <= 4.19e-423
+k= 5 odd  N=1700 |D| >= 6.1963336e+29  |D|/(sum of |products|) >= 5.4238e-27  rad/|D| <= 4.25e-425
+k= 6 even N=1760 |D| >= 1.7639928e+36  |D|/(sum of |products|) >= 3.4258e-31  rad/|D| <= 4.64e-414
+k= 6 odd  N=1760 |D| >= 1.8562371e+33  |D|/(sum of |products|) >= 9.3780e-30  rad/|D| <= 5.10e-416
+k= 7 even N=1820 |D| >= 3.9025194e+39  |D|/(sum of |products|) >= 1.1373e-33  rad/|D| <= 4.47e-409
+k= 7 odd  N=1820 |D| >= 3.2241168e+36  |D|/(sum of |products|) >= 2.8516e-32  rad/|D| <= 6.92e-411
+k= 8 even N=1880 |D| >= 5.4243995e+42  |D|/(sum of |products|) >= 6.3970e-36  rad/|D| <= 5.88e-407
+k= 8 odd  N=1880 |D| >= 3.6433437e+39  |D|/(sum of |products|) >= 1.4903e-34  rad/|D| <= 9.08e-409
+k= 9 even N=1940 |D| >= 5.1746074e+45  |D|/(sum of |products|) >= 5.4476e-38  rad/|D| <= 4.42e-407
+k= 9 odd  N=1940 |D| >= 2.8995218e+42  |D|/(sum of |products|) >= 1.1911e-36  rad/|D| <= 6.14e-409
+k=10 even N=2000 |D| >= 3.6084812e+48  |D|/(sum of |products|) >= 6.4655e-40  rad/|D| <= 5.25e-409
+k=10 odd  N=2000 |D| >= 1.7208587e+45  |D|/(sum of |products|) >= 1.3368e-38  rad/|D| <= 7.96e-411
+k=11 even N=2060 |D| >= 1.9280267e+51  |D|/(sum of |products|) >= 1.0084e-41  rad/|D| <= 2.11e-412
+k=11 odd  N=2060 |D| >= 7.9510401e+47  |D|/(sum of |products|) >= 1.9834e-40  rad/|D| <= 4.13e-414
+k=12 even N=2120 |D| >= 8.1841986e+53  |D|/(sum of |products|) >= 1.9796e-43  rad/|D| <= 5.65e-417
+k=12 odd  N=2120 |D| >= 2.9568738e+50  |D|/(sum of |products|) >= 3.7211e-42  rad/|D| <= 1.27e-418
+k=13 even N=2180 |D| >= 2.8402750e+56  |D|/(sum of |products|) >= 4.7340e-45  rad/|D| <= 1.88e-422
+k=13 odd  N=2180 |D| >= 9.0881689e+52  |D|/(sum of |products|) >= 8.5378e-44  rad/|D| <= 2.90e-424
+k=14 even N=2240 |D| >= 8.2475304e+58  |D|/(sum of |products|) >= 1.3447e-46  rad/|D| <= 5.85e-429
+k=14 odd  N=2240 |D| >= 2.3587972e+55  |D|/(sum of |products|) >= 2.3344e-45  rad/|D| <= 1.62e-430
+k=15 even N=2300 |D| >= 2.0423847e+61  |D|/(sum of |products|) >= 4.4474e-48  rad/|D| <= 2.07e-426
+k=15 odd  N=2300 |D| >= 5.2623468e+57  |D|/(sum of |products|) >= 7.4524e-47  rad/|D| <= 1.14e-427
+k=16 even N=2360 |D| >= 4.3822965e+63  |D|/(sum of |products|) >= 1.6857e-49  rad/|D| <= 1.55e-422
+k=16 odd  N=2360 |D| >= 1.0242132e+60  |D|/(sum of |products|) >= 2.7331e-48  rad/|D| <= 8.94e-424
+k=17 even N=2420 |D| >= 8.2574391e+65  |D|/(sum of |products|) >= 7.2282e-51  rad/|D| <= 8.22e-419
+k=17 odd  N=2420 |D| >= 1.7610996e+62  |D|/(sum of |products|) >= 1.1363e-49  rad/|D| <= 5.61e-420
+k=18 even N=2480 |D| >= 1.3821176e+68  |D|/(sum of |products|) >= 3.4690e-52  rad/|D| <= 3.31e-415
+k=18 odd  N=2480 |D| >= 2.7041663e+64  |D|/(sum of |products|) >= 5.2969e-51  rad/|D| <= 2.41e-416
+k=19 even N=2540 |D| >= 2.0753415e+70  |D|/(sum of |products|) >= 1.8466e-53  rad/|D| <= 1.20e-411
+k=19 odd  N=2540 |D| >= 3.7426118e+66  |D|/(sum of |products|) >= 2.7433e-52  rad/|D| <= 8.37e-413
+k=20 even N=2600 |D| >= 2.8197231e+72  |D|/(sum of |products|) >= 1.0819e-54  rad/|D| <= 3.26e-408
+k=20 odd  N=2600 |D| >= 4.7067618e+68  |D|/(sum of |products|) >= 1.5660e-53  rad/|D| <= 2.27e-409
+k=21 even N=2660 |D| >= 3.4926822e+74  |D|/(sum of |products|) >= 6.9298e-56  rad/|D| <= 6.94e-405
+k=21 odd  N=2660 |D| >= 5.4169858e+70  |D|/(sum of |products|) >= 9.7858e-55  rad/|D| <= 4.96e-406
+k=22 even N=2720 |D| >= 3.9703051e+76  |D|/(sum of |products|) >= 4.8233e-57  rad/|D| <= 1.18e-401
+k=22 odd  N=2720 |D| >= 5.7411916e+72  |D|/(sum of |products|) >= 6.6528e-56  rad/|D| <= 8.90e-403
+k=23 even N=2780 |D| >= 4.1663112e+78  |D|/(sum of |products|) >= 3.6287e-58  rad/|D| <= 1.59e-398
+k=23 odd  N=2780 |D| >= 5.6347090e+74  |D|/(sum of |products|) >= 4.8939e-57  rad/|D| <= 1.31e-399
+k=24 even N=2840 |D| >= 4.0571130e+80  |D|/(sum of |products|) >= 2.9366e-59  rad/|D| <= 1.99e-395
+k=24 odd  N=2840 |D| >= 5.1466362e+76  |D|/(sum of |products|) >= 3.8763e-58  rad/|D| <= 1.65e-396
+k=25 even N=2900 |D| >= 3.6834817e+82  |D|/(sum of |products|) >= 2.5453e-60  rad/|D| <= 2.23e-392
+k=25 odd  N=2900 |D| >= 4.3943415e+78  |D|/(sum of |products|) >= 3.2913e-59  rad/|D| <= 1.70e-393
+k=26 even N=2960 |D| >= 3.1312031e+84  |D|/(sum of |products|) >= 2.3533e-61  rad/|D| <= 1.96e-389
+k=26 odd  N=2960 |D| >= 3.5214975e+80  |D|/(sum of |products|) >= 2.9836e-60  rad/|D| <= 1.34e-390
+k=27 even N=3020 |D| >= 2.5016968e+86  |D|/(sum of |products|) >= 2.3127e-62  rad/|D| <= 1.52e-386
+k=27 odd  N=3020 |D| >= 2.6582975e+82  |D|/(sum of |products|) >= 2.8769e-61  rad/|D| <= 1.17e-387
+k=28 even N=3080 |D| >= 1.8851029e+88  |D|/(sum of |products|) >= 2.4078e-63  rad/|D| <= 8.52e-384
+k=28 odd  N=3080 |D| >= 1.8965200e+84  |D|/(sum of |products|) >= 2.9407e-62  rad/|D| <= 8.01e-385
+k=29 even N=3140 |D| >= 1.3439546e+90  |D|/(sum of |products|) >= 2.6474e-64  rad/|D| <= 5.84e-381
+k=29 odd  N=3140 |D| >= 1.2826184e+86  |D|/(sum of |products|) >= 3.1768e-63  rad/|D| <= 4.67e-382
+k=30 even N=3200 |D| >= 9.0915423e+91  |D|/(sum of |products|) >= 3.0656e-65  rad/|D| <= 3.04e-378
+k=30 odd  N=3200 |D| >= 8.2455722e+87  |D|/(sum of |products|) >= 3.6164e-64  rad/|D| <= 2.37e-379
+k=31 even N=3260 |D| >= 5.8511869e+93  |D|/(sum of |products|) >= 3.7289e-66  rad/|D| <= 1.17e-375
+k=31 odd  N=3260 |D| >= 5.0515661e+89  |D|/(sum of |products|) >= 4.3270e-65  rad/|D| <= 1.16e-376
+k=32 even N=3320 |D| >= 3.5913803e+95  |D|/(sum of |products|) >= 4.7532e-67  rad/|D| <= 5.63e-373
+k=32 odd  N=3320 |D| >= 2.9561347e+91  |D|/(sum of |products|) >= 5.4283e-66  rad/|D| <= 4.45e-374
+k=33 even N=3380 |D| >= 2.1070022e+97  |D|/(sum of |products|) >= 6.3352e-68  rad/|D| <= 1.99e-370
+k=33 odd  N=3380 |D| >= 1.6559542e+93  |D|/(sum of |products|) >= 7.1240e-67  rad/|D| <= 1.81e-371
+k=34 even N=3440 |D| >= 1.1840123e+99  |D|/(sum of |products|) >= 8.8109e-69  rad/|D| <= 6.79e-368
+k=34 odd  N=3440 |D| >= 8.8973652e+94  |D|/(sum of |products|) >= 9.7605e-68  rad/|D| <= 6.00e-369
+k=35 even N=3500 |D| >= 6.3851406e+100  |D|/(sum of |products|) >= 1.2763e-69  rad/|D| <= 2.05e-365
+k=35 odd  N=3500 |D| >= 4.5937127e+96  |D|/(sum of |products|) >= 1.3934e-68  rad/|D| <= 1.83e-366
+k=36 even N=3560 |D| >= 3.3104232e+102  |D|/(sum of |products|) >= 1.9220e-70  rad/|D| <= 5.53e-363
+k=36 odd  N=3560 |D| >= 2.2829655e+98  |D|/(sum of |products|) >= 2.0689e-69  rad/|D| <= 5.15e-364
+k=37 even N=3620 |D| >= 1.6527891e+104  |D|/(sum of |products|) >= 3.0042e-71  rad/|D| <= 1.40e-360
+k=37 odd  N=3620 |D| >= 1.0938571e+100  |D|/(sum of |products|) >= 3.1897e-70  rad/|D| <= 1.29e-361
+k=38 even N=3680 |D| >= 7.9587633e+105  |D|/(sum of |products|) >= 4.8666e-72  rad/|D| <= 3.22e-358
+k=38 odd  N=3680 |D| >= 5.0605056e+101  |D|/(sum of |products|) >= 5.0984e-71  rad/|D| <= 3.00e-359
+k=39 even N=3740 |D| >= 3.7016650e+107  |D|/(sum of |products|) >= 8.1587e-73  rad/|D| <= 6.60e-356
+k=39 odd  N=3740 |D| >= 2.2636199e+103  |D|/(sum of |products|) >= 8.4365e-72  rad/|D| <= 6.55e-357
+k=40 even N=3800 |D| >= 1.6651788e+109  |D|/(sum of |products|) >= 1.4136e-73  rad/|D| <= 1.35e-353
+k=40 odd  N=3800 |D| >= 9.8029155e+104  |D|/(sum of |products|) >= 1.4433e-72  rad/|D| <= 1.19e-354
+k=41 even N=3860 |D| >= 7.2541910e+110  |D|/(sum of |products|) >= 2.5280e-74  rad/|D| <= 2.07e-351
+k=41 odd  N=3860 |D| >= 4.1150960e+106  |D|/(sum of |products|) >= 2.5493e-73  rad/|D| <= 2.34e-352
+k=42 even N=3920 |D| >= 3.0640791e+112  |D|/(sum of |products|) >= 4.6611e-75  rad/|D| <= 4.12e-349
+k=42 odd  N=3920 |D| >= 1.6763951e+108  |D|/(sum of |products|) >= 4.6440e-74  rad/|D| <= 3.70e-350
+k=43 even N=3980 |D| >= 1.2562656e+114  |D|/(sum of |products|) >= 8.8507e-76  rad/|D| <= 6.28e-347
+k=43 odd  N=3980 |D| >= 6.6345858e+109  |D|/(sum of |products|) >= 8.7147e-75  rad/|D| <= 6.40e-348
+k=44 even N=4040 |D| >= 5.0048704e+115  |D|/(sum of |products|) >= 1.7289e-76  rad/|D| <= 8.82e-345
+k=44 odd  N=4040 |D| >= 2.5534920e+111  |D|/(sum of |products|) >= 1.6829e-75  rad/|D| <= 9.53e-346
+k=45 even N=4100 |D| >= 1.9393997e+117  |D|/(sum of |products|) >= 3.4712e-77  rad/|D| <= 1.28e-342
+k=45 odd  N=4100 |D| >= 9.5665596e+112  |D|/(sum of |products|) >= 3.3409e-76  rad/|D| <= 1.13e-343
+k=46 even N=4160 |D| >= 7.3166808e+118  |D|/(sum of |products|) >= 7.1559e-78  rad/|D| <= 1.60e-340
+k=46 odd  N=4160 |D| >= 3.4919818e+114  |D|/(sum of |products|) >= 6.8118e-77  rad/|D| <= 1.71e-341
+k=47 even N=4220 |D| >= 2.6898012e+120  |D|/(sum of |products|) >= 1.5134e-78  rad/|D| <= 1.85e-338
+k=47 odd  N=4220 |D| >= 1.2429571e+116  |D|/(sum of |products|) >= 1.4252e-77  rad/|D| <= 2.09e-339
+k=48 even N=4280 |D| >= 9.6438829e+121  |D|/(sum of |products|) >= 3.2811e-79  rad/|D| <= 2.28e-336
+k=48 odd  N=4280 |D| >= 4.3177911e+117  |D|/(sum of |products|) >= 3.0574e-78  rad/|D| <= 2.18e-337
+k=49 even N=4340 |D| >= 3.3748668e+123  |D|/(sum of |products|) >= 7.2857e-80  rad/|D| <= 2.44e-334
+k=49 odd  N=4340 |D| >= 1.4649524e+119  |D|/(sum of |products|) >= 6.7192e-79  rad/|D| <= 2.53e-335
+k=50 even N=4400 |D| >= 1.1536230e+125  |D|/(sum of |products|) >= 1.6558e-80  rad/|D| <= 2.16e-332
+k=50 odd  N=4400 |D| >= 4.8580267e+120  |D|/(sum of |products|) >= 1.5117e-79  rad/|D| <= 2.66e-333
+k=51 even N=4460 |D| >= 3.8546662e+126  |D|/(sum of |products|) >= 3.8488e-81  rad/|D| <= 2.33e-330
+k=51 odd  N=4460 |D| >= 1.5756983e+122  |D|/(sum of |products|) >= 3.4791e-80  rad/|D| <= 2.58e-331
+k=52 even N=4520 |D| >= 1.2598621e+128  |D|/(sum of |products|) >= 9.1439e-82  rad/|D| <= 2.16e-328
+k=52 odd  N=4520 |D| >= 5.0020798e+123  |D|/(sum of |products|) >= 8.1856e-81  rad/|D| <= 2.08e-329
+k=53 even N=4580 |D| >= 4.0304733e+129  |D|/(sum of |products|) >= 2.2189e-82  rad/|D| <= 1.88e-326
+k=53 odd  N=4580 |D| >= 1.5551288e+125  |D|/(sum of |products|) >= 1.9675e-81  rad/|D| <= 2.02e-327
+k=54 even N=4640 |D| >= 1.2628619e+131  |D|/(sum of |products|) >= 5.4966e-83  rad/|D| <= 1.41e-324
+k=54 odd  N=4640 |D| >= 4.7378494e+126  |D|/(sum of |products|) >= 4.8284e-82  rad/|D| <= 1.74e-325
+k=55 even N=4700 |D| >= 3.8777517e+132  |D|/(sum of |products|) >= 1.3891e-83  rad/|D| <= 1.13e-322
+k=55 odd  N=4700 |D| >= 1.4152863e+128  |D|/(sum of |products|) >= 1.2091e-82  rad/|D| <= 1.38e-323
+k=56 even N=4760 |D| >= 1.1675466e+134  |D|/(sum of |products|) >= 3.5794e-84  rad/|D| <= 9.12e-321
+k=56 odd  N=4760 |D| >= 4.1475648e+129  |D|/(sum of |products|) >= 3.0875e-83  rad/|D| <= 9.99e-322
+k=57 even N=4820 |D| >= 3.4488423e+135  |D|/(sum of |products|) >= 9.3996e-85  rad/|D| <= 6.41e-319
+k=57 odd  N=4820 |D| >= 1.1930401e+131  |D|/(sum of |products|) >= 8.0364e-84  rad/|D| <= 6.31e-320
+k=58 even N=4880 |D| >= 1.0000042e+137  |D|/(sum of |products|) >= 2.5142e-85  rad/|D| <= 4.46e-317
+k=58 odd  N=4880 |D| >= 3.3701338e+132  |D|/(sum of |products|) >= 2.1309e-84  rad/|D| <= 4.95e-318
+k=59 even N=4940 |D| >= 2.8475704e+138  |D|/(sum of |products|) >= 6.8467e-86  rad/|D| <= 2.78e-315
+k=59 odd  N=4940 |D| >= 9.3535693e+133  |D|/(sum of |products|) >= 5.7535e-85  rad/|D| <= 3.42e-316
+k=60 even N=5000 |D| >= 7.9670391e+139  |D|/(sum of |products|) >= 1.8973e-86  rad/|D| <= 1.56e-313
+k=60 odd  N=5000 |D| >= 2.5517895e+135  |D|/(sum of |products|) >= 1.5810e-85  rad/|D| <= 2.13e-314
+k=61 even N=5060 |D| >= 2.1911208e+141  |D|/(sum of |products|) >= 5.3478e-87  rad/|D| <= 1.03e-311
+k=61 odd  N=5060 |D| >= 6.8460565e+136  |D|/(sum of |products|) >= 4.4196e-86  rad/|D| <= 1.31e-312
+k=62 even N=5120 |D| >= 5.9261357e+142  |D|/(sum of |products|) >= 1.5326e-87  rad/|D| <= 6.29e-310
+k=62 odd  N=5120 |D| >= 1.8069549e+138  |D|/(sum of |products|) >= 1.2563e-86  rad/|D| <= 7.49e-311
+non-resonance certified for k = 2..62 (even and odd), and for k >= 63 by the analytic bound
+elapsed 6.6 s
+ALL CHECKS PASSED

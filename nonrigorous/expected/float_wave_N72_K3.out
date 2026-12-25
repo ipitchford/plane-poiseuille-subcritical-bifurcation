@@ -1,0 +1,46 @@
+N = 72, K = 3, alpha = 1.0205474
+[1] discrete neutral point R*_N = 5772.221777860   (certified R* = 5772.2218162099678)
+    sigma = -1.269e-12 + -0.269424773776 i   (certified omega* = -0.26942477356114686), c*_N = 0.264000254938
+    sigma_R (left-eigenvector formula) = 1.682506663e-06 + 8.112776500e-06 i
+    sigma_R (finite difference in R)   = 1.682501055e-06 + 8.112822531e-06 i
+    certified d sigma/dR               = 1.682506621e-06 + 8.112776446e-06 i
+    adjoint eigenvalue - conj(sigma) = 1.30e-10
+[1] pg  : Lambda (left eigenvector)        = 29.687795088 -143.762319414 i
+          Lambda (adjoint ODE + quadrature) = 29.687797348 -143.762318739 i
+          R_2 = -Re Lambda/Re sigma_R = -17644979.206968,   c_2 = 281.135489,   int u0 dy = -174.134050,  K = 0.000000000
+[1] flux: Lambda (left eigenvector)        = 30.956161588 -172.833480378 i
+          Lambda (adjoint ODE + quadrature) = 30.956163846 -172.833479709 i
+          R_2 = -Re Lambda/Re sigma_R = -18398834.468031,   c_2 = 315.614064,   int u0 dy = -0.000000,  K = -0.045251393
+    certified: Lambda_pg = 29.687796013188 -143.762321664251 i, Lambda_flux = 30.956162486461 -172.833482315351 i
+    certified: R_2 pg = -17644980.195136, flux = -18398835.459136
+[1] identity Lambda_flux - Lambda_pg = kappa (R* sigma_R + sigma*), kappa = -(3/4) int u0_pg = 130.600537: defect 1.50e-08
+    R_2 flux - R_2 pg = -753855.2611 ;  (3/4) R* int u0_pg = -753855.2661
+[2] Newton travelling waves; amplitude s = phi_1(0) (f(0) = 1). Columns: s^2, R(s), (R - R*_N)/s^2, (c - c*_N)/s^2, Newton steps, last |residual|, last |dx|
+    pg   2.50e-07  R = 5767.828358     -17573678.086     280.34323   3  5.2e-14  6.7e-14
+    pg   5.00e-07  R = 5763.470120     -17503314.758     279.55895   3  8.3e-14  9.2e-14
+    pg   1.00e-06  R = 5754.857226     -17364551.562     278.00950   3  3.5e-14  3.1e-14
+    pg   2.00e-06  R = 5738.031853     -17094962.657     274.98648   3  5.1e-13  1.1e-13
+    pg   4.00e-06  R = 5705.880185     -16585398.121     269.22456   3  3.6e-11  4.8e-12
+         extrapolated to s = 0 from s^2 = 2.5e-07, 5.0e-07:  R_2 ~ -17644041.414,  c_2 ~ 281.12752
+         extrapolated to s = 0 from s^2 = 1.0e-06, 2.0e-06:  R_2 ~ -17634140.468,  c_2 ~ 281.03253
+         extrapolated to s = 0 from s^2 = 2.0e-06, 4.0e-06:  R_2 ~ -17604527.192,  c_2 ~ 280.74840
+         formula (Part 1): R_2 = -17644979.207, c_2 = 281.13549
+    flux 2.50e-07  R = 5767.640484     -18325173.829     314.78437   3  3.4e-14  5.8e-14
+    flux 5.00e-07  R = 5763.095537     -18252480.982     313.96301   3  2.6e-14  2.1e-13
+    flux 1.00e-06  R = 5754.112631     -18109146.486     312.34043   3  8.0e-14  6.4e-14
+    flux 2.00e-06  R = 5736.560280     -17830749.084     309.17516   3  5.1e-13  6.5e-14
+    flux 4.00e-06  R = 5703.002631     -17304786.674     303.14347   3  3.8e-11  4.5e-12
+         extrapolated to s = 0 from s^2 = 2.5e-07, 5.0e-07:  R_2 ~ -18397866.677,  c_2 ~ 315.60573
+         extrapolated to s = 0 from s^2 = 1.0e-06, 2.0e-06:  R_2 ~ -18387543.889,  c_2 ~ 315.50571
+         extrapolated to s = 0 from s^2 = 2.0e-06, 4.0e-06:  R_2 ~ -18356711.493,  c_2 ~ 315.20684
+         formula (Part 1): R_2 = -18398834.468, c_2 = 315.61406
+[3] eigenvalues of the linearisation about the wave nearest 0 (pencil (A_s, M)); prediction: 0 and 2 s^2 Re Lambda
+    pg   s^2 = 1.0e-06: four eigenvalues nearest 0: +2.4830e-10+0.0e+00i, +5.8811e-05+0.0e+00i, -4.2366e-04+0.0e+00i, -1.7147e-03+0.0e+00i ; 2 s^2 Re Lambda = 5.9376e-05
+         largest real part in the computed spectrum: +5.8811e-05
+    pg   s^2 = 4.0e-06: four eigenvalues nearest 0: -3.8069e-09+0.0e+00i, +2.2633e-04+0.0e+00i, -4.1738e-04+0.0e+00i, -1.7288e-03+0.0e+00i ; 2 s^2 Re Lambda = 2.3750e-04
+         largest real part in the computed spectrum: +2.2633e-04
+    flux s^2 = 1.0e-06: four eigenvalues nearest 0: +3.9442e-10+0.0e+00i, +6.0592e-05+0.0e+00i, -1.7150e-03+0.0e+00i, -3.5174e-03+0.0e+00i ; 2 s^2 Re Lambda = 6.1912e-05
+         largest real part in the computed spectrum: +6.0592e-05
+    flux s^2 = 4.0e-06: four eigenvalues nearest 0: -1.1267e-08+0.0e+00i, +2.2788e-04+0.0e+00i, -1.7297e-03+0.0e+00i, -3.5733e-03+0.0e+00i ; 2 s^2 Re Lambda = 2.4765e-04
+         largest real part in the computed spectrum: +2.2788e-04
+CPU seconds: 5.6

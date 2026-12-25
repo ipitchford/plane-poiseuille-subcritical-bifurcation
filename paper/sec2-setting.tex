@@ -1,0 +1,109 @@
+\section{Setting}\label{sec:setting}
+
+\subsection{Equations and the two closures}
+Lengths are scaled by the half-width and velocities so that the laminar profile is $U(y)=1-y^2$:
+\begin{equation}\label{eq:ns}
+u_t+(u\cdot\nabla)u=-\nabla p+\tfrac1R\Delta u,\qquad \nabla\cdot u=0\quad\text{in }\R\times(-1,1),\qquad u=0\text{ at }y=\pm1,
+\end{equation}
+with $u$ periodic in $x$ of period $P=2\pi/\alpha$. The laminar solution is $u=(U,0)$, $p=-2x/R$, for every $R>0$. Two closures are considered.
+\begin{itemize}[leftmargin=2em]
+\item \textbf{PG} (fixed mean pressure gradient): $p+2x/R$ is $P$-periodic in $x$.
+\item \textbf{FL} (fixed flux): $\int_{-1}^{1}u_1\dd y=4/3$ (independent of $x$ because $\nabla\cdot u=0$ and $u_2=0$ on the walls), and $p+2x/R=K(t)x+(\text{a $P$-periodic function})$ with $K(t)$ free.
+\end{itemize}
+A travelling wave of speed $c$ is a solution $u(x,y,t)=\bar u(x-ct,y)$, with pressure of the same form up to the linear term.
+
+\subsection{Notation}
+$\xi=x-ct$, $\Omega=(\R/P\Z)\times(-1,1)$, $E_k=e^{ik\alpha\xi}$. For $r(\xi,y)$, $r_k(y)=P^{-1}\int_0^P r\,e^{-ik\alpha\xi}\dd\xi$, $\mean{r}=r_0$ and $\Pne r=r-\mean r$. $\|\cdot\|$ is the norm of $L^2(-1,1)$ and $\|r\|^2_{L^2(\Omega)}:=\sum_k\|r_k\|^2$. For $a\neq0$,
+\begin{gather*}
+M_a=\frac{\mathrm d^2}{\mathrm dy^2}-a^2,\qquad \cD=H^4(-1,1)\cap H^2_0(-1,1)\ \ (\text{complex valued; }f=f'=0\text{ at }y=\pm1),\\
+|f|^2_{4,a}=\sum_{j=0}^4a^{2(4-j)}\|f^{(j)}\|^2 .
+\end{gather*}
+When $a=k\alpha$ we write $M_k$. $J(\varphi,\omega)=\varphi_y\omega_\xi-\varphi_\xi\omega_y$.
+
+\subsection{Unknowns and spaces}
+The velocity is written
+\begin{equation}\label{eq:ansatz}
+u=\bigl(U(y)+u_0(y)+\varphi_y,\ -\varphi_\xi\bigr),\qquad \mean{\varphi}=0,
+\end{equation}
+so $u_0$ is the change of the mean flow and $\varphi$ the stream function of the $\xi$-dependent part. Let
+\begin{align*}
+\Xne&=\Bigl\{\varphi=\sum_{k\neq0}\varphi_k(y)E_k:\ \varphi_k\in\cD,\ \varphi_{-k}=\cj{\varphi_k},\ \|\varphi\|_X^2:=\sum_k|\varphi_k|^2_{4,k\alpha}<\infty\Bigr\},\\
+X_0&=H^2(-1,1)\cap H^1_0(-1,1)\ \text{(real)},\qquad X=\Xne\times X_0,\\
+\Yne&=\{r\in L^2(\Omega)\text{ real},\ \mean r=0\},\qquad Y_0=L^2(-1,1)\ \text{(real)},\qquad Y=\Yne\times Y_0 .
+\end{align*}
+For $\varphi\in\Xne$,
+\begin{equation}\label{eq:sobolev}
+\|\partial_\xi^i\partial_y^j\varphi\|_{L^2(\Omega)}\le C\|\varphi\|_X\ (i+j\le4),\qquad \sup_\Omega|\partial_\xi^i\partial_y^j\varphi|\le C\|\varphi\|_X\ (i+j\le2),
+\end{equation}
+with $C$ depending only on $\alpha$. \emph{Proof.} The first bound is Parseval and $(k\alpha)^{2i}\le\max(1,\alpha^{-8})(k\alpha)^{2(4-j)}$ for $i+j\le4$, $|k|\ge1$. For the second, every $v\in H^1(-1,1)$ satisfies
+\begin{equation}\label{eq:agmon}
+\sup|v|^2\le\tfrac12\|v\|^2+2\|v\|\,\|v'\|
+\end{equation}
+(integrate $|v(y)|^2-|v(t)|^2=\int_t^y(|v|^2)'\le2\|v\|\|v'\|$ over $t\in(-1,1)$). With $a=k\alpha$, $\|\varphi_k^{(j)}\|\le|a|^{j-4}|\varphi_k|_{4,a}$, so \eqref{eq:agmon} applied to $\varphi_k^{(j)}$, $j\le2$, gives $|a|^i\sup|\varphi_k^{(j)}|\le C|a|^{i+j-7/2}|\varphi_k|_{4,a}\le C'|a|^{-3/2}|\varphi_k|_{4,a}$ for $i+j\le2$ (recall $|a|\ge\alpha$), and $\sum_k|k\alpha|^{-3/2}|\varphi_k|_{4,k\alpha}\le(\sum_k|k\alpha|^{-3})^{1/2}\|\varphi\|_X$. Likewise $\sup|u_0|+\sup|u_0'|\le C\|u_0\|_{H^2}$ on $X_0$. \qed
+
+\subsection{The map \texorpdfstring{$F$}{F} (closure PG)}
+For $w=(\varphi,u_0)\in X$, $R>0$, $c\in\R$ define $F(w,R,c)=(F_{\neq},F_0)\in Y$ by
+\begin{align}
+F_{\neq}&=\tfrac1R\Delta^2\varphi-(U+u_0-c)\,\partial_\xi\Delta\varphi+(U''+u_0'')\,\partial_\xi\varphi-\Pne J(\varphi,\Delta\varphi),\label{eq:Fne}\\
+F_0&=\tfrac1R u_0''+\mean{\varphi_\xi\Delta\varphi}.\label{eq:F0}
+\end{align}
+Split $F=L(R,c)w+N(w)$ with
+\begin{align*}
+L(R,c)(\varphi,u_0)&=\Bigl(\tfrac1R\Delta^2\varphi-(U-c)\partial_\xi\Delta\varphi+U''\partial_\xi\varphi,\ \tfrac1Ru_0''\Bigr),\qquad U''=-2,\\
+N(\varphi,u_0)&=\Bigl(-u_0\partial_\xi\Delta\varphi+u_0''\partial_\xi\varphi-\Pne J(\varphi,\Delta\varphi),\ \mean{\varphi_\xi\Delta\varphi}\Bigr).
+\end{align*}
+
+\begin{lemma}\label{lem:analytic}
+$L(R,c):X\to Y$ is bounded and is a polynomial in $(1/R,c)$; $N(w)=B(w,w)$ for a bounded symmetric bilinear map $B:X\times X\to Y$ that does not depend on $(R,c)$. Hence $F:X\times(0,\infty)\times\R\to Y$ is real-analytic.
+\end{lemma}
+\begin{proof}
+By \eqref{eq:sobolev} every term is an $L^\infty$ factor times an $L^2$ factor: for instance
+\begin{gather*}
+\|\varphi_y\Delta\chi_\xi\|_{L^2(\Omega)}\le\sup|\varphi_y|\,\|\Delta\chi_\xi\|_{L^2(\Omega)}\le C\|\varphi\|_X\|\chi\|_X,\qquad \|u_0''\chi_\xi\|_{L^2(\Omega)}\le\|u_0''\|\sup|\chi_\xi|,\\
+\|u_0\Delta\chi_\xi\|_{L^2(\Omega)}\le\sup|u_0|\,\|\Delta\chi_\xi\|_{L^2(\Omega)},\qquad \|\mean r\|\le\|r\|_{L^2(\Omega)}.
+\end{gather*} $B$ is the polarisation of $N$.
+\end{proof}
+
+\subsection{Equivalence with the Navier--Stokes problem}
+\begin{lemma}\label{lem:equiv}
+Let $R>0$, $c\in\R$, $w=(\varphi,u_0)\in X$.
+\begin{enumerate}[label=(\roman*)]
+\item If $F(w,R,c)=0$ then $u_0\in H^4(-1,1)$, and the field \eqref{eq:ansatz}, as a function of $(x-ct,y)$, solves \eqref{eq:ns} with a pressure $p=-2x/R+q(x-ct,y)$, $q\in H^2(\Omega)$: a travelling wave for closure PG.
+\item Conversely, if $\tilde u\in H^3(\Omega)^2$ is divergence-free, vanishes on the walls, and $(U,0)+\tilde u(x-ct,y)$ solves \eqref{eq:ns} with $p=-2x/R+q(x-ct,y)$, $q\in H^1(\Omega)$, then $u_0:=\mean{\tilde u_1}$ and $\varphi(\xi,y):=\int_{-1}^y(\tilde u_1-u_0)(\xi,y')\dd y'$ define $w\in X$ with $\tilde u=(u_0+\varphi_y,-\varphi_\xi)$ and $F(w,R,c)=0$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+Put $\psi=\Psi_0(y)+\varphi$ with $\Psi_0'=u_0$, so $\tilde u=(\psi_y,-\psi_\xi)$ and the perturbation vorticity is $\partial_\xi\tilde u_2-\partial_y\tilde u_1=-\Delta\psi$. In the moving frame \eqref{eq:ns} reads $\mathcal N=\nabla q$ with
+\[
+\mathcal N:=\tfrac1R\Delta\tilde u-(U-c)\partial_\xi\tilde u-\tilde u_2U'e_1-(\tilde u\cdot\nabla)\tilde u
+\]
+(the term $\frac1RU''e_1$ cancels the gradient of $-2x/R$). Two identities hold for divergence-free $\tilde u$ of this form. First,
+\begin{equation}\label{eq:curlN}
+\partial_\xi\mathcal N_2-\partial_y\mathcal N_1=-\Bigl[\tfrac1R\Delta^2\psi-(U-c)\Delta\psi_\xi+U''\psi_\xi-J(\psi,\Delta\psi)\Bigr]=:-\mathcal V,
+\end{equation}
+because $\operatorname{curl}((U-c)\partial_\xi\tilde u+\tilde u_2U'e_1)=(U-c)\partial_\xi(\operatorname{curl}\tilde u)-U''\tilde u_2$ and $\operatorname{curl}((\tilde u\cdot\nabla)\tilde u)=\tilde u\cdot\nabla(\operatorname{curl}\tilde u)$. Since $J(\psi,\Delta\psi)=u_0\Delta\varphi_\xi-u_0''\varphi_\xi+J(\varphi,\Delta\varphi)$, one has $\Pne\mathcal V=F_{\neq}$ and $\mean{\mathcal V}=\frac1Ru_0'''+\partial_y\mean{\varphi_\xi\Delta\varphi}=\partial_yF_0$. Second,
+\begin{equation}\label{eq:meanN}
+\mean{\mathcal N_1}=\tfrac1Ru_0''-\partial_y\mean{\tilde u_1\tilde u_2}=\tfrac1Ru_0''+\mean{\varphi_\xi\varphi_{yy}}=\tfrac1Ru_0''+\mean{\varphi_\xi\Delta\varphi}=F_0,
+\end{equation}
+using $(\tilde u\cdot\nabla)\tilde u_1=\nabla\cdot(\tilde u\,\tilde u_1)$, $\mean{\tilde u_1\tilde u_2}=-\mean{\varphi_y\varphi_\xi}$ (the term with $u_0$ has zero mean), $\mean{\varphi_y\varphi_{\xi y}}=0$ and $\mean{\varphi_\xi\varphi_{\xi\xi}}=0$.
+
+(i) $F_0=0$ gives $u_0''=-R\mean{\varphi_\xi\Delta\varphi}$. The $y$-derivatives of $\varphi_\xi\Delta\varphi$ up to order two are sums of products of a derivative of $\varphi$ of order at most $2$ (bounded, by \eqref{eq:sobolev}) with one of order at most $4$ (in $L^2(\Omega)$), so $\mean{\varphi_\xi\Delta\varphi}\in H^2(-1,1)$ and $u_0\in H^4$. Hence $\tilde u\in H^3(\Omega)^2$ and $\mathcal N\in H^1(\Omega)^2$: the first derivatives of $(\tilde u\cdot\nabla)\tilde u$ are products $\nabla\tilde u\cdot\nabla\tilde u$ (bounded) and $\tilde u\cdot\nabla^2\tilde u$ (bounded times $L^2$), by \eqref{eq:sobolev} again. By \eqref{eq:curlN} and \eqref{eq:meanN}, $\operatorname{curl}\mathcal N=0$ and $\mean{\mathcal N_1}=0$. In Fourier modes $\operatorname{curl}\mathcal N=0$ says $ik\alpha\mathcal N_{2,k}=\mathcal N_{1,k}'$. Define $q_k=\mathcal N_{1,k}/(ik\alpha)$ for $k\neq0$ and $q_0=\int_{-1}^y\mathcal N_{2,0}$. Then $\partial_yq_k=\mathcal N_{2,k}$ and $ik\alpha q_k=\mathcal N_{1,k}$ for all $k$ (for $k=0$ because $\mathcal N_{1,0}=\mean{\mathcal N_1}=0$), that is, $\mathcal N=\nabla q$ with $q\in H^2(\Omega)$ periodic in $\xi$. The boundary conditions and $\nabla\cdot u=0$ hold by construction of $X$.
+
+(ii) $\int_{-1}^1\tilde u_1\dd y$ does not depend on $\xi$, so $\varphi(\xi,1)=0=\varphi(\xi,-1)$; $\varphi_y=\tilde u_1-u_0$ and $\varphi_\xi=-\int_{-1}^y\partial_y\tilde u_2=-\tilde u_2$ vanish on the walls; $\nabla\varphi\in H^3$ gives $\varphi\in H^4(\Omega)$, so $w\in X$. Taking the curl and the $\xi$-mean of the first component of $\mathcal N=\nabla q$ ($q$ periodic) and using \eqref{eq:curlN}, \eqref{eq:meanN} gives $\mathcal V=0$ and $F_0=0$.
+\end{proof}
+
+If the pressure is allowed a mean-gradient perturbation, $p=-2x/R+Kx+q$ with $q$ periodic and $K$ constant, the same computation gives $\mathcal N-Ke_1=\nabla q$, that is $F_{\neq}=0$ and $F_0=K$ (a constant function of $y$). Closure PG is $K=0$; closure FL (Section~\ref{sec:flux}) leaves $K$ free and fixes the flux instead.
+
+\subsection{Symmetry}
+For $\theta\in\R$ let $(T_\theta w)(\xi,y)=(\varphi(\xi+\theta,y),u_0(y))$, and the same on $Y$. $T_\theta$ is a linear isometry of $X$ and of $Y$, and
+\begin{equation}\label{eq:equivariance}
+F(T_\theta w,R,c)=T_\theta F(w,R,c).
+\end{equation}
+There is no reflection symmetry in $\xi$, which is why the speed $c$ must be an unknown.
+
+\subsection{The time-dependent problem in the moving frame}\label{sec:timedep}
+With $\fM(\varphi,u_0):=(\Delta\varphi,u_0)$, a bounded operator $X\to Y$, the Navier--Stokes equations for closure PG, written for $w(t)=(\varphi,u_0)(t)$ in the frame moving with speed $c$, are
+\begin{equation}\label{eq:evol}
+\partial_t\fM w=F(w,R,c).
+\end{equation}
+Indeed the $\xi$-dependent part of the vorticity equation is $\partial_t\Delta\varphi=F_{\neq}$ (the perturbation stream function $\psi=\Psi_0+\varphi$ satisfies $(\Delta\psi)_t=\frac1R\Delta^2\psi-U\Delta\psi_x+U''\psi_x-J(\psi,\Delta\psi)$ in the laboratory frame, by the computation \eqref{eq:curlN}, and $\partial_t|_x=\partial_t|_\xi-c\partial_\xi$), and the $\xi$-mean of the first momentum equation is $\partial_tu_0=\frac1Ru_0''-\partial_y\mean{\tilde u_1\tilde u_2}=F_0$ by \eqref{eq:meanN}. Conversely, let $t\mapsto w(t)\in X$ be continuously differentiable and solve \eqref{eq:evol}, or let $z(t)=e^{\lambda t}z$, $z\in X_\C$ (the complexification), solve its linearisation about a solution $\bar w$ of $F=0$. Then the field \eqref{eq:ansatz} solves the Navier--Stokes equations (respectively their linearisation about the flow of $\bar w$) with a pressure perturbation periodic in $\xi$: identities \eqref{eq:curlN}, \eqref{eq:meanN} are polynomial identities in $w$, they hold with $\mathcal N$ replaced by $\mathcal N-\partial_t\tilde u$ (respectively by its derivative at $\bar w$ in the direction $z$), and for that field the curl and the $\xi$-mean of the first component vanish, so it is the gradient of a periodic $q\in H^1(\Omega)$ by the construction in the proof of Lemma~\ref{lem:equiv}(i). Equation \eqref{eq:evol} is used below only to say what is being linearised; no existence theory for it is needed.

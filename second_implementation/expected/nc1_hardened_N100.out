@@ -1,0 +1,3 @@
+alpha0 = 10205474/10^7; truncation index N = 100 (even) / 101 (odd); precision 4000 bits
+=== A. Newton iteration in R for Re sigma(alpha0, R) = 0 (not rigorous; it only produces the centre R_hat) ===
+CERTIFICATE FAILURE: tail lemma hypothesis theta > 1/4: increase N (N = 100, theta <= 0.992897)

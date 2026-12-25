@@ -1,0 +1,6 @@
+[ok]   E_2 coefficient of J(phi1, lap phi1) = i alpha (f' g - f g')
+[ok]   mean of phi1_xi lap phi1 = i alpha (f gbar - fbar g)   [= 2 alpha Im(conj f g) when fbar = conj f]
+[ok]   no E_1 component at quadratic order
+[ok]   E_1 A^2 Abar coefficient of N = -J_1 with J_1 as in (6.5)
+[ok]   J_1(u0 + kappa U) - J_1(u0) = i alpha kappa (U g + 2 f)
+problems: 0
